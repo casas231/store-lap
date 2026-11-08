@@ -1,0 +1,53 @@
+import Link from "next/link";
+import Image from "next/image";
+
+export default function Header() {
+    return (
+        <nav className="navbar navbar-expand-lg bg-body-tertiary flex-column">
+            <div className="container-lg">
+                <Link className="navbar-brand" href="/">
+                    <Image src="/logo.png" alt="PCStore" width={169} height={60} />
+                </Link>
+                <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span className="navbar-toggler-icon" />
+                </button>
+                <div className="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul className="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li className="nav-item">
+                            <Link className="nav-link" href="/">Giới thiệu</Link>
+                        </li>
+                        <li className="nav-item">
+                            <Link className="nav-link" href="/">Liên hệ</Link>
+                        </li>
+                    </ul>
+                    <form className="d-flex" role="search">
+                        <input className="form-control me-2" type="search" placeholder="Tìm kiếm sản phẩm..." aria-label="Search" />
+                        <button className="btn btn-outline-success text-nowrap" type="submit">Tìm kiếm</button>
+                    </form>
+                </div>
+            </div>
+
+            <div className="container-lg d-flex align-items-center justify-content-between mt-3">
+                <div className="dropdown">
+                    <button className="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Danh mục sản phẩm
+                    </button>
+
+                    <ul className="dropdown-menu">
+                        <li><Link className="dropdown-item" href="/laptop-gaming">LAPTOP GAMING</Link></li>
+                        <li><Link className="dropdown-item" href="/laptop-van-phong">LAPTOP VĂN PHÒNG</Link></li>
+                        <li><Link className="dropdown-item" href="/laptop-do-hoa">LAPTOP ĐỒ HỌA</Link></li>
+                        <li><Link className="dropdown-item" href="/laptop-mong-nhe">LAPTOP MỎNG NHẸ</Link></li>
+                        <li><Link className="dropdown-item" href="/laptop-cu">LAPTOP CŨ</Link></li>
+                    </ul>
+                </div>
+
+                <Link className="btn btn-outline-primary d-none d-lg-block" href="/laptop-gaming">LAPTOP GAMING</Link>
+                <Link className="btn btn-outline-primary d-none d-lg-block" href="/laptop-van-phong">LAPTOP VĂN PHÒNG</Link>
+                <Link className="btn btn-outline-primary d-none d-lg-block" href="/laptop-do-hoa">LAPTOP ĐỒ HỌA</Link>
+                <Link className="btn btn-outline-primary d-none d-lg-block" href="/laptop-mong-nhe">LAPTOP MỎNG NHẸ</Link>
+                <Link className="btn btn-outline-primary d-none d-lg-block" href="/laptop-cu">LAPTOP CŨ</Link>
+            </div>
+        </nav>
+    )
+}
