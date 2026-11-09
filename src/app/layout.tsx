@@ -18,7 +18,7 @@ export default function RootLayout({
         <html lang="vi">
             <body>
                 <Header />
-                <main>{children}<BootstrapClient /></main>
+                <main className="container-lg">{children}<BootstrapClient /></main>
                 <Footer />
             </body>
         </html>

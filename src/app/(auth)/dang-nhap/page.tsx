@@ -1,8 +1,13 @@
+'use client';
+
 import Link from "next/link";
+import { usePasswordInput } from "@/hooks/usePasswordInput";
 
 export default function Page() {
+    const { showPassword, togglePassword, inputType } = usePasswordInput();
+
     return (
-        <div className="container-lg">
+        <>
             <nav aria-label="breadcrumb" className="mt-3">
                 <ol className="breadcrumb">
                     <li className="breadcrumb-item"><Link href="/">Trang chủ</Link></li>
@@ -21,10 +26,10 @@ export default function Page() {
                             </div>
                             <div className="mb-3">
                                 <label className="form-label">Mật khẩu</label>
-                                <input type="password" className="form-control" required />
+                                <input type={inputType} className="form-control" required />
                             </div>
                             <div className="form-check mb-2">
-                                <input className="form-check-input" type="checkbox" id="showPass" />
+                                <input className="form-check-input" type="checkbox" id="showPass" checked={showPassword} onChange={togglePassword} />
                                 <label className="form-check-label" htmlFor="showPass">Hiển thị mật khẩu</label>
                             </div>
                             <div className="form-check mb-3">
@@ -42,6 +47,6 @@ export default function Page() {
                     </div>
                 </div>
             </div>
-        </div>
+        </>
     )
 }
