@@ -44,7 +44,9 @@ export default function Page() {
 
                     <div className="col-md-6">
                         <h5 className="mb-3">PC CHƠI GAME HIỆU SUẤT CAO RTX 3060 12GB - i5 12400F -SL: 12 Slots Order 6 Hà Nội - HCM 6 slots (Cấu hình gốc)</h5>
-                        <p className="text-muted mb-3">Bảo hành: 36 tháng</p>
+                        <p className="mb-3 bg-warning d-inline-block px-2 py-1 rounded">
+                            Bảo hành: 36 tháng
+                        </p>
                         <div className="mb-3">
                             <span className="h4 me-2" style={{color: 'red'}}>22.280.000 đ</span>
                             <span className="text-muted"><s>23.990.000 đ</s></span>
@@ -55,7 +57,7 @@ export default function Page() {
                         <p className="mb-3">Card Màn Hình ZOTAC GAMING GeForce RTX 3060 Twin Edge 12GB</p>
                         <div className="mb-3">
                             <h5>Phân loại:</h5>
-                            <div className="btn-group" role="group" aria-label="Phân loại">
+                            <div className="btn-group-vertical" role="group" aria-label="Phân loại">
                                 <input type="radio" className="btn-check" name="options" id="option1" autoComplete="off" defaultChecked />
                                 <label className="btn btn-outline-primary" htmlFor="option1">Lựa chọn 1</label>
                                 <input type="radio" className="btn-check" name="options" id="option2" autoComplete="off" />
@@ -64,8 +66,8 @@ export default function Page() {
                                 <label className="btn btn-outline-primary" htmlFor="option3">Lựa chọn 3</label>
                             </div>
                         </div>
-                        <div className="mb-3">
-                            <label htmlFor="quantity" className="form-label">Số lượng:</label>
+                        <div className="mb-3 d-flex align-items-center gap-2">
+                            <label htmlFor="quantity" className="form-label mb-0">Số lượng:</label>
                             <input type="number" className="form-control" id="quantity" defaultValue={1} min={1} style={{ width: '80px' }} />
                         </div>
                         <Link href="/cart" className="btn btn-primary btn-lg mb-3 me-2">
@@ -74,6 +76,44 @@ export default function Page() {
                         <Link href="/cart" className="btn btn-outline-secondary btn-lg mb-3">
                             <i className="bi bi-cart"></i> THÊM VÀO GIỎ
                         </Link>
+                    </div>
+                </div>
+
+                <div className="card mt-3">
+                    <h5 className="card-header text-bg-primary p-3">THÔNG SỐ KỸ THUẬT</h5>
+                    <div className="card-body">
+                        <div className="row">
+                            <div className="col-3 fw-bold">CPU</div>
+                            <div className="col-9">Intel Core i5 12400F (Upto 4.4Ghz, 6 nhân 12 luồng, 18MB Cache, 65W) TRAY</div>
+                        </div>
+                        <div className="row mt-3">
+                            <div className="col-3 fw-bold">Mainboard</div>
+                            <div className="col-9">ASUS B760M-F PRIME DDR4</div>
+                        </div>
+                        <div className="row mt-3">
+                            <div className="col-3 fw-bold">RAM</div>
+                            <div className="col-9">SSTC 16GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT</div>
+                        </div>
+                        <div className="row mt-3">
+                            <div className="col-3 fw-bold">SSD</div>
+                            <div className="col-9">HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)</div>
+                        </div>
+                        <div className="row mt-3">
+                            <div className="col-3 fw-bold">PSU</div>
+                            <div className="col-9">Einarex AXIS MASTER L1 650W 80 Plus Bronze</div>
+                        </div>
+                        <div className="row mt-3">
+                            <div className="col-3 fw-bold">GPU</div>
+                            <div className="col-9">COLORFUL GEFORCE RTX 5060 GAMING DUO 8GB-V</div>
+                        </div>
+                        <div className="row mt-3">
+                            <div className="col-3 fw-bold">Vỏ Case</div>
+                            <div className="col-9">XIGMATEK AQUA ML BLACK - KÈM 3 FAN ARGB</div>
+                        </div>
+                        <div className="row mt-3">
+                            <div className="col-3 fw-bold">Tản nhiệt</div>
+                            <div className="col-9">JONSBO CR-1000</div>
+                        </div>
                     </div>
                 </div>
             </div>
