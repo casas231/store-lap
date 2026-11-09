@@ -43,13 +43,14 @@ export default function Page() {
 
                 <div className="col-md-6">
                     <h5 className="mb-3">PC CHƠI GAME HIỆU SUẤT CAO RTX 3060 12GB - i5 12400F -SL: 12 Slots Order 6 Hà Nội - HCM 6 slots (Cấu hình gốc)</h5>
+                    <div className="mb-3">
+                        <span className="h3 me-2" style={{color: 'red'}}><b>22.280.000 đ</b></span>
+                        <span className="text-muted"><s>23.990.000 đ</s></span>
+                    </div>
                     <p className="mb-3 bg-warning d-inline-block px-2 py-1 rounded">
                         Bảo hành: 36 tháng
                     </p>
-                    <div className="mb-3">
-                        <span className="h4 me-2" style={{color: 'red'}}>22.280.000 đ</span>
-                        <span className="text-muted"><s>23.990.000 đ</s></span>
-                    </div>
+                    <p className="mb-1"><b>Mô tả sản phẩm</b></p>
                     <p className="mb-1">CPU Intel Core i5 12400F (Upto 4.4Ghz, 6 nhân 12 luồng, 18MB Cache, 65W) TRAY</p>
                     <p className="mb-1">Ram SSTC 16GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT</p>
                     <p className="mb-1">Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)</p>
