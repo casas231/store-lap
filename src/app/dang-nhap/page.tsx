@@ -1,0 +1,47 @@
+import Link from "next/link";
+
+export default function Page() {
+    return (
+        <div className="container-lg">
+            <nav aria-label="breadcrumb" className="mt-3">
+                <ol className="breadcrumb">
+                    <li className="breadcrumb-item"><Link href="/">Trang chủ</Link></li>
+                    <li className="breadcrumb-item active" aria-current="page">Đăng nhập tài khoản</li>
+                </ol>
+            </nav>
+
+            <div className="row justify-content-center">
+                <div className="col-12 col-md-8 col-lg-6">
+                    <div className="p-4 bg-white border rounded">
+                        <h4 className="text-center mb-4">Đăng nhập</h4>
+                        <form>
+                            <div className="mb-3">
+                                <label className="form-label">Email</label>
+                                <input type="email" className="form-control" required />
+                            </div>
+                            <div className="mb-3">
+                                <label className="form-label">Mật khẩu</label>
+                                <input type="password" className="form-control" required />
+                            </div>
+                            <div className="form-check mb-2">
+                                <input className="form-check-input" type="checkbox" id="showPass" />
+                                <label className="form-check-label" htmlFor="showPass">Hiển thị mật khẩu</label>
+                            </div>
+                            <div className="form-check mb-3">
+                                <input className="form-check-input" type="checkbox" id="rememberMe" />
+                                <label className="form-check-label" htmlFor="rememberMe">Lưu lại mật khẩu</label>
+                            </div>
+
+                            <button type="submit" className="btn btn-danger px-4 py-2 mb-3">ĐĂNG NHẬP</button>
+
+                            <div className="d-flex justify-content-between align-items-center">
+                                <Link href="/dang-ky" className="text-decoration-none text-dark">ĐĂNG KÝ TÀI KHOẢN</Link>
+                                <Link href="/quen-mat-khau" className="text-decoration-none text-dark">Quên mật khẩu?</Link>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    )
+}

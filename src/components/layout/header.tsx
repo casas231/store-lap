@@ -5,25 +5,28 @@ export default function Header() {
     return (
         <nav className="navbar navbar-expand-lg bg-body-tertiary flex-column">
             <div className="container-lg">
-                <Link className="navbar-brand" href="/">
-                    <Image src="/logo.png" alt="PCStore" width={169} height={60} />
+                <Link className="navbar-brand me-lg-4" href="/">
+                    <Image src="/logo.png" alt="PCStore" width={169} height={60} priority />
                 </Link>
                 <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                     <span className="navbar-toggler-icon" />
                 </button>
                 <div className="collapse navbar-collapse" id="navbarSupportedContent">
-                    <ul className="navbar-nav me-auto mb-2 mb-lg-0">
-                        <li className="nav-item">
-                            <Link className="nav-link" href="/">Giới thiệu</Link>
-                        </li>
-                        <li className="nav-item">
-                            <Link className="nav-link" href="/">Liên hệ</Link>
-                        </li>
-                    </ul>
-                    <form className="d-flex" role="search">
+                    <form className="d-flex col-lg-6 mx-lg-auto my-2 my-lg-0" role="search">
                         <input className="form-control me-2" type="search" placeholder="Tìm kiếm sản phẩm..." aria-label="Search" />
                         <button className="btn btn-outline-success text-nowrap" type="submit">Tìm kiếm</button>
                     </form>
+                    <ul className="navbar-nav mb-2 mb-lg-0">
+                        <li className="nav-item">
+                            <Link className="nav-link" href="/contact">Liên hệ</Link>
+                        </li>
+                        <li className="nav-item">
+                            <Link className="nav-link" href="/cart">Giỏ hàng</Link>
+                        </li>
+                        <li className="nav-item">
+                            <Link className="nav-link" href="/dang-nhap">Đăng nhập</Link>
+                        </li>
+                    </ul>
                 </div>
             </div>
 
