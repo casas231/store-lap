@@ -40,8 +40,8 @@ export default function Page() {
                             <button type="submit" className="btn btn-danger px-4 py-2 mb-3">ĐĂNG NHẬP</button>
 
                             <div className="d-flex justify-content-between align-items-center">
-                                <Link href="/dang-ky" className="text-decoration-none text-dark">ĐĂNG KÝ TÀI KHOẢN</Link>
-                                <Link href="/quen-mat-khau" className="text-decoration-none text-dark">Quên mật khẩu?</Link>
+                                <Link href="/signup" className="text-decoration-none text-dark">ĐĂNG KÝ TÀI KHOẢN</Link>
+                                <Link href="/forgot" className="text-decoration-none text-dark">Quên mật khẩu?</Link>
                             </div>
                         </form>
                     </div>

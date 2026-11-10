@@ -6,6 +6,7 @@ export interface Product {
     oldPrice?: number;
     image: string;
     thumbnails?: string[];
+    warranty?: number;
 }
 
 export const products: Product[] = [
@@ -21,7 +22,8 @@ export const products: Product[] = [
             "/images/products/1/laptop2.webp",
             "/images/products/1/laptop3.webp",
             "/images/products/1/laptop4.webp",
-        ]
+        ],
+        warranty: 12
     },
     {
         id: 2,
@@ -35,6 +37,7 @@ export const products: Product[] = [
             "/images/products/2/laptop2.webp",
             "/images/products/2/laptop3.webp",
             "/images/products/2/laptop4.webp",
-        ]
+        ],
+        warranty: 24
     }
 ]

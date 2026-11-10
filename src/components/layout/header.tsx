@@ -24,7 +24,7 @@ export default function Header() {
                             <Link className="nav-link" href="/cart">Giỏ hàng</Link>
                         </li>
                         <li className="nav-item">
-                            <Link className="nav-link" href="/dang-nhap">Đăng nhập</Link>
+                            <Link className="nav-link" href="/login">Đăng nhập</Link>
                         </li>
                     </ul>
                 </div>

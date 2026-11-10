@@ -52,7 +52,7 @@ export default function Page() {
                             <button type="submit" className="btn btn-danger px-4 py-2 mb-3">ĐĂNG KÝ</button>
 
                             <div className="d-flex justify-content-between align-items-center">
-                                <Link href="/dang-nhap" className="text-decoration-none text-dark">BẠN ĐÃ CÓ SẴN TÀI KHOẢN</Link>
+                                <Link href="/login" className="text-decoration-none text-dark">BẠN ĐÃ CÓ SẴN TÀI KHOẢN</Link>
                             </div>
                         </form>
                     </div>

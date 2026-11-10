@@ -40,7 +40,7 @@ export default async function Page({ params  }: Props) {
                         <span className="text-muted"><s>{product.oldPrice?.toLocaleString()}đ</s></span>
                     </div>
                     <p className="mb-3 bg-warning d-inline-block px-2 py-1 rounded">
-                        Bảo hành: 36 tháng
+                        Bảo hành: {product.warranty} tháng
                     </p>
                     <p className="mb-1"><b>Mô tả sản phẩm</b></p>
                     <p className="mb-1">CPU: {spec.cpu}</p>
