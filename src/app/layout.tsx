@@ -1,11 +1,12 @@
 import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap-icons/font/bootstrap-icons.css'
 import BootstrapClient from '@/components/common/BootstrapClient';
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-    title: "PC Store",
+    title: "StoreLap",
     description: "Cửa hàng bán laptop, phụ kiện"
 };
 

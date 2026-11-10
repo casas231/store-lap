@@ -4,18 +4,17 @@ import { useState } from 'react';
 import Link from 'next/link';
 
 export default function Page() {
-    const [mainImage, setMainImage] = useState('/images/products/pc.jpg');
+    const [mainImage, setMainImage] = useState('/images/products/1/pc.jpg');
 
     const thumbnails = [
-        '/images/products/pc.jpg',
-        '/images/products/pc1.jpg',
-        '/images/products/pc2.jpg',
-        '/images/products/pc3.jpg',
+        '/images/products/1/pc.jpg',
+        '/images/products/1/pc1.jpg',
+        '/images/products/1/pc2.jpg',
+        '/images/products/1/pc3.jpg',
     ];
 
     return (
         <>
-            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css" />
             <nav aria-label="breadcrumb" className="mt-3">
                 <ol className="breadcrumb">
                     <li className="breadcrumb-item"><Link href="/">Trang chủ</Link></li>

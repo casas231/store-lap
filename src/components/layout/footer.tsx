@@ -5,11 +5,9 @@ export default function Footer() {
         <footer className="container-lg d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top">
             <div className="col-md-4 d-flex align-items-center">
                 <Link href="/" className="mb-3 me-2 mb-md-0 text-body-secondary text-decoration-none lh-1">
-                    <svg className="bi" width={30} height={24} aria-hidden="true">
-                        <use xlinkHref="#bootstrap" />
-                    </svg>
+                    <i className="bi bi-laptop" style={{ fontSize: '30px'}} aria-hidden="true"></i>
                 </Link>
-                <span className="col-md-4 mb-0 text-body-secondary">© 2026 PCStore</span>
+                <span className="col-md-4 mb-0 text-body-secondary">© 2026 StoreLap</span>
             </div>
             <ul className="nav col-md-4 justify-content-end">
                 <li className="nav-item">
