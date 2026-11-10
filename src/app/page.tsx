@@ -19,15 +19,18 @@ export default function Home() {
 
                             <div className="card-body d-flex flex-column">
                                 <h5 className="card-title">
-                                    <Link href={product.href} className="text-decoration-none text-dark">
+                                    <Link href={product.slug} className="text-decoration-none text-dark">
                                         {product.name}
                                     </Link>
                                 </h5>
                                 
                                 <div className="mt-auto">
                                     <h5 className="card-text" style={{ color: 'red' }}>
-                                        {product.price.toLocaleString('vi-VN')} đ
+                                        {product.price.toLocaleString('vi-VN')}đ
                                     </h5>
+                                    <p className="card-text text-muted">
+                                        <s>{product.oldPrice.toLocaleString('vi-VN')}đ</s>
+                                    </p>
                                     <Link href="/cart" className="btn btn-danger">
                                         THÊM VÀO GIỎ
                                     </Link>

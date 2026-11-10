@@ -1,27 +1,40 @@
 export interface Product {
     id: number;
+    slug: string;
     name: string;
     price: number;
     oldPrice?: number;
     image: string;
-    href: string;
+    thumbnails?: string[];
 }
 
 export const products: Product[] = [
     {
         id: 1,
-        name: "PC CHƠI GAME HIỆU SUẤT CAO RTX 3060 12GB - i5 12400F",
-        price: 22280000,
-        oldPrice: 23990000,
-        image: "/images/products/1/pc.jpg",
-        href: "/test"
+        slug: "macbook-neo-13-inch-a18-pro-8gb-256gb",
+        name: "MacBook Neo 13 inch A18 Pro 8GB/256GB",
+        price: 18290000,
+        oldPrice: 19490000,
+        image: "/images/products/1/laptop.webp",
+        thumbnails: [
+            "/images/products/1/laptop1.webp",
+            "/images/products/1/laptop2.webp",
+            "/images/products/1/laptop3.webp",
+            "/images/products/1/laptop4.webp",
+        ]
     },
     {
         id: 2,
-        name: "PC TTG DESIGNER -3D RENDER - EDIT VIDEO i7 14700KF - RTX 5070 12GB",
-        price: 40300000,
-        oldPrice: 45700000,
-        image: "/images/products/2/pc.jpg",
-        href: "/test"
+        slug: "lenovo-ideapad-slim-3-15iwc11-core-5-320-83rr00cvvn",
+        name: "Laptop Lenovo Ideapad Slim 3 15IWC11 - 83RR00CVVN (Core 5 320, 8GB, 512GB, WUXGA, Win11)",
+        price: 18990000,
+        oldPrice: 25990000,
+        image: "/images/products/2/laptop.webp",
+        thumbnails: [
+            "/images/products/2/laptop1.webp",
+            "/images/products/2/laptop2.webp",
+            "/images/products/2/laptop3.webp",
+            "/images/products/2/laptop4.webp",
+        ]
     }
 ]
