@@ -21,27 +21,27 @@ export default function Page() {
                         <h4 className="text-center mb-4">Đăng ký tài khoản</h4>
                         <form>
                             <div className="mb-3">
-                                <label className="form-label">Họ và tên</label>
+                                <label className="form-label">Họ và tên<span className="text-danger fw-bold">*</span></label>
                                 <input type="name" className="form-control" required />
                             </div>
                             <div className="mb-3">
-                                <label className="form-label">Số điện thoại</label>
+                                <label className="form-label">Số điện thoại<span className="text-danger fw-bold">*</span></label>
                                 <input type="phone" className="form-control" required />
                             </div>
                             <div className="mb-3">
-                                <label className="form-label">Địa chỉ</label>
+                                <label className="form-label">Địa chỉ<span className="text-danger fw-bold">*</span></label>
                                 <input type="address" className="form-control" required />
                             </div>
                             <div className="mb-3">
-                                <label className="form-label">Email</label>
+                                <label className="form-label">Email<span className="text-danger fw-bold">*</span></label>
                                 <input type="email" className="form-control" required />
                             </div>
                             <div className="mb-3">
-                                <label className="form-label">Mật khẩu</label>
+                                <label className="form-label">Mật khẩu<span className="text-danger fw-bold">*</span></label>
                                 <input type={inputType} className="form-control" required />
                             </div>
                             <div className="mb-3">
-                                <label className="form-label">Nhập lại mật khẩu</label>
+                                <label className="form-label">Nhập lại mật khẩu<span className="text-danger fw-bold">*</span></label>
                                 <input type={inputType} className="form-control" required />
                             </div>
                             <div className="form-check mb-3">

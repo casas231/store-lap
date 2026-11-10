@@ -21,11 +21,11 @@ export default function Page() {
                         <h4 className="text-center mb-4">Đăng nhập</h4>
                         <form>
                             <div className="mb-3">
-                                <label className="form-label">Email</label>
+                                <label className="form-label">Email<span className="text-danger fw-bold">*</span></label>
                                 <input type="email" className="form-control" required />
                             </div>
                             <div className="mb-3">
-                                <label className="form-label">Mật khẩu</label>
+                                <label className="form-label">Mật khẩu<span className="text-danger fw-bold">*</span></label>
                                 <input type={inputType} className="form-control" required />
                             </div>
                             <div className="form-check mb-2">

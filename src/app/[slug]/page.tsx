@@ -8,7 +8,7 @@ type Props = {
     params: Promise<{ slug: string }>;
 }
  
-export default async function Page({ params  }: Props) {
+export default async function Page({ params }: Props) {
     const { slug } = await params;
     const product = products.find((product) => product.slug === slug);
     const spec = product ? specs[product.id] : undefined;
