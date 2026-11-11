@@ -1,4 +1,4 @@
-import Banner from '@/components/common/banner';
+import Banner from '@/components/common/Banner';
 import ProductCard from '@/components/products/ProductCard';
 
 export default function Home() {

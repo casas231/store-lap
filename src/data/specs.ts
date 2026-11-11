@@ -29,5 +29,15 @@ export const specs: Record<number, Specs> = {
         weight: "1.6 kg",
         battery: "50 Wh",
         os: "Windows 11 Home SL"
+    },
+    3: {
+        cpu: "Intel Core i5 - 13420H (Up to 4.6 GHz, 8 nhân 12 luồng)",
+        ram: "16GB DDR4 3200 MHz",
+        storage: "512 GB M.2 2280 PCIe 4.0/3.0 x4",
+        gpu: "NVIDIA GeForce RTX 3050 4 GB",
+        screen: "15.6 inch Full HD (1920 x 1080) 144Hz",
+        weight: "2.1 kg",
+        battery: "53 Wh",
+        os: "Windows 11 Pro"
     }
 }
