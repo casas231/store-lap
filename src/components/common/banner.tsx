@@ -5,17 +5,21 @@ export default function Banner() {
                 <div className="carousel-item active">
                     <img src="/images/banners/b1.jpg" className="d-block w-100" alt="B1" />
                 </div>
+
                 <div className="carousel-item">
                     <img src="/images/banners/b2.jpg" className="d-block w-100" alt="B2" />
                 </div>
+                
                 <div className="carousel-item">
                     <img src="/images/banners/b3.jpg" className="d-block w-100" alt="B3" />
                 </div>
             </div>
+
             <button className="carousel-control-prev" type="button" data-bs-target="#Banner" data-bs-slide="prev">
                 <span className="carousel-control-prev-icon" aria-hidden="true" />
                 <span className="visually-hidden">Previous</span>
             </button>
+
             <button className="carousel-control-next" type="button" data-bs-target="#Banner" data-bs-slide="next">
                 <span className="carousel-control-next-icon" aria-hidden="true" />
                 <span className="visually-hidden">Next</span>

@@ -7,7 +7,7 @@ export default function Page() {
     const { showPassword, togglePassword, inputType } = usePasswordInput();
 
     return (
-        <>
+        <main>
             <nav aria-label="breadcrumb" className="mt-3">
                 <ol className="breadcrumb">
                     <li className="breadcrumb-item"><Link href="/">Trang chủ</Link></li>
@@ -19,31 +19,38 @@ export default function Page() {
                 <div className="col-12 col-md-8 col-lg-6">
                     <div className="p-4 bg-white border rounded">
                         <h4 className="text-center mb-4">Đăng ký tài khoản</h4>
+
                         <form>
                             <div className="mb-3">
                                 <label className="form-label">Họ và tên<span className="text-danger fw-bold">*</span></label>
                                 <input type="name" className="form-control" required />
                             </div>
+
                             <div className="mb-3">
                                 <label className="form-label">Số điện thoại<span className="text-danger fw-bold">*</span></label>
                                 <input type="phone" className="form-control" required />
                             </div>
+
                             <div className="mb-3">
                                 <label className="form-label">Địa chỉ<span className="text-danger fw-bold">*</span></label>
                                 <input type="address" className="form-control" required />
                             </div>
+
                             <div className="mb-3">
                                 <label className="form-label">Email<span className="text-danger fw-bold">*</span></label>
                                 <input type="email" className="form-control" required />
                             </div>
+
                             <div className="mb-3">
                                 <label className="form-label">Mật khẩu<span className="text-danger fw-bold">*</span></label>
                                 <input type={inputType} className="form-control" required />
                             </div>
+
                             <div className="mb-3">
                                 <label className="form-label">Nhập lại mật khẩu<span className="text-danger fw-bold">*</span></label>
                                 <input type={inputType} className="form-control" required />
                             </div>
+                            
                             <div className="form-check mb-3">
                                 <input className="form-check-input" type="checkbox" id="showPass" checked={showPassword} onChange={togglePassword} />
                                 <label className="form-check-label" htmlFor="showPass">Hiển thị mật khẩu</label>
@@ -58,6 +65,6 @@ export default function Page() {
                     </div>
                 </div>
             </div>
-        </>
+        </main>
     )
 }

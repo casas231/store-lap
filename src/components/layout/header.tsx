@@ -8,21 +8,26 @@ export default function Header() {
                 <Link className="navbar-brand me-lg-4" href="/">
                     <Image src="/logo.png" alt="PCStore" width={169} height={60} priority />
                 </Link>
+
                 <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                     <span className="navbar-toggler-icon" />
                 </button>
+
                 <div className="collapse navbar-collapse" id="navbarSupportedContent">
                     <form className="d-flex col-lg-6 mx-lg-auto my-2 my-lg-0" role="search">
                         <input className="form-control me-2" type="search" placeholder="Tìm kiếm sản phẩm..." aria-label="Search" />
                         <button className="btn btn-outline-success text-nowrap" type="submit">Tìm kiếm</button>
                     </form>
+
                     <ul className="navbar-nav mb-2 mb-lg-0">
                         <li className="nav-item">
                             <Link className="nav-link" href="/contact">Liên hệ</Link>
                         </li>
+
                         <li className="nav-item">
                             <Link className="nav-link" href="/cart">Giỏ hàng</Link>
                         </li>
+                        
                         <li className="nav-item">
                             <Link className="nav-link" href="/login">Đăng nhập</Link>
                         </li>
