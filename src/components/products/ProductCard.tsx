@@ -19,7 +19,6 @@ export default function ProductCard() {
                                     overflow: 'hidden' 
                                 }}
                             >
-
                                 <Link href={product.slug} className="text-decoration-none text-dark">
                                     {product.name}
                                 </Link>
