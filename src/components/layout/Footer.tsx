@@ -19,7 +19,7 @@ export default function Footer() {
                 </li>
 
                 <li className="nav-item">
-                    <span className="col-md-4 mb-0 text-body-secondary">SĐT: 0845230106 --- Email: ct090203@actvn.edu.vn</span>
+                    <span className="col-md-4 mb-0 text-body-secondary">SĐT: 0845230106 | Email: ct090203@actvn.edu.vn</span>
                 </li>
             </ul>
         </footer>

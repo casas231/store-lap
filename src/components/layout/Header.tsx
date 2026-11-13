@@ -3,7 +3,7 @@ import Image from "next/image";
 
 export default function Header() {
     return (
-        <nav className="navbar navbar-expand-lg bg-body-tertiary flex-column">
+        <nav className="navbar sticky-top navbar-expand-lg bg-body-tertiary flex-column">
             <div className="container-lg">
                 <Link className="navbar-brand me-lg-4" href="/">
                     <Image src="/logo.png" alt="PCStore" width={169} height={60} priority />
