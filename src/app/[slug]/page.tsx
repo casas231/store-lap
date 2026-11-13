@@ -13,7 +13,7 @@ export default async function Page({ params }: Props) {
     const product = products.find((product) => product.slug === slug);
     const spec = product ? specs[product.id] : undefined;
 
-    if (!product) {
+    if (!product || !spec) {
         notFound();
     }
 

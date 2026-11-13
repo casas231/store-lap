@@ -54,5 +54,35 @@ export const products: Product[] = [
             "/images/products/3/laptop4.webp",
         ],
         warranty: 24
+    },
+    {
+        id: 4,
+        slug: "acer-aspire-lite-15-al15-53p-56ec-core-5-120u-nx-dg3sv-002-16g",
+        name: "Acer Aspire Lite 15 AL15-53P-56EC - NX.DG3SV.002.16G (Core 5 120U, 16GB, 512GB, Full HD, Win11)",
+        price: 18990000,
+        oldPrice: 24990000,
+        image: "/images/products/4/laptop.png",
+        thumbnails: [
+            "/images/products/4/laptop1.webp",
+            "/images/products/4/laptop2.webp",
+            "/images/products/4/laptop3.webp",
+            "/images/products/4/laptop4.webp",
+        ],
+        warranty: 12
+    },
+    {
+        id: 5,
+        slug: "acer-gaming-nitro-propanel-anv15-52-78md-core-7-240h-nh-qz9sv-007",
+        name: "Acer Gaming Nitro ProPanel ANV15-52-78MD - NH.QZ9SV.007 (Core 7 240H, 16GB, 512GB, RTX 5050 8GB, Full HD 180Hz, Win11)",
+        price: 39140000,
+        oldPrice: 43990000,
+        image: "/images/products/5/laptop.png",
+        thumbnails: [
+            "/images/products/5/laptop1.webp",
+            "/images/products/5/laptop2.webp",
+            "/images/products/5/laptop3.webp",
+            "/images/products/5/laptop4.webp",
+        ],
+        warranty: 24
     }
 ]

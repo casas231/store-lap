@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import CartModal from "@/components/cart/CartModal";
 
 export default function Page() {
     return (
@@ -13,7 +14,7 @@ export default function Page() {
 
             <div className="mt-3 d-flex justify-content-between align-items-center">
                 <span className="fw-bold">Giỏ hàng</span>
-                <button type="button" className="bg-transparent border-0 p-0 text-danger fw-bold">
+                <button type="button" className="bg-transparent border-0 p-0 text-danger fw-bold" data-bs-toggle="modal" data-bs-target="#deleteCartModal">
                     Xóa toàn bộ giỏ hàng
                 </button>
             </div>
@@ -43,11 +44,7 @@ export default function Page() {
                         </div>
 
                         <div className="col-md-1 d-flex justify-content-center align-items-center">
-                            <div className="input-group">
-                                <button className="btn btn-outline-primary btn-sm" type="button">-</button>
-                                <input style={{ maxWidth: '100px' }} type="text" className="form-control form-control-sm text-center quantity-input" value={1} readOnly />
-                                <button className="btn btn-outline-primary btn-sm" type="button">+</button>
-                            </div>
+                            <input type="number" className="form-control" id="quantity" defaultValue={1} min={1} style={{ width: '80px' }} />
                         </div>
 
                         <div className="col-md-2 d-flex justify-content-center align-items-center">
@@ -198,6 +195,8 @@ export default function Page() {
                     </div>
                 </div>
             </form>
+
+            <CartModal />
         </main>
     )
 }
