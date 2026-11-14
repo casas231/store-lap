@@ -78,7 +78,8 @@ const SignupForm = ({ className, ...props }: React.ComponentProps<"form">) => {
               render={({ field, fieldState }) => (
                 <div className="mb-3" data-invalid={fieldState.invalid}>
                   <label className="form-label">
-                    Họ và tên<span className="text-danger fw-bold">*</span>
+                    Họ và tên
+                    <span className="text-danger fw-bold">*</span>
                   </label>
                   <input
                     {...field}
@@ -101,7 +102,8 @@ const SignupForm = ({ className, ...props }: React.ComponentProps<"form">) => {
               render={({ field, fieldState }) => (
                 <div className="mb-3" data-invalid={fieldState.invalid}>
                   <label className="form-label">
-                    Số điện thoại<span className="text-danger fw-bold">*</span>
+                    Số điện thoại
+                    <span className="text-danger fw-bold">*</span>
                   </label>
                   <input
                     {...field}
@@ -124,7 +126,8 @@ const SignupForm = ({ className, ...props }: React.ComponentProps<"form">) => {
               render={({ field, fieldState }) => (
                 <div className="mb-3" data-invalid={fieldState.invalid}>
                   <label className="form-label">
-                    Địa chỉ<span className="text-danger fw-bold">*</span>
+                    Địa chỉ
+                    <span className="text-danger fw-bold">*</span>
                   </label>
                   <input
                     {...field}
@@ -147,7 +150,8 @@ const SignupForm = ({ className, ...props }: React.ComponentProps<"form">) => {
               render={({ field, fieldState }) => (
                 <div className="mb-3" data-invalid={fieldState.invalid}>
                   <label className="form-label">
-                    Email<span className="text-danger fw-bold">*</span>
+                    Email
+                    <span className="text-danger fw-bold">*</span>
                   </label>
                   <input
                     {...field}
@@ -170,7 +174,8 @@ const SignupForm = ({ className, ...props }: React.ComponentProps<"form">) => {
               render={({ field, fieldState }) => (
                 <div className="mb-3" data-invalid={fieldState.invalid}>
                   <label className="form-label">
-                    Mật khẩu<span className="text-danger fw-bold">*</span>
+                    Mật khẩu
+                    <span className="text-danger fw-bold">*</span>
                   </label>
                   <input
                     {...field}
@@ -194,7 +199,8 @@ const SignupForm = ({ className, ...props }: React.ComponentProps<"form">) => {
               render={({ field, fieldState }) => (
                 <div className="mb-3" data-invalid={fieldState.invalid}>
                   <label className="form-label">
-                    Nhập lại mật khẩu<span className="text-danger fw-bold">*</span>
+                    Nhập lại mật khẩu
+                    <span className="text-danger fw-bold">*</span>
                   </label>
                   <input
                     {...field}
