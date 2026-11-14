@@ -9,7 +9,7 @@ export default function Banner() {
                 <div className="carousel-item">
                     <img src="/images/banners/b2.jpg" className="d-block w-100" alt="B2" />
                 </div>
-                
+
                 <div className="carousel-item">
                     <img src="/images/banners/b3.jpg" className="d-block w-100" alt="B3" />
                 </div>
@@ -25,5 +25,5 @@ export default function Banner() {
                 <span className="visually-hidden">Sau</span>
             </button>
         </div>
-    )
+    );
 }

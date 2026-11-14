@@ -6,8 +6,8 @@ import ProductGallery from "@/components/products/ProductGallery";
 
 type Props = {
     params: Promise<{ slug: string }>;
-}
- 
+};
+
 export default async function Page({ params }: Props) {
     const { slug } = await params;
     const product = products.find((product) => product.slug === slug);
@@ -22,25 +22,36 @@ export default async function Page({ params }: Props) {
             {/* Thanh điều hướng */}
             <nav aria-label="breadcrumb" className="mt-3">
                 <ol className="breadcrumb">
-                    <li className="breadcrumb-item"><Link className="text-decoration-none" href="/">Trang chủ</Link></li>
-                    <li className="breadcrumb-item"><Link className="text-decoration-none" href="/laptop-gaming">LAPTOP GAMING</Link></li>
-                    <li className="breadcrumb-item active" aria-current="page">{product.name}</li>
+                    <li className="breadcrumb-item">
+                        <Link className="text-decoration-none" href="/">
+                            Trang chủ
+                        </Link>
+                    </li>
+                    <li className="breadcrumb-item">
+                        <Link className="text-decoration-none" href="/laptop-gaming">
+                            LAPTOP GAMING
+                        </Link>
+                    </li>
+                    <li className="breadcrumb-item active" aria-current="page">
+                        {product.name}
+                    </li>
                 </ol>
             </nav>
 
             <div className="row mt-3">
                 {/* Ảnh sản phẩm + 4 ảnh nhỏ */}
-                <ProductGallery 
-                    image={product.thumbnails[0]}
-                    thumbnails={product.thumbnails}
-                />
+                <ProductGallery image={product.thumbnails[0]} thumbnails={product.thumbnails} />
 
                 <div className="col-md-6">
                     <h5 className="mb-3">{product.name}</h5>
 
                     <div className="mb-3">
-                        <span className="h3 me-2" style={{color: 'red'}}><b>{product.price.toLocaleString('vi-VN')}đ</b></span>
-                        <span className="text-muted"><s>{product.oldPrice.toLocaleString('vi-VN')}đ</s></span>
+                        <span className="h3 me-2" style={{ color: "red" }}>
+                            <b>{product.price.toLocaleString("vi-VN")}đ</b>
+                        </span>
+                        <span className="text-muted">
+                            <s>{product.oldPrice.toLocaleString("vi-VN")}đ</s>
+                        </span>
                     </div>
 
                     {/* Ô thời gian bảo hành */}
@@ -48,7 +59,9 @@ export default async function Page({ params }: Props) {
                         Bảo hành: {product.warranty} tháng
                     </p>
 
-                    <p className="mb-1"><b>Mô tả sản phẩm</b></p>
+                    <p className="mb-1">
+                        <b>Mô tả sản phẩm</b>
+                    </p>
                     <p className="mb-1">CPU: {spec.cpu}</p>
                     <p className="mb-1">RAM: {spec.ram}</p>
                     <p className="mb-1">Ổ cứng: {spec.storage}</p>
@@ -57,18 +70,40 @@ export default async function Page({ params }: Props) {
                     <div className="mb-3">
                         <h5>Phân loại:</h5>
                         <div className="btn-group-vertical" role="group" aria-label="Phân loại">
-                            <input type="radio" className="btn-check" name="options" id="option1" autoComplete="off" defaultChecked />
-                            <label className="btn btn-outline-primary" htmlFor="option1">Lựa chọn 1</label>
+                            <input
+                                type="radio"
+                                className="btn-check"
+                                name="options"
+                                id="option1"
+                                autoComplete="off"
+                                defaultChecked
+                            />
+                            <label className="btn btn-outline-primary" htmlFor="option1">
+                                Lựa chọn 1
+                            </label>
                             <input type="radio" className="btn-check" name="options" id="option2" autoComplete="off" />
-                            <label className="btn btn-outline-primary" htmlFor="option2">Lựa chọn 2</label>
+                            <label className="btn btn-outline-primary" htmlFor="option2">
+                                Lựa chọn 2
+                            </label>
                             <input type="radio" className="btn-check" name="options" id="option3" autoComplete="off" />
-                            <label className="btn btn-outline-primary" htmlFor="option3">Lựa chọn 3</label>
+                            <label className="btn btn-outline-primary" htmlFor="option3">
+                                Lựa chọn 3
+                            </label>
                         </div>
                     </div>
 
                     <div className="mb-3 d-flex align-items-center gap-2">
-                        <label htmlFor="quantity" className="form-label mb-0">Số lượng:</label>
-                        <input type="number" className="form-control" id="quantity" defaultValue={1} min={1} style={{ width: '80px' }} />
+                        <label htmlFor="quantity" className="form-label mb-0">
+                            Số lượng:
+                        </label>
+                        <input
+                            type="number"
+                            className="form-control"
+                            id="quantity"
+                            defaultValue={1}
+                            min={1}
+                            style={{ width: "80px" }}
+                        />
                     </div>
 
                     <Link href="/cart" className="btn btn-primary btn-lg mb-3 me-2">
@@ -120,7 +155,7 @@ export default async function Page({ params }: Props) {
                         <div className="col-3 fw-bold">Dung lượng pin</div>
                         <div className="col-9">{spec.battery}</div>
                     </div>
-                    
+
                     <div className="row mt-3">
                         <div className="col-3 fw-bold">Hệ điều hành</div>
                         <div className="col-9">{spec.os}</div>

@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import { useRouter } from "next/navigation";
 
@@ -10,8 +10,8 @@ export default function CartModal() {
             <div className="modal-dialog modal-dialog-centered">
                 <div className="modal-content">
                     <div className="modal-body text-center">
-                        <i className="bi bi-question-circle-fill text-danger me-2" style={{ fontSize: '3.5rem' }}></i>
-                        
+                        <i className="bi bi-question-circle-fill text-danger me-2" style={{ fontSize: "3.5rem" }}></i>
+
                         <h1 className="modal-title fs-5 mb-3" id="deleteCartModalLabel">
                             Xóa giỏ hàng
                         </h1>
@@ -21,11 +21,11 @@ export default function CartModal() {
 
                     <div className="modal-footer">
                         {/* Chuyển giỏ hàng sang empty */}
-                        <button 
+                        <button
                             type="button"
                             className="btn btn-danger"
                             data-bs-dismiss="modal"
-                            onClick={() => router.push('/cart/empty')}
+                            onClick={() => router.push("/cart/empty")}
                         >
                             Xác nhận
                         </button>
@@ -37,5 +37,5 @@ export default function CartModal() {
                 </div>
             </div>
         </div>
-    )
+    );
 }

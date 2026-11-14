@@ -23,7 +23,7 @@ export const products: Product[] = [
             "/images/products/1/laptop3.webp",
             "/images/products/1/laptop4.webp",
         ],
-        warranty: 12
+        warranty: 12,
     },
     {
         id: 2,
@@ -38,7 +38,7 @@ export const products: Product[] = [
             "/images/products/2/laptop3.webp",
             "/images/products/2/laptop4.webp",
         ],
-        warranty: 24
+        warranty: 24,
     },
     {
         id: 3,
@@ -53,7 +53,7 @@ export const products: Product[] = [
             "/images/products/3/laptop3.webp",
             "/images/products/3/laptop4.webp",
         ],
-        warranty: 24
+        warranty: 24,
     },
     {
         id: 4,
@@ -68,7 +68,7 @@ export const products: Product[] = [
             "/images/products/4/laptop3.webp",
             "/images/products/4/laptop4.webp",
         ],
-        warranty: 12
+        warranty: 12,
     },
     {
         id: 5,
@@ -83,6 +83,6 @@ export const products: Product[] = [
             "/images/products/5/laptop3.webp",
             "/images/products/5/laptop4.webp",
         ],
-        warranty: 24
-    }
-]
+        warranty: 24,
+    },
+];

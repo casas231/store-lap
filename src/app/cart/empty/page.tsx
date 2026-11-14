@@ -6,8 +6,14 @@ export default function Page() {
             {/* Thanh điều hướng */}
             <nav aria-label="breadcrumb" className="mt-3">
                 <ol className="breadcrumb">
-                    <li className="breadcrumb-item"><Link className="text-decoration-none" href="/">Trang chủ</Link></li>
-                    <li className="breadcrumb-item active" aria-current="page">Thông tin giỏ hàng</li>
+                    <li className="breadcrumb-item">
+                        <Link className="text-decoration-none" href="/">
+                            Trang chủ
+                        </Link>
+                    </li>
+                    <li className="breadcrumb-item active" aria-current="page">
+                        Thông tin giỏ hàng
+                    </li>
                 </ol>
             </nav>
 

@@ -1,5 +1,5 @@
-import { products } from '@/data/products';
-import Link from 'next/link';
+import { products } from "@/data/products";
+import Link from "next/link";
 
 export default function ProductCard() {
     return (
@@ -10,29 +10,29 @@ export default function ProductCard() {
                         <img src={product.image} className="card-img-top" alt={product.name} />
 
                         <div className="card-body d-flex flex-column">
-                            <h6 
-                                className="card-title" 
-                                style={{ 
-                                    display: '-webkit-box', 
-                                    WebkitLineClamp: 2, 
-                                    WebkitBoxOrient: 'vertical', 
-                                    overflow: 'hidden' 
+                            <h6
+                                className="card-title"
+                                style={{
+                                    display: "-webkit-box",
+                                    WebkitLineClamp: 2,
+                                    WebkitBoxOrient: "vertical",
+                                    overflow: "hidden",
                                 }}
                             >
                                 <Link href={product.slug} className="text-decoration-none text-dark">
                                     {product.name}
                                 </Link>
                             </h6>
-                            
+
                             <div className="mt-auto">
-                                <h5 className="card-text" style={{ color: 'red' }}>
-                                    {product.price.toLocaleString('vi-VN')}đ
+                                <h5 className="card-text" style={{ color: "red" }}>
+                                    {product.price.toLocaleString("vi-VN")}đ
                                 </h5>
 
                                 <p className="card-text text-muted">
-                                    <s>{product.oldPrice.toLocaleString('vi-VN')}đ</s>
+                                    <s>{product.oldPrice.toLocaleString("vi-VN")}đ</s>
                                 </p>
-                                
+
                                 <Link href="/cart" className="btn btn-danger">
                                     THÊM VÀO GIỎ
                                 </Link>
@@ -42,5 +42,5 @@ export default function ProductCard() {
                 </div>
             ))}
         </div>
-    )
+    );
 }
