@@ -1,29 +1,30 @@
-import 'bootstrap/dist/css/bootstrap.min.css';
-import 'bootstrap-icons/font/bootstrap-icons.css'
-import BootstrapClient from '@/components/common/BootstrapClient';
-import Header from '@/components/layout/Header';
-import Footer from '@/components/layout/Footer';
-import { Metadata } from 'next';
+import "bootstrap/dist/css/bootstrap.min.css";
+import "bootstrap-icons/font/bootstrap-icons.css";
+import BootstrapClient from "@/components/common/BootstrapClient";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import { Metadata } from "next";
+import { ToastContainer } from "react-toastify";
 
 export const metadata: Metadata = {
-    title: "StoreLap",
-    description: "Cửa hàng bán laptop, phụ kiện"
+  title: "StoreLap",
+  description: "Cửa hàng bán laptop, phụ kiện",
 };
 
-export default function RootLayout({
-    children,
-}: {
-    children: React.ReactNode;
-}) {
-    return (
-        <html lang="vi" data-scroll-behavior="smooth">
-            <body>
-                <Header />
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="vi" data-scroll-behavior="smooth">
+      <body>
+        <Header />
 
-                <main className="container-lg">{children}<BootstrapClient /></main>
-                
-                <Footer />
-            </body>
-        </html>
-    );
+        <main className="container-lg">
+          {children}
+          <BootstrapClient />
+        </main>
+
+        <Footer />
+        <ToastContainer position="top-right" autoClose={3000} />
+      </body>
+    </html>
+  );
 }
