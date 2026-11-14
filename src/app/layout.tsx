@@ -4,6 +4,7 @@ import BootstrapClient from "@/components/common/BootstrapClient";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Metadata } from "next";
+import { ToastContainer } from "react-toastify";
 
 export const metadata: Metadata = {
     title: "StoreLap",
@@ -26,6 +27,7 @@ export default function RootLayout({
                 </main>
 
                 <Footer />
+                <ToastContainer position="top-right" autoClose={3000} />
             </body>
         </html>
     );
