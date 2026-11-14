@@ -11,11 +11,7 @@ export const metadata: Metadata = {
     description: "Cửa hàng bán laptop, phụ kiện",
 };
 
-export default function RootLayout({
-    children,
-}: {
-    children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
         <html lang="vi" data-scroll-behavior="smooth">
             <body>

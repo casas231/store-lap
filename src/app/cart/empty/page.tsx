@@ -18,13 +18,8 @@ export default function Page() {
             </nav>
 
             <div className="text-center" style={{ padding: "90px 0" }}>
-                <h5 className="fw-bold">
-                    Không có sản phẩm nào trong giỏ hàng, vui lòng quay lại
-                </h5>
-                <Link
-                    href="/"
-                    className="text-decoration-none text-danger fw-bold"
-                >
+                <h5 className="fw-bold">Không có sản phẩm nào trong giỏ hàng, vui lòng quay lại</h5>
+                <Link href="/" className="text-decoration-none text-danger fw-bold">
                     <i className="bi bi-arrow-left"></i> Quay lại trang chủ
                 </Link>
             </div>

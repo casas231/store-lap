@@ -44,25 +44,20 @@ const SignupForm = ({ className, ...props }: React.ComponentProps<"form">) => {
 
     async function onSubmit(values: z.TypeOf<typeof formSchema>) {
         try {
-            const response = await fetch(
-                `${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/auth/register`,
-                {
-                    credentials: "include",
-                    method: "POST",
-                    body: JSON.stringify(values),
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
+            const response = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/auth/register`, {
+                credentials: "include",
+                method: "POST",
+                body: JSON.stringify(values),
+                headers: {
+                    "Content-Type": "application/json",
                 },
-            );
+            });
             const data = await response.json();
             console.log(data);
             if (data.status === "success") {
                 toast.success("Đăng ký thành công, kiểm tra email để xác nhận");
             } else {
-                toast.error(
-                    data.error ? Object.values(data.error)[0] : data.message,
-                );
+                toast.error(data.error ? Object.values(data.error)[0] : data.message);
             }
         } catch (err) {
             console.error(err);
@@ -75,26 +70,16 @@ const SignupForm = ({ className, ...props }: React.ComponentProps<"form">) => {
             <div className="col-12 col-md-8 col-lg-6">
                 <div className="p-4 bg-white border rounded">
                     <h4 className="text-center mb-4">Đăng ký tài khoản</h4>
-                    <form
-                        {...props}
-                        id="register-form"
-                        onSubmit={form.handleSubmit(onSubmit)}
-                        noValidate
-                    >
+                    <form {...props} id="register-form" onSubmit={form.handleSubmit(onSubmit)} noValidate>
                         {/* Họ và tên */}
                         <Controller
                             name="fullName"
                             control={form.control}
                             render={({ field, fieldState }) => (
-                                <div
-                                    className="mb-3"
-                                    data-invalid={fieldState.invalid}
-                                >
+                                <div className="mb-3" data-invalid={fieldState.invalid}>
                                     <label className="form-label">
                                         Họ và tên
-                                        <span className="text-danger fw-bold">
-                                            *
-                                        </span>
+                                        <span className="text-danger fw-bold">*</span>
                                     </label>
                                     <input
                                         {...field}
@@ -104,9 +89,7 @@ const SignupForm = ({ className, ...props }: React.ComponentProps<"form">) => {
                                         required
                                     />
                                     {fieldState.invalid && (
-                                        <div className="invalid-feedback">
-                                            {fieldState.error?.message}
-                                        </div>
+                                        <div className="invalid-feedback">{fieldState.error?.message}</div>
                                     )}
                                 </div>
                             )}
@@ -117,15 +100,10 @@ const SignupForm = ({ className, ...props }: React.ComponentProps<"form">) => {
                             name="phone"
                             control={form.control}
                             render={({ field, fieldState }) => (
-                                <div
-                                    className="mb-3"
-                                    data-invalid={fieldState.invalid}
-                                >
+                                <div className="mb-3" data-invalid={fieldState.invalid}>
                                     <label className="form-label">
                                         Số điện thoại
-                                        <span className="text-danger fw-bold">
-                                            *
-                                        </span>
+                                        <span className="text-danger fw-bold">*</span>
                                     </label>
                                     <input
                                         {...field}
@@ -135,9 +113,7 @@ const SignupForm = ({ className, ...props }: React.ComponentProps<"form">) => {
                                         required
                                     />
                                     {fieldState.invalid && (
-                                        <div className="invalid-feedback">
-                                            {fieldState.error?.message}
-                                        </div>
+                                        <div className="invalid-feedback">{fieldState.error?.message}</div>
                                     )}
                                 </div>
                             )}
@@ -148,15 +124,10 @@ const SignupForm = ({ className, ...props }: React.ComponentProps<"form">) => {
                             name="address"
                             control={form.control}
                             render={({ field, fieldState }) => (
-                                <div
-                                    className="mb-3"
-                                    data-invalid={fieldState.invalid}
-                                >
+                                <div className="mb-3" data-invalid={fieldState.invalid}>
                                     <label className="form-label">
                                         Địa chỉ
-                                        <span className="text-danger fw-bold">
-                                            *
-                                        </span>
+                                        <span className="text-danger fw-bold">*</span>
                                     </label>
                                     <input
                                         {...field}
@@ -166,9 +137,7 @@ const SignupForm = ({ className, ...props }: React.ComponentProps<"form">) => {
                                         required
                                     />
                                     {fieldState.invalid && (
-                                        <div className="invalid-feedback">
-                                            {fieldState.error?.message}
-                                        </div>
+                                        <div className="invalid-feedback">{fieldState.error?.message}</div>
                                     )}
                                 </div>
                             )}
@@ -179,15 +148,10 @@ const SignupForm = ({ className, ...props }: React.ComponentProps<"form">) => {
                             name="email"
                             control={form.control}
                             render={({ field, fieldState }) => (
-                                <div
-                                    className="mb-3"
-                                    data-invalid={fieldState.invalid}
-                                >
+                                <div className="mb-3" data-invalid={fieldState.invalid}>
                                     <label className="form-label">
                                         Email
-                                        <span className="text-danger fw-bold">
-                                            *
-                                        </span>
+                                        <span className="text-danger fw-bold">*</span>
                                     </label>
                                     <input
                                         {...field}
@@ -197,9 +161,7 @@ const SignupForm = ({ className, ...props }: React.ComponentProps<"form">) => {
                                         required
                                     />
                                     {fieldState.invalid && (
-                                        <div className="invalid-feedback">
-                                            {fieldState.error?.message}
-                                        </div>
+                                        <div className="invalid-feedback">{fieldState.error?.message}</div>
                                     )}
                                 </div>
                             )}
@@ -210,30 +172,21 @@ const SignupForm = ({ className, ...props }: React.ComponentProps<"form">) => {
                             name="password"
                             control={form.control}
                             render={({ field, fieldState }) => (
-                                <div
-                                    className="mb-3"
-                                    data-invalid={fieldState.invalid}
-                                >
+                                <div className="mb-3" data-invalid={fieldState.invalid}>
                                     <label className="form-label">
                                         Mật khẩu
-                                        <span className="text-danger fw-bold">
-                                            *
-                                        </span>
+                                        <span className="text-danger fw-bold">*</span>
                                     </label>
                                     <input
                                         {...field}
                                         className={`form-control ${fieldState.invalid ? "is-invalid" : ""}`}
                                         aria-invalid={fieldState.invalid}
-                                        type={
-                                            showPassword ? "text" : "password"
-                                        }
+                                        type={showPassword ? "text" : "password"}
                                         autoComplete="off"
                                         required
                                     />
                                     {fieldState.invalid && (
-                                        <div className="invalid-feedback">
-                                            {fieldState.error?.message}
-                                        </div>
+                                        <div className="invalid-feedback">{fieldState.error?.message}</div>
                                     )}
                                 </div>
                             )}
@@ -244,30 +197,21 @@ const SignupForm = ({ className, ...props }: React.ComponentProps<"form">) => {
                             name="confirmPassword"
                             control={form.control}
                             render={({ field, fieldState }) => (
-                                <div
-                                    className="mb-3"
-                                    data-invalid={fieldState.invalid}
-                                >
+                                <div className="mb-3" data-invalid={fieldState.invalid}>
                                     <label className="form-label">
                                         Nhập lại mật khẩu
-                                        <span className="text-danger fw-bold">
-                                            *
-                                        </span>
+                                        <span className="text-danger fw-bold">*</span>
                                     </label>
                                     <input
                                         {...field}
                                         className={`form-control ${fieldState.invalid ? "is-invalid" : ""}`}
                                         aria-invalid={fieldState.invalid}
-                                        type={
-                                            showPassword ? "text" : "password"
-                                        }
+                                        type={showPassword ? "text" : "password"}
                                         autoComplete="off"
                                         required
                                     />
                                     {fieldState.invalid && (
-                                        <div className="invalid-feedback">
-                                            {fieldState.error?.message}
-                                        </div>
+                                        <div className="invalid-feedback">{fieldState.error?.message}</div>
                                     )}
                                 </div>
                             )}
@@ -279,31 +223,19 @@ const SignupForm = ({ className, ...props }: React.ComponentProps<"form">) => {
                                 type="checkbox"
                                 id="showPass"
                                 checked={showPassword}
-                                onChange={(e) =>
-                                    setShowPassword(e.target.checked)
-                                }
+                                onChange={(e) => setShowPassword(e.target.checked)}
                             />
-                            <label
-                                className="form-check-label"
-                                htmlFor="showPass"
-                            >
+                            <label className="form-check-label" htmlFor="showPass">
                                 Hiển thị mật khẩu
                             </label>
                         </div>
 
-                        <button
-                            type="submit"
-                            form="register-form"
-                            className="btn btn-danger px-4 py-2 mb-3"
-                        >
+                        <button type="submit" form="register-form" className="btn btn-danger px-4 py-2 mb-3">
                             ĐĂNG KÝ
                         </button>
 
                         <div className="d-flex justify-content-between align-items-center">
-                            <Link
-                                href="/login"
-                                className="text-decoration-none text-dark"
-                            >
+                            <Link href="/login" className="text-decoration-none text-dark">
                                 BẠN ĐÃ CÓ SẴN TÀI KHOẢN
                             </Link>
                         </div>

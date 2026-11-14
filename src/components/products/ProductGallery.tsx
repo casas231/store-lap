@@ -12,12 +12,7 @@ export default function ProductGallery({ image, thumbnails }: Props) {
 
     return (
         <div className="col-md-6 mb-4">
-            <img
-                src={mainImage}
-                alt="Laptop"
-                className="img-fluid rounded mb-3 product-image"
-                id="mainImage"
-            />
+            <img src={mainImage} alt="Laptop" className="img-fluid rounded mb-3 product-image" id="mainImage" />
 
             <div className="d-flex justify-content-between gap-2">
                 {thumbnails.map((src, index) => (

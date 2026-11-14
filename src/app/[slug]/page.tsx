@@ -28,10 +28,7 @@ export default async function Page({ params }: Props) {
                         </Link>
                     </li>
                     <li className="breadcrumb-item">
-                        <Link
-                            className="text-decoration-none"
-                            href="/laptop-gaming"
-                        >
+                        <Link className="text-decoration-none" href="/laptop-gaming">
                             LAPTOP GAMING
                         </Link>
                     </li>
@@ -43,10 +40,7 @@ export default async function Page({ params }: Props) {
 
             <div className="row mt-3">
                 {/* Ảnh sản phẩm + 4 ảnh nhỏ */}
-                <ProductGallery
-                    image={product.thumbnails[0]}
-                    thumbnails={product.thumbnails}
-                />
+                <ProductGallery image={product.thumbnails[0]} thumbnails={product.thumbnails} />
 
                 <div className="col-md-6">
                     <h5 className="mb-3">{product.name}</h5>
@@ -75,11 +69,7 @@ export default async function Page({ params }: Props) {
 
                     <div className="mb-3">
                         <h5>Phân loại:</h5>
-                        <div
-                            className="btn-group-vertical"
-                            role="group"
-                            aria-label="Phân loại"
-                        >
+                        <div className="btn-group-vertical" role="group" aria-label="Phân loại">
                             <input
                                 type="radio"
                                 className="btn-check"
@@ -88,36 +78,15 @@ export default async function Page({ params }: Props) {
                                 autoComplete="off"
                                 defaultChecked
                             />
-                            <label
-                                className="btn btn-outline-primary"
-                                htmlFor="option1"
-                            >
+                            <label className="btn btn-outline-primary" htmlFor="option1">
                                 Lựa chọn 1
                             </label>
-                            <input
-                                type="radio"
-                                className="btn-check"
-                                name="options"
-                                id="option2"
-                                autoComplete="off"
-                            />
-                            <label
-                                className="btn btn-outline-primary"
-                                htmlFor="option2"
-                            >
+                            <input type="radio" className="btn-check" name="options" id="option2" autoComplete="off" />
+                            <label className="btn btn-outline-primary" htmlFor="option2">
                                 Lựa chọn 2
                             </label>
-                            <input
-                                type="radio"
-                                className="btn-check"
-                                name="options"
-                                id="option3"
-                                autoComplete="off"
-                            />
-                            <label
-                                className="btn btn-outline-primary"
-                                htmlFor="option3"
-                            >
+                            <input type="radio" className="btn-check" name="options" id="option3" autoComplete="off" />
+                            <label className="btn btn-outline-primary" htmlFor="option3">
                                 Lựa chọn 3
                             </label>
                         </div>
@@ -137,17 +106,11 @@ export default async function Page({ params }: Props) {
                         />
                     </div>
 
-                    <Link
-                        href="/cart"
-                        className="btn btn-primary btn-lg mb-3 me-2"
-                    >
+                    <Link href="/cart" className="btn btn-primary btn-lg mb-3 me-2">
                         <i className="bi bi-cart-plus"></i> ĐẶT HÀNG
                     </Link>
 
-                    <Link
-                        href="/cart"
-                        className="btn btn-outline-secondary btn-lg mb-3"
-                    >
+                    <Link href="/cart" className="btn btn-outline-secondary btn-lg mb-3">
                         <i className="bi bi-cart"></i> THÊM VÀO GIỎ
                     </Link>
                 </div>
@@ -155,9 +118,7 @@ export default async function Page({ params }: Props) {
 
             {/* Thẻ thông số kỹ thuật */}
             <div className="card mt-3">
-                <h5 className="card-header text-bg-primary p-3">
-                    THÔNG SỐ KỸ THUẬT
-                </h5>
+                <h5 className="card-header text-bg-primary p-3">THÔNG SỐ KỸ THUẬT</h5>
 
                 <div className="card-body">
                     <div className="row">

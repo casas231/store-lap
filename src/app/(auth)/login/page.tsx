@@ -32,30 +32,17 @@ export default function Page() {
                             <div className="mb-3">
                                 <label className="form-label">
                                     Email
-                                    <span className="text-danger fw-bold">
-                                        *
-                                    </span>
+                                    <span className="text-danger fw-bold">*</span>
                                 </label>
-                                <input
-                                    type="email"
-                                    className="form-control"
-                                    required
-                                />
+                                <input type="email" className="form-control" required />
                             </div>
 
                             <div className="mb-3">
                                 <label className="form-label">
                                     Mật khẩu
-                                    <span className="text-danger fw-bold">
-                                        *
-                                    </span>
+                                    <span className="text-danger fw-bold">*</span>
                                 </label>
-                                <input
-                                    type={inputType}
-                                    className="form-control"
-                                    minLength={8}
-                                    required
-                                />
+                                <input type={inputType} className="form-control" minLength={8} required />
                             </div>
 
                             <div className="form-check mb-2">
@@ -66,47 +53,28 @@ export default function Page() {
                                     checked={showPassword}
                                     onChange={togglePassword}
                                 />
-                                <label
-                                    className="form-check-label"
-                                    htmlFor="showPass"
-                                >
+                                <label className="form-check-label" htmlFor="showPass">
                                     Hiển thị mật khẩu
                                 </label>
                             </div>
 
                             <div className="form-check mb-3">
-                                <input
-                                    className="form-check-input"
-                                    type="checkbox"
-                                    id="rememberMe"
-                                />
-                                <label
-                                    className="form-check-label"
-                                    htmlFor="rememberMe"
-                                >
+                                <input className="form-check-input" type="checkbox" id="rememberMe" />
+                                <label className="form-check-label" htmlFor="rememberMe">
                                     Lưu lại mật khẩu
                                 </label>
                             </div>
 
                             {/* Nút đăng nhập */}
-                            <button
-                                type="submit"
-                                className="btn btn-danger px-4 py-2 mb-3"
-                            >
+                            <button type="submit" className="btn btn-danger px-4 py-2 mb-3">
                                 ĐĂNG NHẬP
                             </button>
 
                             <div className="d-flex justify-content-between align-items-center">
-                                <Link
-                                    href="/signup"
-                                    className="text-decoration-none text-dark"
-                                >
+                                <Link href="/signup" className="text-decoration-none text-dark">
                                     ĐĂNG KÝ TÀI KHOẢN
                                 </Link>
-                                <Link
-                                    href="/forgot"
-                                    className="text-decoration-none text-dark"
-                                >
+                                <Link href="/forgot" className="text-decoration-none text-dark">
                                     Quên mật khẩu?
                                 </Link>
                             </div>

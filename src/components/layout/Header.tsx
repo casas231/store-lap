@@ -7,13 +7,7 @@ export default function Header() {
             <div className="container-lg">
                 {/* Logo */}
                 <Link className="navbar-brand me-lg-4" href="/">
-                    <Image
-                        src="/logo.png"
-                        alt="PCStore"
-                        width={169}
-                        height={60}
-                        priority
-                    />
+                    <Image src="/logo.png" alt="PCStore" width={169} height={60} priority />
                 </Link>
 
                 {/* Nút dropdown cho responsive */}
@@ -29,25 +23,16 @@ export default function Header() {
                     <span className="navbar-toggler-icon" />
                 </button>
 
-                <div
-                    className="collapse navbar-collapse"
-                    id="navbarSupportedContent"
-                >
+                <div className="collapse navbar-collapse" id="navbarSupportedContent">
                     {/* Thanh tìm kiếm */}
-                    <form
-                        className="d-flex col-lg-6 mx-lg-auto my-2 my-lg-0"
-                        role="search"
-                    >
+                    <form className="d-flex col-lg-6 mx-lg-auto my-2 my-lg-0" role="search">
                         <input
                             className="form-control me-2"
                             type="search"
                             placeholder="Tìm kiếm sản phẩm..."
                             aria-label="Search"
                         />
-                        <button
-                            className="btn btn-outline-success text-nowrap"
-                            type="submit"
-                        >
+                        <button className="btn btn-outline-success text-nowrap" type="submit">
                             Tìm kiếm
                         </button>
                     </form>
@@ -88,34 +73,22 @@ export default function Header() {
 
                     <ul className="dropdown-menu">
                         <li>
-                            <Link
-                                className="dropdown-item"
-                                href="/laptop-gaming"
-                            >
+                            <Link className="dropdown-item" href="/laptop-gaming">
                                 LAPTOP GAMING
                             </Link>
                         </li>
                         <li>
-                            <Link
-                                className="dropdown-item"
-                                href="/laptop-van-phong"
-                            >
+                            <Link className="dropdown-item" href="/laptop-van-phong">
                                 LAPTOP VĂN PHÒNG
                             </Link>
                         </li>
                         <li>
-                            <Link
-                                className="dropdown-item"
-                                href="/laptop-do-hoa"
-                            >
+                            <Link className="dropdown-item" href="/laptop-do-hoa">
                                 LAPTOP ĐỒ HỌA
                             </Link>
                         </li>
                         <li>
-                            <Link
-                                className="dropdown-item"
-                                href="/laptop-mong-nhe"
-                            >
+                            <Link className="dropdown-item" href="/laptop-mong-nhe">
                                 LAPTOP MỎNG NHẸ
                             </Link>
                         </li>
@@ -127,34 +100,19 @@ export default function Header() {
                     </ul>
                 </div>
 
-                <Link
-                    className="btn btn-outline-primary d-none d-lg-block"
-                    href="/laptop-gaming"
-                >
+                <Link className="btn btn-outline-primary d-none d-lg-block" href="/laptop-gaming">
                     LAPTOP GAMING
                 </Link>
-                <Link
-                    className="btn btn-outline-primary d-none d-lg-block"
-                    href="/laptop-van-phong"
-                >
+                <Link className="btn btn-outline-primary d-none d-lg-block" href="/laptop-van-phong">
                     LAPTOP VĂN PHÒNG
                 </Link>
-                <Link
-                    className="btn btn-outline-primary d-none d-lg-block"
-                    href="/laptop-do-hoa"
-                >
+                <Link className="btn btn-outline-primary d-none d-lg-block" href="/laptop-do-hoa">
                     LAPTOP ĐỒ HỌA
                 </Link>
-                <Link
-                    className="btn btn-outline-primary d-none d-lg-block"
-                    href="/laptop-mong-nhe"
-                >
+                <Link className="btn btn-outline-primary d-none d-lg-block" href="/laptop-mong-nhe">
                     LAPTOP MỎNG NHẸ
                 </Link>
-                <Link
-                    className="btn btn-outline-primary d-none d-lg-block"
-                    href="/laptop-cu"
-                >
+                <Link className="btn btn-outline-primary d-none d-lg-block" href="/laptop-cu">
                     LAPTOP CŨ
                 </Link>
             </div>

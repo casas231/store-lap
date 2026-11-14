@@ -56,12 +56,8 @@ export default function Page() {
                                     </Link>
 
                                     <span>
-                                        <span className="fw-bold">
-                                            Bảo hành:{" "}
-                                        </span>
-                                        <span className="text-danger">
-                                            12 tháng
-                                        </span>
+                                        <span className="fw-bold">Bảo hành: </span>
+                                        <span className="text-danger">12 tháng</span>
                                     </span>
                                 </div>
                             </div>
@@ -87,10 +83,7 @@ export default function Page() {
                         </div>
 
                         <div className="col-md-1 d-flex justify-content-center align-items-center">
-                            <button
-                                type="button"
-                                className="bg-transparent border-0 p-0"
-                            >
+                            <button type="button" className="bg-transparent border-0 p-0">
                                 <i className="bi bi-trash"></i>
                             </button>
                         </div>
@@ -100,8 +93,7 @@ export default function Page() {
                 <hr></hr>
 
                 <h6 className="text-end me-3 mb-3">
-                    Tổng tiền:{" "}
-                    <span className="h5 fw-bold text-danger">18.290.000đ</span>
+                    Tổng tiền: <span className="h5 fw-bold text-danger">18.290.000đ</span>
                 </h6>
             </div>
 
@@ -111,92 +103,44 @@ export default function Page() {
                     <div className="row">
                         <div className="col-md-6 customer-info">
                             <h5>THÔNG TIN NGƯỜI MUA</h5>
-                            <p>
-                                Để tiếp tục đặt hàng, quý khách xin vui lòng
-                                nhập thông tin bên dưới
-                            </p>
+                            <p>Để tiếp tục đặt hàng, quý khách xin vui lòng nhập thông tin bên dưới</p>
 
                             <div className="mb-3 row align-items-center">
-                                <label
-                                    htmlFor="name"
-                                    className="col-sm-3 col-form-label"
-                                >
+                                <label htmlFor="name" className="col-sm-3 col-form-label">
                                     Họ tên
-                                    <span className="text-danger fw-bold">
-                                        *
-                                    </span>
+                                    <span className="text-danger fw-bold">*</span>
                                 </label>
                                 <div className="col-sm-9">
-                                    <input
-                                        type="text"
-                                        className="form-control"
-                                        id="name"
-                                        required
-                                    />
+                                    <input type="text" className="form-control" id="name" required />
                                 </div>
 
-                                <label
-                                    htmlFor="phone"
-                                    className="col-sm-3 col-form-label mt-3"
-                                >
+                                <label htmlFor="phone" className="col-sm-3 col-form-label mt-3">
                                     SĐT
-                                    <span className="text-danger fw-bold">
-                                        *
-                                    </span>
+                                    <span className="text-danger fw-bold">*</span>
                                 </label>
                                 <div className="col-sm-9 mt-3">
-                                    <input
-                                        type="text"
-                                        className="form-control"
-                                        id="phone"
-                                        required
-                                    />
+                                    <input type="text" className="form-control" id="phone" required />
                                 </div>
 
-                                <label
-                                    htmlFor="email"
-                                    className="col-sm-3 col-form-label mt-3"
-                                >
+                                <label htmlFor="email" className="col-sm-3 col-form-label mt-3">
                                     Email
-                                    <span className="text-danger fw-bold">
-                                        *
-                                    </span>
+                                    <span className="text-danger fw-bold">*</span>
                                 </label>
                                 <div className="col-sm-9 mt-3">
-                                    <input
-                                        type="email"
-                                        className="form-control"
-                                        id="email"
-                                        required
-                                    />
+                                    <input type="email" className="form-control" id="email" required />
                                 </div>
 
-                                <label
-                                    htmlFor="address"
-                                    className="col-sm-3 col-form-label mt-3"
-                                >
+                                <label htmlFor="address" className="col-sm-3 col-form-label mt-3">
                                     Địa chỉ
-                                    <span className="text-danger fw-bold">
-                                        *
-                                    </span>
+                                    <span className="text-danger fw-bold">*</span>
                                 </label>
                                 <div className="col-sm-9 mt-3">
-                                    <textarea
-                                        className="form-control"
-                                        id="address"
-                                        rows={2}
-                                        required
-                                    ></textarea>
+                                    <textarea className="form-control" id="address" rows={2} required></textarea>
                                 </div>
 
-                                <label
-                                    htmlFor="city"
-                                    className="col-sm-3 col-form-label mt-3"
-                                >
+                                <label htmlFor="city" className="col-sm-3 col-form-label mt-3">
                                     Tỉnh/Thành phố
-                                    <span className="text-danger fw-bold">
-                                        *
-                                    </span>
+                                    <span className="text-danger fw-bold">*</span>
                                 </label>
                                 <div className="col-sm-9 mt-3">
                                     <select
@@ -206,23 +150,16 @@ export default function Page() {
                                         defaultValue=""
                                         required
                                     >
-                                        <option value="">
-                                            Chọn Tỉnh/Thành phố
-                                        </option>
+                                        <option value="">Chọn Tỉnh/Thành phố</option>
                                         <option value="1">Hà Nội</option>
                                         <option value="2">Hồ Chí Minh</option>
                                         <option value="3">Đà Nẵng</option>
                                     </select>
                                 </div>
 
-                                <label
-                                    htmlFor="ward"
-                                    className="col-sm-3 col-form-label mt-3"
-                                >
+                                <label htmlFor="ward" className="col-sm-3 col-form-label mt-3">
                                     Phường/Xã
-                                    <span className="text-danger fw-bold">
-                                        *
-                                    </span>
+                                    <span className="text-danger fw-bold">*</span>
                                 </label>
                                 <div className="col-sm-9 mt-3">
                                     <select
@@ -239,18 +176,11 @@ export default function Page() {
                                     </select>
                                 </div>
 
-                                <label
-                                    htmlFor="notes"
-                                    className="col-sm-3 col-form-label mt-3"
-                                >
+                                <label htmlFor="notes" className="col-sm-3 col-form-label mt-3">
                                     Ghi chú
                                 </label>
                                 <div className="col-sm-9 mt-3">
-                                    <textarea
-                                        className="form-control"
-                                        id="notes"
-                                        rows={3}
-                                    ></textarea>
+                                    <textarea className="form-control" id="notes" rows={3}></textarea>
                                 </div>
                             </div>
                         </div>
@@ -266,11 +196,7 @@ export default function Page() {
                                     aria-label="Mã Voucher"
                                     aria-describedby="voucher"
                                 />
-                                <button
-                                    className="btn btn-primary"
-                                    type="button"
-                                    id="voucher"
-                                >
+                                <button className="btn btn-primary" type="button" id="voucher">
                                     <i className="bi bi-ticket-detailed me-2"></i>
                                     Áp dụng mã voucher
                                 </button>
@@ -288,9 +214,7 @@ export default function Page() {
 
                             <div className="d-flex justify-content-between align-items-center">
                                 <span className="fw-bold">Thành tiền</span>
-                                <span className="h5 fw-bold text-danger">
-                                    18.290.000đ
-                                </span>
+                                <span className="h5 fw-bold text-danger">18.290.000đ</span>
                             </div>
 
                             <div className="d-flex justify-content-between align-items-center">
@@ -306,32 +230,21 @@ export default function Page() {
                                     id="acceptTerms"
                                     required
                                 />
-                                <label
-                                    className="form-check-label fw-bold"
-                                    htmlFor="acceptTerms"
-                                >
-                                    Tôi đã đọc và đồng ý với các Điều kiện giao
-                                    dịch chung của website
+                                <label className="form-check-label fw-bold" htmlFor="acceptTerms">
+                                    Tôi đã đọc và đồng ý với các Điều kiện giao dịch chung của website
                                 </label>
                             </div>
 
                             {/* In các file báo giá */}
                             <div className="row mt-3 g-2">
                                 <div className="d-grid col-12 col-md-6">
-                                    <button
-                                        type="button"
-                                        className="btn btn-dark fw-bold"
-                                    >
-                                        <i className="bi bi-printer me-2"></i>IN
-                                        BÁO GIÁ
+                                    <button type="button" className="btn btn-dark fw-bold">
+                                        <i className="bi bi-printer me-2"></i>IN BÁO GIÁ
                                     </button>
                                 </div>
 
                                 <div className="d-grid col-12 col-md-6">
-                                    <button
-                                        type="button"
-                                        className="btn btn-dark fw-bold"
-                                    >
+                                    <button type="button" className="btn btn-dark fw-bold">
                                         <i className="bi bi-file-earmark-excel me-2"></i>
                                         TẢI FILE EXCEL
                                     </button>
@@ -340,12 +253,8 @@ export default function Page() {
 
                             {/* Nút đặt mua */}
                             <div className="d-grid mt-2">
-                                <button
-                                    type="submit"
-                                    className="btn btn-danger fw-bold"
-                                >
-                                    <i className="bi bi-check2 me-2"></i>ĐẶT
-                                    HÀNG
+                                <button type="submit" className="btn btn-danger fw-bold">
+                                    <i className="bi bi-check2 me-2"></i>ĐẶT HÀNG
                                 </button>
                             </div>
                         </div>
