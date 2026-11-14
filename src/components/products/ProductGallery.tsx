@@ -4,10 +4,10 @@ import { useState } from 'react';
 
 type Props = {
     image: string;
-    thumbnails?: string[];
+    thumbnails: string[];
 }
 
-export default function ProductGallery({ image, thumbnails, }: Props) {
+export default function ProductGallery({ image, thumbnails }: Props) {
     const [mainImage, setMainImage] = useState(image);
 
     return (

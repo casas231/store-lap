@@ -3,10 +3,10 @@ export interface Product {
     slug: string;
     name: string;
     price: number;
-    oldPrice?: number;
+    oldPrice: number;
     image: string;
-    thumbnails?: string[];
-    warranty?: number;
+    thumbnails: string[];
+    warranty: number;
 }
 
 export const products: Product[] = [

@@ -30,7 +30,7 @@ export default function Page() {
 
                             <div className="mb-3">
                                 <label className="form-label">Mật khẩu<span className="text-danger fw-bold">*</span></label>
-                                <input type={inputType} className="form-control" required />
+                                <input type={inputType} className="form-control" minLength={8} required />
                             </div>
 
                             <div className="form-check mb-2">
