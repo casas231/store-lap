@@ -8,9 +8,10 @@ export default function Page() {
 
     return (
         <main>
+            {/* Thanh điều hướng */}
             <nav aria-label="breadcrumb" className="mt-3">
                 <ol className="breadcrumb">
-                    <li className="breadcrumb-item"><Link href="/">Trang chủ</Link></li>
+                    <li className="breadcrumb-item"><Link className="text-decoration-none" href="/">Trang chủ</Link></li>
                     <li className="breadcrumb-item active" aria-current="page">Đăng nhập tài khoản</li>
                 </ol>
             </nav>
@@ -20,6 +21,7 @@ export default function Page() {
                     <div className="p-4 bg-white border rounded">
                         <h4 className="text-center mb-4">Đăng nhập</h4>
 
+                        {/* Form nhập thông tin */}
                         <form>
                             <div className="mb-3">
                                 <label className="form-label">Email<span className="text-danger fw-bold">*</span></label>
@@ -41,6 +43,7 @@ export default function Page() {
                                 <label className="form-check-label" htmlFor="rememberMe">Lưu lại mật khẩu</label>
                             </div>
 
+                            {/* Nút đăng nhập */}
                             <button type="submit" className="btn btn-danger px-4 py-2 mb-3">ĐĂNG NHẬP</button>
 
                             <div className="d-flex justify-content-between align-items-center">

@@ -5,15 +5,18 @@ export default function Header() {
     return (
         <nav className="navbar sticky-top navbar-expand-lg bg-body-tertiary flex-column">
             <div className="container-lg">
+                {/* Logo */}
                 <Link className="navbar-brand me-lg-4" href="/">
                     <Image src="/logo.png" alt="PCStore" width={169} height={60} priority />
                 </Link>
 
+                {/* Nút dropdown cho responsive */}
                 <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                     <span className="navbar-toggler-icon" />
                 </button>
 
                 <div className="collapse navbar-collapse" id="navbarSupportedContent">
+                    {/* Thanh tìm kiếm */}
                     <form className="d-flex col-lg-6 mx-lg-auto my-2 my-lg-0" role="search">
                         <input className="form-control me-2" type="search" placeholder="Tìm kiếm sản phẩm..." aria-label="Search" />
                         <button className="btn btn-outline-success text-nowrap" type="submit">Tìm kiếm</button>
@@ -35,6 +38,7 @@ export default function Header() {
                 </div>
             </div>
 
+            {/* Thanh dưới navbar */}
             <div className="container-lg d-flex align-items-center justify-content-between mt-3">
                 <div className="dropdown">
                     <button className="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">

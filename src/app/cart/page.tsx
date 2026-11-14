@@ -5,20 +5,24 @@ import CartModal from "@/components/cart/CartModal";
 export default function Page() {
     return (
         <main>
+            {/* Thanh điều hướng */}
             <nav aria-label="breadcrumb" className="mt-3">
                 <ol className="breadcrumb">
-                    <li className="breadcrumb-item"><Link href="/">Trang chủ</Link></li>
+                    <li className="breadcrumb-item"><Link className="text-decoration-none" href="/">Trang chủ</Link></li>
                     <li className="breadcrumb-item active" aria-current="page">Thông tin giỏ hàng</li>
                 </ol>
             </nav>
 
             <div className="mt-3 d-flex justify-content-between align-items-center">
                 <span className="fw-bold">Giỏ hàng</span>
+
+                {/* Nút xóa toàn bộ giỏ hàng */}
                 <button type="button" className="bg-transparent border-0 p-0 text-danger fw-bold" data-bs-toggle="modal" data-bs-target="#deleteCartModal">
                     Xóa toàn bộ giỏ hàng
                 </button>
             </div>
 
+            {/* Danh sách sản phẩm trong giỏ hàng */}
             <div className="card mt-3">
                 <div className="card-body">
                     <div className="row cart-item">
@@ -66,6 +70,7 @@ export default function Page() {
                 </h6>
             </div>
 
+            {/* Thông tin người mua & áp voucher */}
             <form className="card mt-3">
                 <div className="card-body">
                     <div className="row">
@@ -172,6 +177,7 @@ export default function Page() {
                                 </label>
                             </div>
 
+                            {/* In các file báo giá */}
                             <div className="row mt-3 g-2">
                                 <div className="d-grid col-12 col-md-6">
                                     <button type="button" className="btn btn-dark fw-bold">
@@ -186,6 +192,7 @@ export default function Page() {
                                 </div>
                             </div>
 
+                            {/* Nút đặt mua */}
                             <div className="d-grid mt-2">
                                 <button type="submit" className="btn btn-danger fw-bold">
                                     <i className="bi bi-check2 me-2"></i>ĐẶT HÀNG

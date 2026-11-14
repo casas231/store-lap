@@ -19,15 +19,17 @@ export default async function Page({ params }: Props) {
 
     return (
         <main>
+            {/* Thanh điều hướng */}
             <nav aria-label="breadcrumb" className="mt-3">
                 <ol className="breadcrumb">
-                    <li className="breadcrumb-item"><Link href="/">Trang chủ</Link></li>
-                    <li className="breadcrumb-item"><Link href="/laptop-gaming">LAPTOP GAMING</Link></li>
+                    <li className="breadcrumb-item"><Link className="text-decoration-none" href="/">Trang chủ</Link></li>
+                    <li className="breadcrumb-item"><Link className="text-decoration-none" href="/laptop-gaming">LAPTOP GAMING</Link></li>
                     <li className="breadcrumb-item active" aria-current="page">{product.name}</li>
                 </ol>
             </nav>
 
             <div className="row mt-3">
+                {/* Ảnh sản phẩm + 4 ảnh nhỏ */}
                 <ProductGallery 
                     image={product.thumbnails[0]}
                     thumbnails={product.thumbnails}
@@ -37,10 +39,11 @@ export default async function Page({ params }: Props) {
                     <h5 className="mb-3">{product.name}</h5>
 
                     <div className="mb-3">
-                        <span className="h3 me-2" style={{color: 'red'}}><b>{product.price.toLocaleString()}đ</b></span>
-                        <span className="text-muted"><s>{product.oldPrice?.toLocaleString()}đ</s></span>
+                        <span className="h3 me-2" style={{color: 'red'}}><b>{product.price.toLocaleString('vi-VN')}đ</b></span>
+                        <span className="text-muted"><s>{product.oldPrice.toLocaleString('vi-VN')}đ</s></span>
                     </div>
 
+                    {/* Ô thời gian bảo hành */}
                     <p className="mb-3 bg-warning d-inline-block px-2 py-1 rounded">
                         Bảo hành: {product.warranty} tháng
                     </p>
@@ -78,6 +81,7 @@ export default async function Page({ params }: Props) {
                 </div>
             </div>
 
+            {/* Thẻ thông số kỹ thuật */}
             <div className="card mt-3">
                 <h5 className="card-header text-bg-primary p-3">THÔNG SỐ KỸ THUẬT</h5>
 

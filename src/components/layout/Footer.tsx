@@ -11,6 +11,7 @@ export default function Footer() {
                 <span className="col-md-4 mb-0 text-body-secondary">© 2026 StoreLap</span>
             </div>
             
+            {/* Địa chỉ liên lạc */}
             <ul className="nav col-md-4 justify-content-end">
                 <li className="nav-item">
                     <span className="col-md-4 mb-0 text-body-secondary">

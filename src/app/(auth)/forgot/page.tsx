@@ -3,9 +3,10 @@ import Link from "next/link";
 export default function Page() {
     return (
         <main>
+            {/* Thanh điều hướng */}
             <nav aria-label="breadcrumb" className="mt-3">
                 <ol className="breadcrumb">
-                    <li className="breadcrumb-item"><Link href="/">Trang chủ</Link></li>
+                    <li className="breadcrumb-item"><Link className="text-decoration-none" href="/">Trang chủ</Link></li>
                     <li className="breadcrumb-item active" aria-current="page">Lấy lại mật khẩu</li>
                 </ol>
             </nav>
@@ -21,6 +22,7 @@ export default function Page() {
                             Chúng tôi sẽ gửi 1 email vào địa chỉ email cung cấp và yêu cầu xác minh trước khi có thể tạo mật khẩu mới.
                         </p>
 
+                        {/* Form điền email lấy lại mật khẩu */}
                         <form>
                             <input type="email" className="form-control mx-auto" style={{ maxWidth: "36rem" }} placeholder="Nhập email đã đăng ký*" required />
                             
