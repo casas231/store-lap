@@ -7,24 +7,24 @@ import { Metadata } from "next";
 import { ToastContainer } from "react-toastify";
 
 export const metadata: Metadata = {
-    title: "StoreLap",
-    description: "Cửa hàng bán laptop, phụ kiện",
+  title: "StoreLap",
+  description: "Cửa hàng bán laptop, phụ kiện",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-    return (
-        <html lang="vi" data-scroll-behavior="smooth">
-            <body>
-                <Header />
+  return (
+    <html lang="vi" data-scroll-behavior="smooth">
+      <body>
+        <Header />
 
-                <main className="container-lg">
-                    {children}
-                    <BootstrapClient />
-                </main>
+        <main className="container-lg">
+          {children}
+          <BootstrapClient />
+        </main>
 
-                <Footer />
-                <ToastContainer position="top-right" autoClose={3000} />
-            </body>
-        </html>
-    );
+        <Footer />
+        <ToastContainer position="top-right" autoClose={3000} />
+      </body>
+    </html>
+  );
 }
