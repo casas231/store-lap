@@ -20,17 +20,13 @@ export default function Page() {
             <div className="row justify-content-center">
                 <div className="col-12">
                     <div className="p-4 bg-white border rounded">
-                        <h4 className="text-center mb-4">
-                            Bạn quên mật khẩu vào tài khoản?
-                        </h4>
+                        <h4 className="text-center mb-4">Bạn quên mật khẩu vào tài khoản?</h4>
 
                         <p className="text-center">
-                            Vui lòng nhập địa chỉ email đã đăng ký với chúng tôi
-                            để tạo mật khẩu mới.
+                            Vui lòng nhập địa chỉ email đã đăng ký với chúng tôi để tạo mật khẩu mới.
                             <br />
-                            Chúng tôi sẽ gửi 1 email vào địa chỉ email cung cấp
-                            và yêu cầu xác minh trước khi có thể tạo mật khẩu
-                            mới.
+                            Chúng tôi sẽ gửi 1 email vào địa chỉ email cung cấp và yêu cầu xác minh trước khi có thể tạo
+                            mật khẩu mới.
                         </p>
 
                         {/* Form điền email lấy lại mật khẩu */}
@@ -44,10 +40,7 @@ export default function Page() {
                             />
 
                             <div className="text-center mb-3 mt-3">
-                                <button
-                                    type="submit"
-                                    className="btn btn-danger px-4 py-2"
-                                >
+                                <button type="submit" className="btn btn-danger px-4 py-2">
                                     Lấy mật khẩu
                                 </button>
                             </div>

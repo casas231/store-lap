@@ -2,23 +2,23 @@ import Link from "next/link";
 import LoginForm from "./login-form";
 
 export default function Page() {
-  return (
-    <main>
-      {/* Thanh điều hướng */}
-      <nav aria-label="breadcrumb" className="mt-3">
-        <ol className="breadcrumb">
-          <li className="breadcrumb-item">
-            <Link className="text-decoration-none" href="/">
-              Trang chủ
-            </Link>
-          </li>
-          <li className="breadcrumb-item active" aria-current="page">
-            Đăng nhập tài khoản
-          </li>
-        </ol>
-      </nav>
+    return (
+        <main>
+            {/* Thanh điều hướng */}
+            <nav aria-label="breadcrumb" className="mt-3">
+                <ol className="breadcrumb">
+                    <li className="breadcrumb-item">
+                        <Link className="text-decoration-none" href="/">
+                            Trang chủ
+                        </Link>
+                    </li>
+                    <li className="breadcrumb-item active" aria-current="page">
+                        Đăng nhập tài khoản
+                    </li>
+                </ol>
+            </nav>
 
-      <LoginForm />
-    </main>
-  );
+            <LoginForm />
+        </main>
+    );
 }

@@ -1,0 +1,56 @@
+"use client";
+
+import { useSearchParams } from "next/navigation";
+import Link from "next/link";
+
+export default function Password() {
+    const view = useSearchParams().get("view");
+
+    return (
+        <div className="sidebar">
+            <div className="d-flex align-items-center gap-3">
+                <i className="bi bi-person-circle fs-1 text-danger" />
+
+                <div>
+                    <div>Tài khoản</div>
+                    <div className="h5 fw-bold">Nguyễn Văn A</div>
+                </div>
+            </div>
+
+            <Link
+                href="/account?view=profile"
+                className={`btn border-0 text-start w-100 mt-3 ${
+                    view === "profile" ? "btn-primary" : "btn-outline-primary"
+                }`}
+            >
+                <i className="bi bi-person-circle me-2" />
+                Thông tin cá nhân
+            </Link>
+
+            <Link
+                href="/account?view=order"
+                className={`btn border-0 text-start w-100 mt-3 ${
+                    view === "order" ? "btn-primary" : "btn-outline-primary"
+                }`}
+            >
+                <i className="bi bi-file-earmark-text-fill me-2" />
+                Quản lý đơn hàng
+            </Link>
+
+            <Link
+                href="/account?view=password"
+                className={`btn border-0 text-start w-100 mt-3 ${
+                    view === "password" ? "btn-primary" : "btn-outline-primary"
+                }`}
+            >
+                <i className="bi bi-lock-fill me-2" />
+                Thay đổi mật khẩu
+            </Link>
+
+            <button type="button" className="btn btn-outline-primary border-0 text-start w-100 mt-3">
+                <i className="bi bi-power me-2" />
+                Đăng xuất
+            </button>
+        </div>
+    );
+}

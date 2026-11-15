@@ -150,9 +150,9 @@ export default function Page() {
                                         defaultValue=""
                                         required
                                     >
-                                        <option value="">Chọn Tỉnh/Thành phố</option>
+                                        <option value="">Chọn tỉnh/thành phố</option>
                                         <option value="1">Hà Nội</option>
-                                        <option value="2">Hồ Chí Minh</option>
+                                        <option value="2">TP. Hồ Chí Minh</option>
                                         <option value="3">Đà Nẵng</option>
                                     </select>
                                 </div>
@@ -169,7 +169,7 @@ export default function Page() {
                                         defaultValue=""
                                         required
                                     >
-                                        <option value="">Chọn Phường/Xã</option>
+                                        <option value="">Chọn phường/xã</option>
                                         <option value="1">1</option>
                                         <option value="2">2</option>
                                         <option value="3">3</option>
