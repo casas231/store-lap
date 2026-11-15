@@ -1,6 +1,6 @@
 export default function Profile() {
     return (
-        <div className="profile">
+        <div className="profile mx-3 my-3">
             <h3 className="mt-3">Cập nhật thông tin cá nhân</h3>
 
             <form className="mt-3">

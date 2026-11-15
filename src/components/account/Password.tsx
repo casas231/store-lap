@@ -1,6 +1,6 @@
 export default function Password() {
     return (
-        <div className="password">
+        <div className="password mx-3 my-3">
             <h3 className="mt-3">Thay đổi mật khẩu</h3>
 
             <form className="mt-3">
