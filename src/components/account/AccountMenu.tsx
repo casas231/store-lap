@@ -1,10 +1,12 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import { useAuth } from "@/context/AuthContext";
 import Link from "next/link";
 
 export default function Password() {
     const view = useSearchParams().get("view");
+    const { logout } = useAuth();
 
     return (
         <div className="sidebar">
@@ -47,7 +49,7 @@ export default function Password() {
                 Thay đổi mật khẩu
             </Link>
 
-            <button type="button" className="btn btn-outline-primary border-0 text-start w-100 mt-3">
+            <button type="button" className="btn btn-outline-primary border-0 text-start w-100 mt-3" onClick={logout}>
                 <i className="bi bi-power me-2" />
                 Đăng xuất
             </button>
