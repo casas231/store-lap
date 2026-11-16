@@ -5,30 +5,30 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Metadata } from "next";
 import { ToastContainer } from "react-toastify";
-import { AuthProvider } from "@/context/AuthContext";
+import { AppWrapper } from "@/context/appContext";
 
 export const metadata: Metadata = {
-    title: "StoreLap",
-    description: "Cửa hàng bán laptop, phụ kiện",
+  title: "StoreLap",
+  description: "Cửa hàng bán laptop, phụ kiện",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-    return (
-        <html lang="vi" data-scroll-behavior="smooth">
-            <body>
-                <AuthProvider>
-                    <Header />
+  return (
+    <html lang="vi" data-scroll-behavior="smooth">
+      <body>
+        <AppWrapper>
+          <Header />
 
-                    <main className="container-lg">
-                        {children}
-                        <BootstrapClient />
-                    </main>
+          <main className="container-lg">
+            {children}
+            <BootstrapClient />
+          </main>
 
-                    <Footer />
-                </AuthProvider>
+          <Footer />
+        </AppWrapper>
 
-                <ToastContainer position="top-right" autoClose={3000} />
-            </body>
-        </html>
-    );
+        <ToastContainer position="top-right" autoClose={3000} />
+      </body>
+    </html>
+  );
 }
