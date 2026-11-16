@@ -1,7 +1,12 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
+import { useAuth } from "@/context/AuthContext";
 
 export default function Header() {
+    const { user, logout } = useAuth();
+
     return (
         <nav className="navbar sticky-top navbar-expand-lg bg-body-tertiary flex-column">
             <div className="container-lg">
@@ -51,9 +56,25 @@ export default function Header() {
                         </li>
 
                         <li className="nav-item">
-                            <Link className="nav-link" href="/login">
-                                Đăng nhập
-                            </Link>
+                            {user ? (
+                                <div className="dropdown">
+                                    <button className="btn btn-outline-light dropdown-toggle" data-bs-toggle="dropdown">
+                                        {user.name}
+                                    </button>
+                                    <ul className="dropdown-menu">
+                                        <li><Link className="dropdown-item" href="/account">
+                                            Tài khoản
+                                        </Link></li>
+                                        <li><button className="dropdown-item" onClick={logout}>
+                                            Đăng xuất
+                                        </button></li>
+                                    </ul>
+                                </div>
+                            ) : (
+                                <Link className="nav-link" href="/login">
+                                    Đăng nhập
+                                </Link>
+                            )}
                         </li>
                     </ul>
                 </div>

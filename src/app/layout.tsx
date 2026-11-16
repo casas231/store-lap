@@ -5,6 +5,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Metadata } from "next";
 import { ToastContainer } from "react-toastify";
+import { AuthProvider } from "@/context/AuthContext";
 
 export const metadata: Metadata = {
     title: "StoreLap",
@@ -15,14 +16,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     return (
         <html lang="vi" data-scroll-behavior="smooth">
             <body>
-                <Header />
+                <AuthProvider>
+                    <Header />
 
-                <main className="container-lg">
-                    {children}
-                    <BootstrapClient />
-                </main>
+                    <main className="container-lg">
+                        {children}
+                        <BootstrapClient />
+                    </main>
 
-                <Footer />
+                    <Footer />
+                </AuthProvider>
+
                 <ToastContainer position="top-right" autoClose={3000} />
             </body>
         </html>
