@@ -57,19 +57,9 @@ export default function Header() {
 
                         <li className="nav-item">
                             {user ? (
-                                <div className="dropdown">
-                                    <button className="btn btn-outline-light dropdown-toggle" data-bs-toggle="dropdown">
-                                        {user.name}
-                                    </button>
-                                    <ul className="dropdown-menu">
-                                        <li><Link className="dropdown-item" href="/account">
-                                            Tài khoản
-                                        </Link></li>
-                                        <li><button className="dropdown-item" onClick={logout}>
-                                            Đăng xuất
-                                        </button></li>
-                                    </ul>
-                                </div>
+                                <Link className="nav-link" href="/account">
+                                    {user.name}
+                                </Link>
                             ) : (
                                 <Link className="nav-link" href="/login">
                                     Đăng nhập
