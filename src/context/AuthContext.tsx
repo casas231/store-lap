@@ -3,20 +3,36 @@
 import { createContext, useContext, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
-const AuthContext = createContext(null);
+export interface User {
+    id: string | number;
+    name: string;
+    email: string;
+}
 
-export function AuthProvider({ children }) {
-    const [user, setUser] = useState(null);
+interface AuthContextType {
+    user: User | null;
+    login: (userData: User) => void;
+    logout: () => void;
+}
+
+const AuthContext = createContext<AuthContextType | null>(null);
+
+export function AuthProvider({ children }: { children: React.ReactNode }) {
+    const [user, setUser] = useState<User | null>(null);
     const router = useRouter();
 
     useEffect(() => {
-        const saved = localStorage.getItem("user");
-        if (saved) {
-            setUser(JSON.parse(saved));
+        try {
+            const saved = localStorage.getItem("user");
+            if (saved) {
+                setUser(JSON.parse(saved) as User);
+            }
+        } catch {
+            localStorage.removeItem("user");
         }
     }, []);
 
-    const login = (userData) => {
+    const login = (userData: User) => {
         setUser(userData);
         localStorage.setItem("user", JSON.stringify(userData));
         router.replace("/account");
@@ -32,5 +48,9 @@ export function AuthProvider({ children }) {
 }
 
 export function useAuth() {
-    return useContext(AuthContext);
+    const context = useContext(AuthContext);
+    if (!context) {
+        throw new Error("useAuth must be used within an AuthProvider");
+    }
+    return context;
 }
