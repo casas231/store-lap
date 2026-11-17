@@ -1,9 +1,9 @@
 export interface User {
-  id: number;
-  fullName: string;
-  email: string;
-  role: string;
-  password: string;
-  phone: string;
-  lastActive: number;
+    id: number;
+    fullName: string;
+    email: string;
+    role: string;
+    password: string;
+    phone: string;
+    lastActive: number;
 }
