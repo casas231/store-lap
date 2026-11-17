@@ -3,10 +3,12 @@
 import { useSearchParams } from "next/navigation";
 import { useAppContext } from "@/context/appContext";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export default function Password() {
     const view = useSearchParams().get("view");
-    const { logout } = useAppContext();
+    const { setUser, setIsAuth } = useAppContext();
+    const router = useRouter();
 
     return (
         <div className="sidebar">
@@ -49,7 +51,19 @@ export default function Password() {
                 Thay đổi mật khẩu
             </Link>
 
-            <button type="button" className="btn btn-outline-primary border-0 text-start w-100 mt-3" onClick={logout}>
+            <button
+                type="button"
+                className="btn btn-outline-primary border-0 text-start w-100 mt-3"
+                onClick={async () => {
+                    await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/auth/logout`, {
+                        method: "POST",
+                        credentials: "include",
+                    });
+                    setUser(null);
+                    setIsAuth(false);
+                    router.replace("/");
+                }}
+            >
                 <i className="bi bi-power me-2" />
                 Đăng xuất
             </button>

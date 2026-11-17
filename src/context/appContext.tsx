@@ -1,7 +1,6 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import { User } from "@/data/user";
 
 interface IAppContext {
@@ -11,7 +10,6 @@ interface IAppContext {
     setIsAuth: (v: boolean) => void;
     loading: boolean;
     setLoading: (v: boolean) => void;
-    logout: () => Promise<void>;
 }
 
 type IProps = {
@@ -24,7 +22,6 @@ export const AppWrapper = (props: IProps) => {
     const [user, setUser] = useState<User | null>(null);
     const [isAuth, setIsAuth] = useState<boolean>(false);
     const [loading, setLoading] = useState<boolean>(true);
-    const router = useRouter();
 
     useEffect(() => {
         const fetchUserAccount = async () => {
@@ -56,21 +53,6 @@ export const AppWrapper = (props: IProps) => {
         fetchUserAccount();
     }, []);
 
-    const logout = async () => {
-        try {
-            await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/auth/logout`, {
-                method: "POST",
-                credentials: "include",
-            });
-        } catch (error) {
-            console.log(error);
-        } finally {
-            setUser(null);
-            setIsAuth(false);
-            router.replace("/");
-        }
-    };
-
     return (
         <>
             {loading ? (
@@ -88,7 +70,6 @@ export const AppWrapper = (props: IProps) => {
                         setIsAuth,
                         loading,
                         setLoading,
-                        logout,
                     }}
                 >
                     {props.children}
