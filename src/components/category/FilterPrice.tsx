@@ -47,5 +47,5 @@ export default function FilterPrice() {
                 </div>
             </div>
         </div>
-    )
+    );
 }
