@@ -13,7 +13,7 @@ export default function FilterCPU() {
                 <div className="my-2">
                     <input className="form-check-input" type="checkbox" value="i7" id="i7" />
                     <label className="form-check-label" htmlFor="i7">
-                        Intel Core i7/ Core 7
+                        Intel Core i7/Core 7
                     </label>
                 </div>
 
