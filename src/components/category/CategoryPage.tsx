@@ -6,7 +6,19 @@ import FilterStorage from "@/components/category/FilterStorage";
 import ProductCard from "@/components/products/ProductCard";
 import { products } from "@/data/products";
 
-export default function Page() {
+type Props = {
+    slug: string;
+};
+
+export default function CategoryPage({ slug }: Props) {
+    const category: Record<string, string> = {
+        "laptop-gaming": "LAPTOP GAMING",
+        "laptop-van-phong": "LAPTOP VĂN PHÒNG",
+        "laptop-do-hoa": "LAPTOP ĐỒ HỌA",
+        "laptop-mong-nhe": "LAPTOP MỎNG NHẸ",
+        "phu-kien": "PHỤ KIỆN",
+    };
+
     return (
         <div className="row mt-3 gx-3">
             {/* Thanh điều hướng */}
@@ -18,7 +30,7 @@ export default function Page() {
                         </Link>
                     </li>
                     <li className="breadcrumb-item active" aria-current="page">
-                        [Phân loại]
+                        {category[slug]}
                     </li>
                 </ol>
             </nav>

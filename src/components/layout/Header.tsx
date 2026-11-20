@@ -37,8 +37,8 @@ export default function Header() {
                             placeholder="Tìm kiếm sản phẩm..."
                             aria-label="Search"
                         />
-                        <button className="btn btn-outline-success text-nowrap" type="submit">
-                            Tìm kiếm
+                        <button className="btn btn-success text-nowrap" type="submit">
+                            <i className="bi bi-search" />
                         </button>
                     </form>
 
@@ -74,57 +74,70 @@ export default function Header() {
             <div className="container-lg d-flex align-items-center justify-content-between mt-3">
                 <div className="dropdown">
                     <button
-                        className="btn btn-primary dropdown-toggle"
+                        className="btn btn-primary dropdown-toggle d-flex align-items-center gap-2"
                         type="button"
                         data-bs-toggle="dropdown"
                         aria-expanded="false"
                     >
+                        <i className="bi bi-list" />
                         Danh mục sản phẩm
                     </button>
 
                     <ul className="dropdown-menu">
                         <li>
-                            <Link className="dropdown-item" href="/laptop-gaming">
+                            <Link className="dropdown-item d-flex align-items-center gap-2" href="/laptop-gaming">
+                                <i className="bi bi-laptop text-primary" />
                                 LAPTOP GAMING
                             </Link>
                         </li>
                         <li>
-                            <Link className="dropdown-item" href="/laptop-van-phong">
+                            <Link className="dropdown-item d-flex align-items-center gap-2" href="/laptop-van-phong">
+                                <i className="bi bi-laptop text-primary" />
                                 LAPTOP VĂN PHÒNG
                             </Link>
                         </li>
                         <li>
-                            <Link className="dropdown-item" href="/laptop-do-hoa">
+                            <Link className="dropdown-item d-flex align-items-center gap-2" href="/laptop-do-hoa">
+                                <i className="bi bi-laptop text-primary" />
                                 LAPTOP ĐỒ HỌA
                             </Link>
                         </li>
                         <li>
-                            <Link className="dropdown-item" href="/laptop-mong-nhe">
+                            <Link className="dropdown-item d-flex align-items-center gap-2" href="/laptop-mong-nhe">
+                                <i className="bi bi-laptop text-primary" />
                                 LAPTOP MỎNG NHẸ
-                            </Link>
-                        </li>
-                        <li>
-                            <Link className="dropdown-item" href="/laptop-cu">
-                                LAPTOP CŨ
                             </Link>
                         </li>
                     </ul>
                 </div>
 
-                <Link className="btn btn-outline-primary d-none d-lg-block" href="/laptop-gaming">
+                <Link
+                    className="text-decoration-none text-dark fw-bold d-none d-md-flex align-items-center"
+                    href="/laptop-gaming"
+                >
+                    <i className="bi bi-laptop text-primary me-2" style={{ fontSize: "1.25rem" }} />
                     LAPTOP GAMING
                 </Link>
-                <Link className="btn btn-outline-primary d-none d-lg-block" href="/laptop-van-phong">
+                <Link
+                    className="text-decoration-none text-dark fw-bold d-none d-md-flex align-items-center"
+                    href="/laptop-van-phong"
+                >
+                    <i className="bi bi-laptop text-primary me-2" style={{ fontSize: "1.25rem" }} />
                     LAPTOP VĂN PHÒNG
                 </Link>
-                <Link className="btn btn-outline-primary d-none d-lg-block" href="/laptop-do-hoa">
+                <Link
+                    className="text-decoration-none text-dark fw-bold d-none d-md-flex align-items-center"
+                    href="/laptop-do-hoa"
+                >
+                    <i className="bi bi-laptop text-primary me-2" style={{ fontSize: "1.25rem" }} />
                     LAPTOP ĐỒ HỌA
                 </Link>
-                <Link className="btn btn-outline-primary d-none d-lg-block" href="/laptop-mong-nhe">
+                <Link
+                    className="text-decoration-none text-dark fw-bold d-none d-md-flex align-items-center"
+                    href="/laptop-mong-nhe"
+                >
+                    <i className="bi bi-laptop text-primary me-2" style={{ fontSize: "1.25rem" }} />
                     LAPTOP MỎNG NHẸ
-                </Link>
-                <Link className="btn btn-outline-primary d-none d-lg-block" href="/laptop-cu">
-                    LAPTOP CŨ
                 </Link>
             </div>
         </nav>
