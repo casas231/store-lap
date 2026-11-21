@@ -1,50 +1,31 @@
+const priceRanges = [
+    { id: "check1", value: "0-15", label: "Dưới 15 triệu" },
+    { id: "check2", value: "15-20", label: "15 triệu - 20 triệu" },
+    { id: "check3", value: "20-25", label: "20 triệu - 25 triệu" },
+    { id: "check4", value: "25-30", label: "25 triệu - 30 triệu" },
+    { id: "check5", value: "30-35", label: "30 triệu - 35 triệu" },
+    { id: "check6", value: "35", label: "Trên 35 triệu" },
+];
+
 export default function FilterPrice() {
     return (
         <div className="price-filter">
-            <b>KHOẢNG GIÁ</b>
-            <div className="border-bottom my-3"></div>
-            <div className="form-check">
-                <div className="my-2">
-                    <input className="form-check-input" type="checkbox" value="0-15" id="check1" />
-                    <label className="form-check-label" htmlFor="check1">
-                        Dưới 15 triệu
-                    </label>
-                </div>
+            <div className="d-none d-md-block">
+                <strong>KHOẢNG GIÁ</strong>
+                <div className="border-bottom my-3"></div>
+            </div>
 
-                <div className="my-2">
-                    <input className="form-check-input" type="checkbox" value="15-20" id="check2" />
-                    <label className="form-check-label" htmlFor="check2">
-                        15 triệu - 20 triệu
-                    </label>
-                </div>
-
-                <div className="my-2">
-                    <input className="form-check-input" type="checkbox" value="20-25" id="check3" />
-                    <label className="form-check-label" htmlFor="check3">
-                        20 triệu - 25 triệu
-                    </label>
-                </div>
-
-                <div className="my-2">
-                    <input className="form-check-input" type="checkbox" value="25-30" id="check4" />
-                    <label className="form-check-label" htmlFor="check4">
-                        25 triệu - 30 triệu
-                    </label>
-                </div>
-
-                <div className="my-2">
-                    <input className="form-check-input" type="checkbox" value="30-35" id="check5" />
-                    <label className="form-check-label" htmlFor="check5">
-                        30 triệu - 35 triệu
-                    </label>
-                </div>
-
-                <div className="my-2">
-                    <input className="form-check-input" type="checkbox" value="35" id="check6" />
-                    <label className="form-check-label" htmlFor="check6">
-                        Trên 35 triệu
-                    </label>
-                </div>
+            <div className="row gy-2">
+                {priceRanges.map((item) => (
+                    <div key={item.id} className="col-6 col-md-12">
+                        <div className="form-check">
+                            <input className="form-check-input" type="checkbox" value={item.value} id={item.id} />
+                            <label className="form-check-label" htmlFor={item.id}>
+                                {item.label}
+                            </label>
+                        </div>
+                    </div>
+                ))}
             </div>
         </div>
     );

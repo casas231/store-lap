@@ -35,7 +35,7 @@ export default function CategoryPage({ slug }: Props) {
                 </ol>
             </nav>
 
-            <div className="col-12 col-md-2 d-none d-lg-block">
+            <div className="col-12 col-md-2 d-none d-md-block">
                 <div className="bg-white border rounded p-3">
                     <div className="bg-white border mb-3 justify-content-center align-items-center d-none d-md-flex">
                         <div className="fw-bold">LỌC SẢN PHẨM</div>
@@ -49,6 +49,42 @@ export default function CategoryPage({ slug }: Props) {
                     <FilterBrand />
                     <FilterCPU />
                     <FilterStorage />
+                </div>
+            </div>
+
+            <div className="d-flex d-md-none gap-2 mb-3 position-relative">
+                <div className="dropdown position-static priceDropdown">
+                    <button
+                        className="btn btn-outline-dark dropdown-toggle"
+                        type="button"
+                        data-bs-toggle="dropdown"
+                        data-bs-display="static"
+                        aria-expanded="false"
+                    >
+                        Giá
+                    </button>
+
+                    <div className="dropdown-menu p-3" style={{ left: 8, right: 8, width: "auto" }}>
+                        <FilterPrice />
+                    </div>
+                </div>
+
+                <div className="dropdown position-static featureDropdown">
+                    <button
+                        className="btn btn-outline-dark dropdown-toggle"
+                        type="button"
+                        data-bs-toggle="dropdown"
+                        data-bs-display="static"
+                        aria-expanded="false"
+                    >
+                        Lọc sản phẩm
+                    </button>
+
+                    <div className="dropdown-menu p-3" style={{ left: 8, right: 8, width: "auto" }}>
+                        <FilterBrand />
+                        <FilterCPU />
+                        <FilterStorage />
+                    </div>
                 </div>
             </div>
 
