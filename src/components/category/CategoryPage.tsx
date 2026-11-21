@@ -59,6 +59,7 @@ export default function CategoryPage({ slug }: Props) {
                         type="button"
                         data-bs-toggle="dropdown"
                         data-bs-display="static"
+                        data-bs-auto-close="outside"
                         aria-expanded="false"
                     >
                         Giá
@@ -75,6 +76,7 @@ export default function CategoryPage({ slug }: Props) {
                         type="button"
                         data-bs-toggle="dropdown"
                         data-bs-display="static"
+                        data-bs-auto-close="outside"
                         aria-expanded="false"
                     >
                         Lọc sản phẩm
@@ -89,7 +91,7 @@ export default function CategoryPage({ slug }: Props) {
             </div>
 
             <div className="col-12 col-md-10">
-                <div className="bg-white border rounded p-3">
+                <div className="">
                     <div className="justify-content-between align-items-center d-flex">
                         <div className="fw-bold">
                             Tìm thấy <span className="text-primary">{products.length}</span> sản phẩm
