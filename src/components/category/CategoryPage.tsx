@@ -91,22 +91,20 @@ export default function CategoryPage({ slug }: Props) {
             </div>
 
             <div className="col-12 col-md-10">
-                <div className="">
-                    <div className="justify-content-between align-items-center d-flex">
-                        <div className="fw-bold">
-                            Tìm thấy <span className="text-primary">{products.length}</span> sản phẩm
-                        </div>
-
-                        <select className="form-select w-auto" aria-label="Sắp xếp theo" defaultValue="0">
-                            <option value="0">Sắp xếp theo</option>
-                            <option value="1">Giá tăng dần</option>
-                            <option value="2">Giá giảm dần</option>
-                            <option value="3">Tên A-Z</option>
-                        </select>
+                <div className="justify-content-between align-items-center d-flex">
+                    <div className="fw-bold">
+                        Tìm thấy <span className="text-primary">{products.length}</span> sản phẩm
                     </div>
 
-                    <ProductCard />
+                    <select className="form-select w-auto" aria-label="Sắp xếp theo" defaultValue="0">
+                        <option value="0">Sắp xếp theo</option>
+                        <option value="1">Giá tăng dần</option>
+                        <option value="2">Giá giảm dần</option>
+                        <option value="3">Tên A-Z</option>
+                    </select>
                 </div>
+
+                <ProductCard />
             </div>
         </div>
     );
