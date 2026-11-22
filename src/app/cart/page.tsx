@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import CartModal from "@/components/cart/CartModal";
+import CustomerForm from "@/components/cart/CustomerForm";
 
 export default function Page() {
     return (
@@ -101,89 +102,7 @@ export default function Page() {
             <form className="card mt-3">
                 <div className="card-body">
                     <div className="row">
-                        <div className="col-md-6 customer-info">
-                            <h5>THÔNG TIN NGƯỜI MUA</h5>
-                            <p>Để tiếp tục đặt hàng, quý khách xin vui lòng nhập thông tin bên dưới</p>
-
-                            <div className="mb-3 row align-items-center">
-                                <label htmlFor="name" className="col-sm-3 col-form-label">
-                                    Họ tên
-                                    <span className="text-danger fw-bold">*</span>
-                                </label>
-                                <div className="col-sm-9">
-                                    <input type="text" className="form-control" id="name" required />
-                                </div>
-
-                                <label htmlFor="phone" className="col-sm-3 col-form-label mt-3">
-                                    SĐT
-                                    <span className="text-danger fw-bold">*</span>
-                                </label>
-                                <div className="col-sm-9 mt-3">
-                                    <input type="text" className="form-control" id="phone" required />
-                                </div>
-
-                                <label htmlFor="email" className="col-sm-3 col-form-label mt-3">
-                                    Email
-                                    <span className="text-danger fw-bold">*</span>
-                                </label>
-                                <div className="col-sm-9 mt-3">
-                                    <input type="email" className="form-control" id="email" required />
-                                </div>
-
-                                <label htmlFor="address" className="col-sm-3 col-form-label mt-3">
-                                    Địa chỉ
-                                    <span className="text-danger fw-bold">*</span>
-                                </label>
-                                <div className="col-sm-9 mt-3">
-                                    <textarea className="form-control" id="address" rows={2} required></textarea>
-                                </div>
-
-                                <label htmlFor="city" className="col-sm-3 col-form-label mt-3">
-                                    Tỉnh/Thành phố
-                                    <span className="text-danger fw-bold">*</span>
-                                </label>
-                                <div className="col-sm-9 mt-3">
-                                    <select
-                                        className="form-select"
-                                        id="city"
-                                        aria-label="Tỉnh/Thành phố"
-                                        defaultValue=""
-                                        required
-                                    >
-                                        <option value="">Chọn tỉnh/thành phố</option>
-                                        <option value="1">Hà Nội</option>
-                                        <option value="2">TP. Hồ Chí Minh</option>
-                                        <option value="3">Đà Nẵng</option>
-                                    </select>
-                                </div>
-
-                                <label htmlFor="ward" className="col-sm-3 col-form-label mt-3">
-                                    Phường/Xã
-                                    <span className="text-danger fw-bold">*</span>
-                                </label>
-                                <div className="col-sm-9 mt-3">
-                                    <select
-                                        className="form-select"
-                                        id="ward"
-                                        aria-label="Phường/Xã"
-                                        defaultValue=""
-                                        required
-                                    >
-                                        <option value="">Chọn phường/xã</option>
-                                        <option value="1">1</option>
-                                        <option value="2">2</option>
-                                        <option value="3">3</option>
-                                    </select>
-                                </div>
-
-                                <label htmlFor="notes" className="col-sm-3 col-form-label mt-3">
-                                    Ghi chú
-                                </label>
-                                <div className="col-sm-9 mt-3">
-                                    <textarea className="form-control" id="notes" rows={3}></textarea>
-                                </div>
-                            </div>
-                        </div>
+                        <CustomerForm />
 
                         <div className="col-md-6 payment-info">
                             <h5>TỔNG TIỀN</h5>
