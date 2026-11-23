@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function Page() {
     return (
-        <main>
+        <section>
             {/* Thanh điều hướng */}
             <nav aria-label="breadcrumb" className="mt-3">
                 <ol className="breadcrumb">
@@ -48,6 +48,6 @@ export default function Page() {
                     </div>
                 </div>
             </div>
-        </main>
+        </section>
     );
 }

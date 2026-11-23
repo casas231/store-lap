@@ -49,7 +49,7 @@ const VerifiedPage = () => {
                         <span className="visually-hidden">Loading...</span>
                     </div>
                 </div>
-            ) : error == "false" ? (
+            ) : error == "true" ? (
                 <div className="vh-100 d-flex flex-column align-items-center justify-content-center">
                     <ShieldAlert width={70} height={70} />
                     <div className="fs-5">{message}</div>

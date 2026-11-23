@@ -5,9 +5,9 @@ import { useAppContext } from "@/context/appContext";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-export default function Password() {
+export default function AccountMenu() {
     const view = useSearchParams().get("view");
-    const { setUser, setIsAuth } = useAppContext();
+    const { setUser, setIsAuth, user } = useAppContext();
     const router = useRouter();
 
     return (
@@ -17,7 +17,7 @@ export default function Password() {
 
                 <div>
                     <div>Tài khoản</div>
-                    <div className="h5 fw-bold">Nguyễn Văn A</div>
+                    <div className="h5 fw-bold">{user?.fullName || "Nguyễn Văn A"}</div>
                 </div>
             </div>
 

@@ -5,12 +5,12 @@ export default function CustomerForm() {
             <p>Để tiếp tục đặt hàng, quý khách xin vui lòng nhập thông tin bên dưới</p>
 
             <div className="mb-3 row align-items-center">
-                <label htmlFor="name" className="col-sm-3 col-form-label">
+                <label htmlFor="fullName" className="col-sm-3 col-form-label">
                     Họ tên
                     <span className="text-danger fw-bold">*</span>
                 </label>
                 <div className="col-sm-9">
-                    <input type="text" className="form-control" id="name" required />
+                    <input type="text" name="fullName" className="form-control" id="fullName" required />
                 </div>
             </div>
 
@@ -20,7 +20,7 @@ export default function CustomerForm() {
                     <span className="text-danger fw-bold">*</span>
                 </label>
                 <div className="col-sm-9">
-                    <input type="text" className="form-control" id="phone" required />
+                    <input type="text" name="phone" className="form-control" id="phone" required />
                 </div>
             </div>
 
@@ -30,7 +30,7 @@ export default function CustomerForm() {
                     <span className="text-danger fw-bold">*</span>
                 </label>
                 <div className="col-sm-9">
-                    <input type="email" className="form-control" id="email" required />
+                    <input type="email" name="email" className="form-control" id="email" required />
                 </div>
             </div>
 
@@ -40,7 +40,7 @@ export default function CustomerForm() {
                     <span className="text-danger fw-bold">*</span>
                 </label>
                 <div className="col-sm-9">
-                    <textarea className="form-control" id="address" rows={2} required></textarea>
+                    <textarea className="form-control" name="address" id="address" rows={2} required></textarea>
                 </div>
             </div>
 
@@ -50,7 +50,7 @@ export default function CustomerForm() {
                     <span className="text-danger fw-bold">*</span>
                 </label>
                 <div className="col-sm-9">
-                    <select className="form-select" id="city" aria-label="Tỉnh/Thành phố" defaultValue="" required>
+                    <select className="form-select" name="city" id="city" aria-label="Tỉnh/Thành phố" defaultValue="" required>
                         <option value="">Chọn tỉnh/thành phố</option>
                         <option value="1">Hà Nội</option>
                         <option value="2">TP. Hồ Chí Minh</option>
@@ -65,7 +65,7 @@ export default function CustomerForm() {
                     <span className="text-danger fw-bold">*</span>
                 </label>
                 <div className="col-sm-9">
-                    <select className="form-select" id="ward" aria-label="Phường/Xã" defaultValue="" required>
+                    <select className="form-select" name="ward" id="ward" aria-label="Phường/Xã" defaultValue="" required>
                         <option value="">Chọn phường/xã</option>
                         <option value="1">1</option>
                         <option value="2">2</option>
@@ -79,7 +79,7 @@ export default function CustomerForm() {
                     Ghi chú
                 </label>
                 <div className="col-sm-9">
-                    <textarea className="form-control" id="notes" rows={3}></textarea>
+                    <textarea className="form-control" name="notes" id="notes" rows={3}></textarea>
                 </div>
             </div>
         </div>

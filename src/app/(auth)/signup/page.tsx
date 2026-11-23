@@ -3,7 +3,7 @@ import SignupForm from "./signup-form";
 
 export default function Page() {
     return (
-        <main>
+        <section>
             {/* Thanh điều hướng */}
             <nav aria-label="breadcrumb" className="mt-3">
                 <ol className="breadcrumb">
@@ -19,6 +19,6 @@ export default function Page() {
             </nav>
 
             <SignupForm />
-        </main>
+        </section>
     );
 }

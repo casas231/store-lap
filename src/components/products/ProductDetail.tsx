@@ -16,7 +16,7 @@ export default function ProductDetail({ product }: Props) {
     }
 
     return (
-        <main>
+        <section>
             {/* Thanh điều hướng */}
             <nav aria-label="breadcrumb" className="mt-3">
                 <ol className="breadcrumb">
@@ -38,7 +38,7 @@ export default function ProductDetail({ product }: Props) {
 
             <div className="row mt-3">
                 {/* Ảnh sản phẩm + 4 ảnh nhỏ */}
-                <ProductGallery image={product.thumbnails[0]} thumbnails={product.thumbnails} />
+                <ProductGallery key={product.id} image={product.thumbnails[0]} thumbnails={product.thumbnails} />
 
                 <div className="col-md-6">
                     <h5 className="mb-3">{product.name}</h5>
@@ -160,6 +160,6 @@ export default function ProductDetail({ product }: Props) {
                     </div>
                 </div>
             </div>
-        </main>
+        </section>
     );
 }

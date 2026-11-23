@@ -8,7 +8,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
     const { view } = await searchParams;
 
     return (
-        <main>
+        <section>
             {/* Thanh điều hướng */}
             <nav aria-label="breadcrumb" className="mt-3">
                 <ol className="breadcrumb">
@@ -39,6 +39,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
                     {view === "password" && <Password />}
                 </div>
             </div>
-        </main>
+        </section>
     );
 }

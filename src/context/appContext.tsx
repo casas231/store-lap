@@ -54,28 +54,18 @@ export const AppWrapper = (props: IProps) => {
     }, []);
 
     return (
-        <>
-            {loading ? (
-                <div className="w-100 vh-100 d-flex align-items-center justify-content-center">
-                    <div className="spinner-border" role="status">
-                        <span className="visually-hidden">Loading...</span>
-                    </div>
-                </div>
-            ) : (
-                <AppContext.Provider
-                    value={{
-                        user,
-                        setUser,
-                        isAuth,
-                        setIsAuth,
-                        loading,
-                        setLoading,
-                    }}
-                >
-                    {props.children}
-                </AppContext.Provider>
-            )}
-        </>
+        <AppContext.Provider
+            value={{
+                user,
+                setUser,
+                isAuth,
+                setIsAuth,
+                loading,
+                setLoading,
+            }}
+        >
+            {props.children}
+        </AppContext.Provider>
     );
 };
 
@@ -84,7 +74,7 @@ export const useAppContext = () => {
     const currentAppContext = useContext(AppContext);
 
     if (!currentAppContext) {
-        throw new Error("useAppContext has to be used within <tAppContext.Provider>");
+        throw new Error("useAppContext has to be used within <AppContext.Provider>");
     }
 
     return currentAppContext;
