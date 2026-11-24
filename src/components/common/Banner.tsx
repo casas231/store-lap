@@ -15,12 +15,22 @@ export default function Banner() {
                 </div>
             </div>
 
-            <button className="carousel-control-prev" type="button" data-bs-target="#Banner" data-bs-slide="prev">
+            <button
+                className="carousel-control-prev"
+                type="button"
+                data-bs-target="#Banner"
+                data-bs-slide="prev"
+            >
                 <span className="carousel-control-prev-icon" aria-hidden="true" />
                 <span className="visually-hidden">Trước</span>
             </button>
 
-            <button className="carousel-control-next" type="button" data-bs-target="#Banner" data-bs-slide="next">
+            <button
+                className="carousel-control-next"
+                type="button"
+                data-bs-target="#Banner"
+                data-bs-slide="next"
+            >
                 <span className="carousel-control-next-icon" aria-hidden="true" />
                 <span className="visually-hidden">Sau</span>
             </button>

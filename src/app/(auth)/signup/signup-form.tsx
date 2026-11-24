@@ -44,14 +44,17 @@ const SignupForm = ({ className, ...props }: React.ComponentProps<"form">) => {
 
     async function onSubmit(values: z.TypeOf<typeof formSchema>) {
         try {
-            const response = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/auth/register`, {
-                credentials: "include",
-                method: "POST",
-                body: JSON.stringify(values),
-                headers: {
-                    "Content-Type": "application/json",
+            const response = await fetch(
+                `${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/auth/register`,
+                {
+                    credentials: "include",
+                    method: "POST",
+                    body: JSON.stringify(values),
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
                 },
-            });
+            );
             const data = await response.json();
             console.log(data);
             if (data.status === "success") {
@@ -70,7 +73,12 @@ const SignupForm = ({ className, ...props }: React.ComponentProps<"form">) => {
             <div className="col-12 col-md-8 col-lg-6">
                 <div className="p-4 bg-white border rounded">
                     <h4 className="text-center mb-4">Đăng ký tài khoản</h4>
-                    <form {...props} id="register-form" onSubmit={form.handleSubmit(onSubmit)} noValidate>
+                    <form
+                        {...props}
+                        id="register-form"
+                        onSubmit={form.handleSubmit(onSubmit)}
+                        noValidate
+                    >
                         {/* Họ và tên */}
                         <Controller
                             name="fullName"
@@ -89,7 +97,9 @@ const SignupForm = ({ className, ...props }: React.ComponentProps<"form">) => {
                                         required
                                     />
                                     {fieldState.invalid && (
-                                        <div className="invalid-feedback">{fieldState.error?.message}</div>
+                                        <div className="invalid-feedback">
+                                            {fieldState.error?.message}
+                                        </div>
                                     )}
                                 </div>
                             )}
@@ -113,7 +123,9 @@ const SignupForm = ({ className, ...props }: React.ComponentProps<"form">) => {
                                         required
                                     />
                                     {fieldState.invalid && (
-                                        <div className="invalid-feedback">{fieldState.error?.message}</div>
+                                        <div className="invalid-feedback">
+                                            {fieldState.error?.message}
+                                        </div>
                                     )}
                                 </div>
                             )}
@@ -137,7 +149,9 @@ const SignupForm = ({ className, ...props }: React.ComponentProps<"form">) => {
                                         required
                                     />
                                     {fieldState.invalid && (
-                                        <div className="invalid-feedback">{fieldState.error?.message}</div>
+                                        <div className="invalid-feedback">
+                                            {fieldState.error?.message}
+                                        </div>
                                     )}
                                 </div>
                             )}
@@ -161,7 +175,9 @@ const SignupForm = ({ className, ...props }: React.ComponentProps<"form">) => {
                                         required
                                     />
                                     {fieldState.invalid && (
-                                        <div className="invalid-feedback">{fieldState.error?.message}</div>
+                                        <div className="invalid-feedback">
+                                            {fieldState.error?.message}
+                                        </div>
                                     )}
                                 </div>
                             )}
@@ -186,7 +202,9 @@ const SignupForm = ({ className, ...props }: React.ComponentProps<"form">) => {
                                         required
                                     />
                                     {fieldState.invalid && (
-                                        <div className="invalid-feedback">{fieldState.error?.message}</div>
+                                        <div className="invalid-feedback">
+                                            {fieldState.error?.message}
+                                        </div>
                                     )}
                                 </div>
                             )}
@@ -211,7 +229,9 @@ const SignupForm = ({ className, ...props }: React.ComponentProps<"form">) => {
                                         required
                                     />
                                     {fieldState.invalid && (
-                                        <div className="invalid-feedback">{fieldState.error?.message}</div>
+                                        <div className="invalid-feedback">
+                                            {fieldState.error?.message}
+                                        </div>
                                     )}
                                 </div>
                             )}
@@ -230,7 +250,11 @@ const SignupForm = ({ className, ...props }: React.ComponentProps<"form">) => {
                             </label>
                         </div>
 
-                        <button type="submit" form="register-form" className="btn btn-danger px-4 py-2 mb-3">
+                        <button
+                            type="submit"
+                            form="register-form"
+                            className="btn btn-danger px-4 py-2 mb-3"
+                        >
                             ĐĂNG KÝ
                         </button>
 

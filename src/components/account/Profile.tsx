@@ -30,7 +30,12 @@ export default function Profile() {
                         Tỉnh/Thành phố
                     </label>
                     <div className="col-sm-9 mt-3">
-                        <select className="form-select" id="city" aria-label="Tỉnh/Thành phố" defaultValue="">
+                        <select
+                            className="form-select"
+                            id="city"
+                            aria-label="Tỉnh/Thành phố"
+                            defaultValue=""
+                        >
                             <option value="">Chọn tỉnh/thành phố</option>
                             <option value="1">Hà Nội</option>
                             <option value="2">TP. Hồ Chí Minh</option>
@@ -42,7 +47,12 @@ export default function Profile() {
                         Phường/Xã
                     </label>
                     <div className="col-sm-9 mt-3">
-                        <select className="form-select" id="ward" aria-label="Phường/Xã" defaultValue="">
+                        <select
+                            className="form-select"
+                            id="ward"
+                            aria-label="Phường/Xã"
+                            defaultValue=""
+                        >
                             <option value="">Chọn phường/xã</option>
                             <option value="1">1</option>
                             <option value="2">2</option>

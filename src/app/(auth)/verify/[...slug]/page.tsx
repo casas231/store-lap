@@ -53,7 +53,10 @@ const VerifiedPage = () => {
                 <div className="vh-100 d-flex flex-column align-items-center justify-content-center">
                     <ShieldAlert width={70} height={70} />
                     <div className="fs-5">{message}</div>
-                    <Link href="/" className="bg-secondary text-white px-3 py-1 rounded mt-3 text-decoration-none">
+                    <Link
+                        href="/"
+                        className="bg-secondary text-white px-3 py-1 rounded mt-3 text-decoration-none"
+                    >
                         Back to Homepage
                     </Link>
                 </div>
@@ -61,7 +64,10 @@ const VerifiedPage = () => {
                 <div className="vh-100 d-flex flex-column align-items-center justify-content-center">
                     <BadgeCheck width={70} height={70} />
                     <div className="fs-5">{message}</div>
-                    <Link href="/" className="bg-secondary text-white px-3 py-1 rounded mt-3 text-decoration-none">
+                    <Link
+                        href="/"
+                        className="bg-secondary text-white px-3 py-1 rounded mt-3 text-decoration-none"
+                    >
                         Back to Homepage
                     </Link>
                 </div>

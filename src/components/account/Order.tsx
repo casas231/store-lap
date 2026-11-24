@@ -5,5 +5,5 @@ export default function Order() {
 
             <p className="mt-3">Bạn chưa mua đơn hàng nào!</p>
         </div>
-    )
+    );
 }
