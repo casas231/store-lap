@@ -89,7 +89,7 @@ export default function Header() {
             <li>
               <Link
                 className="dropdown-item d-flex align-items-center gap-2"
-                href="collection/laptop-gaming"
+                href="/collection/laptop-gaming"
               >
                 <i className="bi bi-laptop text-primary" />
                 LAPTOP GAMING
@@ -98,7 +98,7 @@ export default function Header() {
             <li>
               <Link
                 className="dropdown-item d-flex align-items-center gap-2"
-                href="collection/laptop-van-phong"
+                href="/collection/laptop-office"
               >
                 <i className="bi bi-laptop text-primary" />
                 LAPTOP VĂN PHÒNG
@@ -107,7 +107,7 @@ export default function Header() {
             <li>
               <Link
                 className="dropdown-item d-flex align-items-center gap-2"
-                href="collection/laptop-do-hoa"
+                href="/collection/laptop-graphic"
               >
                 <i className="bi bi-laptop text-primary" />
                 LAPTOP ĐỒ HỌA
@@ -116,7 +116,7 @@ export default function Header() {
             <li>
               <Link
                 className="dropdown-item d-flex align-items-center gap-2"
-                href="collection/laptop-mong-nhe"
+                href="/collection/laptop-thin"
               >
                 <i className="bi bi-laptop text-primary" />
                 LAPTOP MỎNG NHẸ
@@ -127,28 +127,28 @@ export default function Header() {
 
         <Link
           className="text-decoration-none text-dark fw-bold d-none d-md-flex align-items-center"
-          href="collection/laptop-gaming"
+          href="/collection/laptop-gaming"
         >
           <i className="bi bi-laptop text-primary me-2" style={{ fontSize: "1.25rem" }} />
           LAPTOP GAMING
         </Link>
         <Link
           className="text-decoration-none text-dark fw-bold d-none d-md-flex align-items-center"
-          href="collection/laptop-van-phong"
+          href="/collection/laptop-office"
         >
           <i className="bi bi-laptop text-primary me-2" style={{ fontSize: "1.25rem" }} />
           LAPTOP VĂN PHÒNG
         </Link>
         <Link
           className="text-decoration-none text-dark fw-bold d-none d-md-flex align-items-center"
-          href="collection/laptop-do-hoa"
+          href="/collection/laptop-graphic"
         >
           <i className="bi bi-laptop text-primary me-2" style={{ fontSize: "1.25rem" }} />
           LAPTOP ĐỒ HỌA
         </Link>
         <Link
           className="text-decoration-none text-dark fw-bold d-none d-md-flex align-items-center"
-          href="collection/laptop-mong-nhe"
+          href="/collection/laptop-thin"
         >
           <i className="bi bi-laptop text-primary me-2" style={{ fontSize: "1.25rem" }} />
           LAPTOP MỎNG NHẸ

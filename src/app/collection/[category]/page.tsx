@@ -4,7 +4,7 @@ import FilterBrand from "@/components/category/FilterBrand";
 import FilterCPU from "@/components/category/FilterCPU";
 import FilterStorage from "@/components/category/FilterStorage";
 import ProductCard from "@/components/products/ProductCard";
-import { products } from "@/data/products";
+import ProductSort from "@/components/category/ProductSort";
 
 export default async function CollectionPage({
   params,
@@ -12,24 +12,35 @@ export default async function CollectionPage({
 }: {
   params: Promise<{ category: string }>;
   searchParams: Promise<{
-    chip?: string;
+    cpu?: string;
     ram?: string;
     card?: string;
     storage?: string;
-    screen?: string;
-    refreshRate?: string;
+    brand?: string;
+    priceRange?: string;
     orderBy?: string;
     order?: string;
     page?: string;
   }>;
 }) {
   const { category } = await params;
+  const searchParam = await searchParams;
 
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/product/filter/${category}?orderBy=${searchParam.orderBy ?? "id"}&order=${searchParam.order ?? "1"}&page=${searchParam.page ?? "1"}&limit=10&brand=${searchParam.brand ?? "[]"}&cpu=${searchParam.cpu ?? "[]"}&ram=${searchParam.ram ?? "[]"}&storage=${searchParam.storage ?? "[]"}&priceRange=${searchParam.priceRange ?? "[]"}`,
+    {
+      cache: "no-store",
+      credentials: "include",
+      method: "GET",
+    },
+  );
+
+  const productList = await response.json();
   const categoryName: Record<string, string> = {
     "laptop-gaming": "LAPTOP GAMING",
-    "laptop-van-phong": "LAPTOP VĂN PHÒNG",
-    "laptop-do-hoa": "LAPTOP ĐỒ HỌA",
-    "laptop-mong-nhe": "LAPTOP MỎNG NHẸ",
+    "laptop-office": "LAPTOP VĂN PHÒNG",
+    "laptop-graphic": "LAPTOP ĐỒ HỌA",
+    "laptop-thin": "LAPTOP MỎNG NHẸ",
     "phu-kien": "PHỤ KIỆN",
   };
 
@@ -107,18 +118,24 @@ export default async function CollectionPage({
       <div className="col-12 col-md-10">
         <div className="justify-content-between align-items-center d-flex">
           <div className="fw-bold">
-            Tìm thấy <span className="text-primary">{products.length}</span> sản phẩm
+            Tìm thấy <span className="text-primary">{productList.data.length}</span> sản phẩm
           </div>
 
-          <select className="form-select w-auto" aria-label="Sắp xếp theo" defaultValue="0">
+          {/* <select className="form-select w-auto" aria-label="Sắp xếp theo" defaultValue="0">
             <option value="0">Sắp xếp theo</option>
             <option value="1">Giá tăng dần</option>
             <option value="2">Giá giảm dần</option>
             <option value="3">Tên A-Z</option>
-          </select>
+          </select> */}
+          <ProductSort />
         </div>
 
         {/* <ProductCard /> */}
+        <div className="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 mt-3">
+          {productList.data.map((product: any, index: number) => {
+            return <ProductCard key={index} product={product} />;
+          })}
+        </div>
       </div>
     </div>
   );

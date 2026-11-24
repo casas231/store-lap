@@ -59,7 +59,7 @@ export default async function ProductDetail({ params }: Props) {
           <p className="mb-1">
             <b>Mô tả sản phẩm</b>
           </p>
-          <p className="mb-1">CPU: {product.data.chip}</p>
+          <p className="mb-1">CPU: {product.data.cpu}</p>
           <p className="mb-1">RAM: {product.data.ram}</p>
           <p className="mb-1">Ổ cứng: {product.data.storage}</p>
           <p className="mb-3">Màn hình: {product.data.screen}</p>
@@ -132,7 +132,7 @@ export default async function ProductDetail({ params }: Props) {
         <div className="card-body">
           <div className="row">
             <div className="col-3 fw-bold">CPU</div>
-            <div className="col-9">{product.data.chip}</div>
+            <div className="col-9">{product.data.cpu}</div>
           </div>
 
           <div className="row mt-3">
@@ -176,37 +176,3 @@ export default async function ProductDetail({ params }: Props) {
 
   notFound();
 }
-
-// import { notFound } from "next/navigation";
-// import ProductDetail from "@/components/products/ProductDetail";
-// import CategoryPage from "@/components/category/CategoryPage";
-
-// type Props = {
-//   params: Promise<{ slug: string }>;
-// };
-
-// export default async function Page({ params }: Props) {
-//   const { slug } = await params;
-//   const getProduct = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/product/${slug}`, {
-//     credentials: "include",
-//     method: "GET",
-//   });
-//   const product = await getProduct.json();
-
-//   const category = [
-//     "laptop-gaming",
-//     "laptop-van-phong",
-//     "laptop-do-hoa",
-//     "laptop-mong-nhe",
-//     "phu-kien",
-//   ];
-//   const isCategory = category.includes(slug);
-
-//   if (isCategory) {
-//     return <CategoryPage slug={slug} />;
-//   } else if (product) {
-//     return <ProductDetail product={product.data} />;
-//   }
-
-//   notFound();
-// }

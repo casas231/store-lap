@@ -60,7 +60,7 @@ export default function ProductDetail({ product }: any) {
           <p className="mb-1">
             <b>Mô tả sản phẩm</b>
           </p>
-          <p className="mb-1">CPU: {product.chip}</p>
+          <p className="mb-1">CPU: {product.cpu}</p>
           <p className="mb-1">RAM: {product.ram}</p>
           <p className="mb-1">Ổ cứng: {product.storage}</p>
           <p className="mb-3">Màn hình: {product.screen}</p>
@@ -133,7 +133,7 @@ export default function ProductDetail({ product }: any) {
         <div className="card-body">
           <div className="row">
             <div className="col-3 fw-bold">CPU</div>
-            <div className="col-9">{product.chip}</div>
+            <div className="col-9">{product.cpu}</div>
           </div>
 
           <div className="row mt-3">
