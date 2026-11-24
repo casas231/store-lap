@@ -1,3 +1,6 @@
+"use client";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+
 const priceRanges = [
     { id: "check1", value: "0-15", label: "Dưới 15 triệu" },
     { id: "check2", value: "15-20", label: "15 triệu - 20 triệu" },
@@ -8,6 +11,25 @@ const priceRanges = [
 ];
 
 export default function FilterPrice() {
+    const pathname = usePathname();
+    const searchParams = useSearchParams();
+    const router = useRouter();
+
+    const handleSelect = (choice: string) => {
+        let newSelected: string[];
+
+        const filterArr = JSON.parse(searchParams.get("priceRange") ?? "[]");
+        if (filterArr.includes(choice)) {
+            newSelected = filterArr.filter((value: string) => value !== choice);
+        } else {
+            newSelected = [...filterArr, choice];
+        }
+
+        const params = new URLSearchParams(searchParams);
+        params.set("priceRange", JSON.stringify(newSelected));
+        router.push(`${pathname}?${params.toString()}`);
+    };
+
     return (
         <div className="price-filter">
             <div className="d-none d-md-block">
@@ -19,7 +41,14 @@ export default function FilterPrice() {
                 {priceRanges.map((item) => (
                     <div key={item.id} className="col-6 col-md-12">
                         <div className="form-check">
-                            <input className="form-check-input" type="checkbox" value={item.value} id={item.id} />
+                            <input
+                                className="form-check-input"
+                                type="checkbox"
+                                value={item.value}
+                                id={item.id}
+                                onChange={() => handleSelect(item.value)}
+                                checked={JSON.parse(searchParams.get("priceRange") ?? "[]").includes(item.value)}
+                            />
                             <label className="form-check-label" htmlFor={item.id}>
                                 {item.label}
                             </label>

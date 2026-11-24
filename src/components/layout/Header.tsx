@@ -87,27 +87,39 @@ export default function Header() {
 
                     <ul className="dropdown-menu">
                         <li>
-                            <Link className="dropdown-item d-flex align-items-center gap-2" href="/laptop-gaming">
+                            <Link
+                                className="dropdown-item d-flex align-items-center gap-2"
+                                href="/collection/laptop-gaming"
+                            >
                                 <i className="bi bi-laptop text-primary" />
                                 LAPTOP GAMING
                             </Link>
                         </li>
                         <li>
-                            <Link className="dropdown-item d-flex align-items-center gap-2" href="/laptop-van-phong">
+                            <Link
+                                className="dropdown-item d-flex align-items-center gap-2"
+                                href="/collection/laptop-office"
+                            >
                                 <i className="bi bi-laptop text-primary" />
                                 LAPTOP VĂN PHÒNG
                             </Link>
                         </li>
                         <li>
-                            <Link className="dropdown-item d-flex align-items-center gap-2" href="/laptop-do-hoa">
+                            <Link
+                                className="dropdown-item d-flex align-items-center gap-2"
+                                href="/collection/laptop-graphic"
+                            >
                                 <i className="bi bi-laptop text-primary" />
                                 LAPTOP ĐỒ HỌA
                             </Link>
                         </li>
                         <li>
-                            <Link className="dropdown-item d-flex align-items-center gap-2" href="/laptop-mong-nhe">
+                            <Link
+                                className="dropdown-item d-flex align-items-center gap-2"
+                                href="/collection/laptop-workstation"
+                            >
                                 <i className="bi bi-laptop text-primary" />
-                                LAPTOP MỎNG NHẸ
+                                LAPTOP WORKSTATION
                             </Link>
                         </li>
                     </ul>
@@ -115,31 +127,31 @@ export default function Header() {
 
                 <Link
                     className="text-decoration-none text-dark fw-bold d-none d-md-flex align-items-center"
-                    href="/laptop-gaming"
+                    href="/collection/laptop-gaming"
                 >
                     <i className="bi bi-laptop text-primary me-2" style={{ fontSize: "1.25rem" }} />
                     LAPTOP GAMING
                 </Link>
                 <Link
                     className="text-decoration-none text-dark fw-bold d-none d-md-flex align-items-center"
-                    href="/laptop-van-phong"
+                    href="/collection/laptop-office"
                 >
                     <i className="bi bi-laptop text-primary me-2" style={{ fontSize: "1.25rem" }} />
                     LAPTOP VĂN PHÒNG
                 </Link>
                 <Link
                     className="text-decoration-none text-dark fw-bold d-none d-md-flex align-items-center"
-                    href="/laptop-do-hoa"
+                    href="/collection/laptop-graphic"
                 >
                     <i className="bi bi-laptop text-primary me-2" style={{ fontSize: "1.25rem" }} />
                     LAPTOP ĐỒ HỌA
                 </Link>
                 <Link
                     className="text-decoration-none text-dark fw-bold d-none d-md-flex align-items-center"
-                    href="/laptop-mong-nhe"
+                    href="/collection/laptop-workstation"
                 >
                     <i className="bi bi-laptop text-primary me-2" style={{ fontSize: "1.25rem" }} />
-                    LAPTOP MỎNG NHẸ
+                    LAPTOP WORKSTATION
                 </Link>
             </div>
         </nav>

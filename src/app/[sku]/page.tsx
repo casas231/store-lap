@@ -1,17 +1,23 @@
-import { Product } from "@/data/products";
-import { specs } from "@/data/specs";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import ProductGallery from "@/components/products/ProductGallery";
+import Link from "next/link";
+import ProductCarousel from "@/components/products/ProductCarousel";
 
 type Props = {
-    product: Product;
+    params: Promise<{ sku: string }>;
 };
 
-export default function ProductDetail({ product }: Props) {
-    const spec = product ? specs[product.id] : undefined;
+export default async function Page({ params }: Props) {
+    const { sku } = await params;
+    const getProduct = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/product/${sku}`, {
+        credentials: "include",
+        method: "GET",
+    });
+    if (getProduct.status === 404) {
+        notFound();
+    }
 
-    if (!spec) {
+    const product = await getProduct.json();
+    if (!product?.data) {
         notFound();
     }
 
@@ -31,64 +37,39 @@ export default function ProductDetail({ product }: Props) {
                         </Link>
                     </li>
                     <li className="breadcrumb-item active" aria-current="page">
-                        {product.name}
+                        {product.data.name}
                     </li>
                 </ol>
             </nav>
 
             <div className="row mt-3">
                 {/* Ảnh sản phẩm + 4 ảnh nhỏ */}
-                <ProductGallery key={product.id} image={product.thumbnails[0]} thumbnails={product.thumbnails} />
+                <ProductCarousel key={product.data.id} product={product} />
 
                 <div className="col-md-6">
-                    <h5 className="mb-3">{product.name}</h5>
+                    <h5 className="mb-3">{product.data.name}</h5>
 
                     <div className="mb-3">
                         <span className="h3 me-2" style={{ color: "red" }}>
-                            <b>{product.price.toLocaleString("vi-VN")}đ</b>
+                            <b>{product.data.price.toLocaleString("vi-VN")}đ</b>
                         </span>
                         <span className="text-muted">
-                            <s>{product.oldPrice.toLocaleString("vi-VN")}đ</s>
+                            <s>{product.data.original_price.toLocaleString("vi-VN")}đ</s>
                         </span>
                     </div>
 
                     {/* Ô thời gian bảo hành */}
                     <p className="mb-3 bg-warning d-inline-block px-2 py-1 rounded">
-                        Bảo hành: {product.warranty} tháng
+                        Bảo hành: {product.data.warranty} tháng
                     </p>
 
                     <p className="mb-1">
                         <b>Mô tả sản phẩm</b>
                     </p>
-                    <p className="mb-1">CPU: {spec.cpu}</p>
-                    <p className="mb-1">RAM: {spec.ram}</p>
-                    <p className="mb-1">Ổ cứng: {spec.storage}</p>
-                    <p className="mb-3">Màn hình: {spec.screen}</p>
-
-                    <div className="mb-3">
-                        <h5>Phân loại:</h5>
-                        <div className="btn-group-vertical" role="group" aria-label="Phân loại">
-                            <input
-                                type="radio"
-                                className="btn-check"
-                                name="options"
-                                id="option1"
-                                autoComplete="off"
-                                defaultChecked
-                            />
-                            <label className="btn btn-outline-primary" htmlFor="option1">
-                                Lựa chọn 1
-                            </label>
-                            <input type="radio" className="btn-check" name="options" id="option2" autoComplete="off" />
-                            <label className="btn btn-outline-primary" htmlFor="option2">
-                                Lựa chọn 2
-                            </label>
-                            <input type="radio" className="btn-check" name="options" id="option3" autoComplete="off" />
-                            <label className="btn btn-outline-primary" htmlFor="option3">
-                                Lựa chọn 3
-                            </label>
-                        </div>
-                    </div>
+                    <p className="mb-1">CPU: {product.data.cpu}</p>
+                    <p className="mb-1">RAM: {product.data.ram}</p>
+                    <p className="mb-1">Ổ cứng: {product.data.storage}</p>
+                    <p className="mb-3">Màn hình: {product.data.screen}</p>
 
                     <div className="mb-3 d-flex align-items-center gap-2">
                         <label htmlFor="quantity" className="form-label mb-0">
@@ -121,42 +102,42 @@ export default function ProductDetail({ product }: Props) {
                 <div className="card-body">
                     <div className="row">
                         <div className="col-3 fw-bold">CPU</div>
-                        <div className="col-9">{spec.cpu}</div>
+                        <div className="col-9">{product.data.cpu}</div>
                     </div>
 
                     <div className="row mt-3">
                         <div className="col-3 fw-bold">RAM</div>
-                        <div className="col-9">{spec.ram}</div>
+                        <div className="col-9">{product.data.ram}</div>
                     </div>
 
                     <div className="row mt-3">
                         <div className="col-3 fw-bold">Ổ cứng</div>
-                        <div className="col-9">{spec.storage}</div>
+                        <div className="col-9">{product.data.storage}</div>
                     </div>
 
                     <div className="row mt-3">
                         <div className="col-3 fw-bold">GPU</div>
-                        <div className="col-9">{spec.gpu}</div>
+                        <div className="col-9">{product.data.card}</div>
                     </div>
 
                     <div className="row mt-3">
                         <div className="col-3 fw-bold">Màn hình</div>
-                        <div className="col-9">{spec.screen}</div>
+                        <div className="col-9">{product.data.screen}</div>
                     </div>
 
                     <div className="row mt-3">
                         <div className="col-3 fw-bold">Khối lượng</div>
-                        <div className="col-9">{spec.weight}</div>
+                        <div className="col-9">{product.data.weight}</div>
                     </div>
 
                     <div className="row mt-3">
                         <div className="col-3 fw-bold">Dung lượng pin</div>
-                        <div className="col-9">{spec.battery}</div>
+                        <div className="col-9">{product.data.battery}</div>
                     </div>
 
                     <div className="row mt-3">
                         <div className="col-3 fw-bold">Hệ điều hành</div>
-                        <div className="col-9">{spec.os}</div>
+                        <div className="col-9">{product.data.os}</div>
                     </div>
                 </div>
             </div>
