@@ -1,16 +1,15 @@
 import Banner from "@/components/common/Banner";
 import ProductCard from "@/components/products/ProductCard";
 
+export const dynamic = "force-dynamic";
+
 export default async function Home() {
     let products = { data: [] };
 
     try {
-        const fetchProducts = await fetch(
-            `${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/product/filter/laptop`,
-            {
-                cache: "no-store",
-            },
-        );
+        const fetchProducts = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/product/filter/laptop`, {
+            cache: "no-store",
+        });
         if (fetchProducts.ok) {
             products = await fetchProducts.json();
         }
