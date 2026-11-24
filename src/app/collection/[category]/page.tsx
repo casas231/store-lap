@@ -117,7 +117,7 @@ export default async function CollectionPage({
             <div className="col-12 col-md-10">
                 <div className="justify-content-between align-items-center d-flex">
                     <div className="fw-bold">
-                        Tìm thấy <span className="text-primary">{productList.data.length}</span> sản phẩm
+                        Tìm thấy <span className="text-primary">{productList?.data?.length ?? 0}</span> sản phẩm
                     </div>
 
                     <ProductSort />
@@ -125,7 +125,7 @@ export default async function CollectionPage({
 
                 {/* <ProductCard /> */}
                 <div className="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 mt-3">
-                    {productList.data.map((product: any, index: number) => {
+                    {productList?.data?.map((product: any, index: number) => {
                         return <ProductCard key={index} product={product} />;
                     })}
                 </div>

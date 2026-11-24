@@ -42,8 +42,8 @@ export default function FilterCPU() {
                                 type="checkbox"
                                 value={item.value}
                                 id={item.id}
-                                onChange={() => handleSelect(item.label)}
-                                checked={JSON.parse(searchParams.get("cpu") ?? "[]").includes(item.label)}
+                                onChange={() => handleSelect(item.value)}
+                                checked={JSON.parse(searchParams.get("cpu") ?? "[]").includes(item.value)}
                             />
                             <label className="form-check-label" htmlFor={item.id}>
                                 {item.label}

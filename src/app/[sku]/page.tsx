@@ -32,7 +32,7 @@ export default async function Page({ params }: Props) {
                         </Link>
                     </li>
                     <li className="breadcrumb-item">
-                        <Link className="text-decoration-none" href="/laptop-gaming">
+                        <Link className="text-decoration-none" href="/collection/laptop-gaming">
                             LAPTOP GAMING
                         </Link>
                     </li>

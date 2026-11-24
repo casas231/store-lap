@@ -1,12 +1,21 @@
 import Banner from "@/components/common/Banner";
 import ProductCard from "@/components/products/ProductCard";
 
+export const dynamic = "force-dynamic";
+
 export default async function Home() {
-    const fetchProducts = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/product/filter/laptop`, {
-        credentials: "include",
-        method: "GET",
-    });
-    const products = await fetchProducts.json();
+    let products = { data: [] };
+
+    try {
+        const fetchProducts = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/product/filter/laptop`, {
+            cache: "no-store",
+        });
+        if (fetchProducts.ok) {
+            products = await fetchProducts.json();
+        }
+    } catch (error) {
+        console.error("Lỗi API:", error);
+    }
 
     return (
         <div>
