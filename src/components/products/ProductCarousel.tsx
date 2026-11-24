@@ -6,9 +6,9 @@ const ProductCarousel = (props: any) => {
   const { product } = props;
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const total = product.images.length;
+  const total = product.data.images.length;
 
-  const getImageUrl = product.images.map((img: any) => img.url);
+  const getImageUrl = product.data.images.map((img: any) => img.url);
 
   if (total === 0) return null;
 

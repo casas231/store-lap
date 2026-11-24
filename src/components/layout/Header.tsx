@@ -5,143 +5,155 @@ import Image from "next/image";
 import { useAppContext } from "@/context/appContext";
 
 export default function Header() {
-    const { user, setUser, setIsAuth, loading } = useAppContext();
+  const { user, setUser, setIsAuth, loading } = useAppContext();
 
-    return (
-        <nav className="navbar sticky-top navbar-expand-lg bg-body-tertiary flex-column">
-            <div className="container-lg">
-                {/* Logo */}
-                <Link className="navbar-brand me-lg-4" href="/">
-                    <Image src="/logo.png" alt="PCStore" width={169} height={60} priority />
+  return (
+    <nav className="navbar sticky-top navbar-expand-lg bg-body-tertiary flex-column">
+      <div className="container-lg">
+        {/* Logo */}
+        <Link className="navbar-brand me-lg-4" href="/">
+          <Image src="/logo.png" alt="PCStore" width={169} height={60} priority />
+        </Link>
+
+        {/* Nút dropdown cho responsive */}
+        <button
+          className="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span className="navbar-toggler-icon" />
+        </button>
+
+        <div className="collapse navbar-collapse" id="navbarSupportedContent">
+          {/* Thanh tìm kiếm */}
+          <form className="d-flex col-lg-6 mx-lg-auto my-2 my-lg-0" role="search">
+            <input
+              className="form-control me-2"
+              type="search"
+              placeholder="Tìm kiếm sản phẩm..."
+              aria-label="Search"
+            />
+            <button className="btn btn-success text-nowrap" type="submit">
+              <i className="bi bi-search" />
+            </button>
+          </form>
+
+          <ul className="navbar-nav mb-2 mb-lg-0">
+            <li className="nav-item">
+              <Link className="nav-link" href="/contact">
+                Liên hệ
+              </Link>
+            </li>
+
+            <li className="nav-item">
+              <Link className="nav-link" href="/cart">
+                Giỏ hàng
+              </Link>
+            </li>
+
+            <li className="nav-item">
+              {loading ? (
+                <span className="nav-link">Đăng nhập</span>
+              ) : user ? (
+                <Link className="nav-link" href="/account">
+                  {user.fullName}
                 </Link>
-
-                {/* Nút dropdown cho responsive */}
-                <button
-                    className="navbar-toggler"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#navbarSupportedContent"
-                    aria-controls="navbarSupportedContent"
-                    aria-expanded="false"
-                    aria-label="Toggle navigation"
-                >
-                    <span className="navbar-toggler-icon" />
-                </button>
-
-                <div className="collapse navbar-collapse" id="navbarSupportedContent">
-                    {/* Thanh tìm kiếm */}
-                    <form className="d-flex col-lg-6 mx-lg-auto my-2 my-lg-0" role="search">
-                        <input
-                            className="form-control me-2"
-                            type="search"
-                            placeholder="Tìm kiếm sản phẩm..."
-                            aria-label="Search"
-                        />
-                        <button className="btn btn-success text-nowrap" type="submit">
-                            <i className="bi bi-search" />
-                        </button>
-                    </form>
-
-                    <ul className="navbar-nav mb-2 mb-lg-0">
-                        <li className="nav-item">
-                            <Link className="nav-link" href="/contact">
-                                Liên hệ
-                            </Link>
-                        </li>
-
-                        <li className="nav-item">
-                            <Link className="nav-link" href="/cart">
-                                Giỏ hàng
-                            </Link>
-                        </li>
-
-                        <li className="nav-item">
-                            {loading ? (
-                                <span className="nav-link">Đăng nhập</span>
-                            ) : user ? (
-                                <Link className="nav-link" href="/account">
-                                    {user.fullName}
-                                </Link>
-                            ) : (
-                                <Link className="nav-link" href="/login">
-                                    Đăng nhập
-                                </Link>
-                            )}
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            {/* Thanh dưới navbar */}
-            <div className="container-lg d-flex align-items-center justify-content-between mt-3">
-                <div className="dropdown">
-                    <button
-                        className="btn btn-primary dropdown-toggle d-flex align-items-center gap-2"
-                        type="button"
-                        data-bs-toggle="dropdown"
-                        aria-expanded="false"
-                    >
-                        <i className="bi bi-list" />
-                        Danh mục sản phẩm
-                    </button>
-
-                    <ul className="dropdown-menu">
-                        <li>
-                            <Link className="dropdown-item d-flex align-items-center gap-2" href="/laptop-gaming">
-                                <i className="bi bi-laptop text-primary" />
-                                LAPTOP GAMING
-                            </Link>
-                        </li>
-                        <li>
-                            <Link className="dropdown-item d-flex align-items-center gap-2" href="/laptop-van-phong">
-                                <i className="bi bi-laptop text-primary" />
-                                LAPTOP VĂN PHÒNG
-                            </Link>
-                        </li>
-                        <li>
-                            <Link className="dropdown-item d-flex align-items-center gap-2" href="/laptop-do-hoa">
-                                <i className="bi bi-laptop text-primary" />
-                                LAPTOP ĐỒ HỌA
-                            </Link>
-                        </li>
-                        <li>
-                            <Link className="dropdown-item d-flex align-items-center gap-2" href="/laptop-mong-nhe">
-                                <i className="bi bi-laptop text-primary" />
-                                LAPTOP MỎNG NHẸ
-                            </Link>
-                        </li>
-                    </ul>
-                </div>
-
-                <Link
-                    className="text-decoration-none text-dark fw-bold d-none d-md-flex align-items-center"
-                    href="/laptop-gaming"
-                >
-                    <i className="bi bi-laptop text-primary me-2" style={{ fontSize: "1.25rem" }} />
-                    LAPTOP GAMING
+              ) : (
+                <Link className="nav-link" href="/login">
+                  Đăng nhập
                 </Link>
-                <Link
-                    className="text-decoration-none text-dark fw-bold d-none d-md-flex align-items-center"
-                    href="/laptop-van-phong"
-                >
-                    <i className="bi bi-laptop text-primary me-2" style={{ fontSize: "1.25rem" }} />
-                    LAPTOP VĂN PHÒNG
-                </Link>
-                <Link
-                    className="text-decoration-none text-dark fw-bold d-none d-md-flex align-items-center"
-                    href="/laptop-do-hoa"
-                >
-                    <i className="bi bi-laptop text-primary me-2" style={{ fontSize: "1.25rem" }} />
-                    LAPTOP ĐỒ HỌA
-                </Link>
-                <Link
-                    className="text-decoration-none text-dark fw-bold d-none d-md-flex align-items-center"
-                    href="/laptop-mong-nhe"
-                >
-                    <i className="bi bi-laptop text-primary me-2" style={{ fontSize: "1.25rem" }} />
-                    LAPTOP MỎNG NHẸ
-                </Link>
-            </div>
-        </nav>
-    );
+              )}
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      {/* Thanh dưới navbar */}
+      <div className="container-lg d-flex align-items-center justify-content-between mt-3">
+        <div className="dropdown">
+          <button
+            className="btn btn-primary dropdown-toggle d-flex align-items-center gap-2"
+            type="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            <i className="bi bi-list" />
+            Danh mục sản phẩm
+          </button>
+
+          <ul className="dropdown-menu">
+            <li>
+              <Link
+                className="dropdown-item d-flex align-items-center gap-2"
+                href="collection/laptop-gaming"
+              >
+                <i className="bi bi-laptop text-primary" />
+                LAPTOP GAMING
+              </Link>
+            </li>
+            <li>
+              <Link
+                className="dropdown-item d-flex align-items-center gap-2"
+                href="collection/laptop-van-phong"
+              >
+                <i className="bi bi-laptop text-primary" />
+                LAPTOP VĂN PHÒNG
+              </Link>
+            </li>
+            <li>
+              <Link
+                className="dropdown-item d-flex align-items-center gap-2"
+                href="collection/laptop-do-hoa"
+              >
+                <i className="bi bi-laptop text-primary" />
+                LAPTOP ĐỒ HỌA
+              </Link>
+            </li>
+            <li>
+              <Link
+                className="dropdown-item d-flex align-items-center gap-2"
+                href="collection/laptop-mong-nhe"
+              >
+                <i className="bi bi-laptop text-primary" />
+                LAPTOP MỎNG NHẸ
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        <Link
+          className="text-decoration-none text-dark fw-bold d-none d-md-flex align-items-center"
+          href="collection/laptop-gaming"
+        >
+          <i className="bi bi-laptop text-primary me-2" style={{ fontSize: "1.25rem" }} />
+          LAPTOP GAMING
+        </Link>
+        <Link
+          className="text-decoration-none text-dark fw-bold d-none d-md-flex align-items-center"
+          href="collection/laptop-van-phong"
+        >
+          <i className="bi bi-laptop text-primary me-2" style={{ fontSize: "1.25rem" }} />
+          LAPTOP VĂN PHÒNG
+        </Link>
+        <Link
+          className="text-decoration-none text-dark fw-bold d-none d-md-flex align-items-center"
+          href="collection/laptop-do-hoa"
+        >
+          <i className="bi bi-laptop text-primary me-2" style={{ fontSize: "1.25rem" }} />
+          LAPTOP ĐỒ HỌA
+        </Link>
+        <Link
+          className="text-decoration-none text-dark fw-bold d-none d-md-flex align-items-center"
+          href="collection/laptop-mong-nhe"
+        >
+          <i className="bi bi-laptop text-primary me-2" style={{ fontSize: "1.25rem" }} />
+          LAPTOP MỎNG NHẸ
+        </Link>
+      </div>
+    </nav>
+  );
 }
