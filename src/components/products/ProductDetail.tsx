@@ -2,7 +2,7 @@ import { Product } from "@/data/products";
 import { specs } from "@/data/specs";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import ProductGallery from "@/components/products/ProductGallery";
+import ProductCarousel from "./ProductCarousel";
 
 type Props = {
   product: Product;
@@ -38,11 +38,7 @@ export default function ProductDetail({ product }: any) {
 
       <div className="row mt-3">
         {/* Ảnh sản phẩm + 4 ảnh nhỏ */}
-        <ProductGallery
-          key={product.id}
-          image={product.images?.[0]?.url}
-          thumbnails={product.images.map((img: any) => img.url)}
-        />
+        <ProductCarousel key={product.id} product={product} />
 
         <div className="col-md-6">
           <h5 className="mb-3">{product.name}</h5>
