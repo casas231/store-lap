@@ -10,7 +10,13 @@ export default function CustomerForm() {
                     <span className="text-danger fw-bold">*</span>
                 </label>
                 <div className="col-sm-9">
-                    <input type="text" name="fullName" className="form-control" id="fullName" required />
+                    <input
+                        type="text"
+                        name="fullName"
+                        className="form-control"
+                        id="fullName"
+                        required
+                    />
                 </div>
             </div>
 
@@ -40,7 +46,13 @@ export default function CustomerForm() {
                     <span className="text-danger fw-bold">*</span>
                 </label>
                 <div className="col-sm-9">
-                    <textarea className="form-control" name="address" id="address" rows={2} required></textarea>
+                    <textarea
+                        className="form-control"
+                        name="address"
+                        id="address"
+                        rows={2}
+                        required
+                    ></textarea>
                 </div>
             </div>
 
@@ -50,7 +62,14 @@ export default function CustomerForm() {
                     <span className="text-danger fw-bold">*</span>
                 </label>
                 <div className="col-sm-9">
-                    <select className="form-select" name="city" id="city" aria-label="Tỉnh/Thành phố" defaultValue="" required>
+                    <select
+                        className="form-select"
+                        name="city"
+                        id="city"
+                        aria-label="Tỉnh/Thành phố"
+                        defaultValue=""
+                        required
+                    >
                         <option value="">Chọn tỉnh/thành phố</option>
                         <option value="1">Hà Nội</option>
                         <option value="2">TP. Hồ Chí Minh</option>
@@ -65,7 +84,14 @@ export default function CustomerForm() {
                     <span className="text-danger fw-bold">*</span>
                 </label>
                 <div className="col-sm-9">
-                    <select className="form-select" name="ward" id="ward" aria-label="Phường/Xã" defaultValue="" required>
+                    <select
+                        className="form-select"
+                        name="ward"
+                        id="ward"
+                        aria-label="Phường/Xã"
+                        defaultValue=""
+                        required
+                    >
                         <option value="">Chọn phường/xã</option>
                         <option value="1">1</option>
                         <option value="2">2</option>

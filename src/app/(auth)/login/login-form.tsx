@@ -46,7 +46,9 @@ const LoginForm = ({ className, ...props }: React.ComponentProps<"form">) => {
                 router.push("/");
                 toast.success("Đăng nhập thành công");
             } else {
-                toast.error(data.message || "Đăng nhập thất bại. Vui lòng kiểm tra thông tin đăng nhập.");
+                toast.error(
+                    data.message || "Đăng nhập thất bại. Vui lòng kiểm tra thông tin đăng nhập.",
+                );
             }
         } catch (error) {
             console.error(error);
@@ -60,7 +62,12 @@ const LoginForm = ({ className, ...props }: React.ComponentProps<"form">) => {
                 <div className="p-4 bg-white border rounded">
                     <h4 className="text-center mb-4">Đăng nhập</h4>
 
-                    <form {...props} id="login-form" onSubmit={form.handleSubmit(onSubmit)} noValidate>
+                    <form
+                        {...props}
+                        id="login-form"
+                        onSubmit={form.handleSubmit(onSubmit)}
+                        noValidate
+                    >
                         {/* Email */}
                         <Controller
                             name="email"
@@ -76,7 +83,9 @@ const LoginForm = ({ className, ...props }: React.ComponentProps<"form">) => {
                                         className={`form-control ${fieldState.invalid ? "is-invalid" : ""}`}
                                     />
                                     {fieldState.invalid && (
-                                        <div className="invalid-feedback d-block">{fieldState.error?.message}</div>
+                                        <div className="invalid-feedback d-block">
+                                            {fieldState.error?.message}
+                                        </div>
                                     )}
                                 </div>
                             )}
@@ -98,7 +107,9 @@ const LoginForm = ({ className, ...props }: React.ComponentProps<"form">) => {
                                         className={`form-control ${fieldState.invalid ? "is-invalid" : ""}`}
                                     />
                                     {fieldState.invalid && (
-                                        <div className="invalid-feedback d-block">{fieldState.error?.message}</div>
+                                        <div className="invalid-feedback d-block">
+                                            {fieldState.error?.message}
+                                        </div>
                                     )}
                                 </div>
                             )}
@@ -119,7 +130,11 @@ const LoginForm = ({ className, ...props }: React.ComponentProps<"form">) => {
                         </div>
 
                         {/* Nút Đăng nhập */}
-                        <button type="submit" form="login-form" className="btn btn-danger px-4 py-2 mb-3">
+                        <button
+                            type="submit"
+                            form="login-form"
+                            className="btn btn-danger px-4 py-2 mb-3"
+                        >
                             ĐĂNG NHẬP
                         </button>
 

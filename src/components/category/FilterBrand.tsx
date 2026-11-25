@@ -44,7 +44,9 @@ export default function FilterBrand() {
                                 value={item.value}
                                 id={item.id}
                                 onChange={() => handleSelect(item.value)}
-                                checked={JSON.parse(searchParams.get("brand") ?? "[]").includes(item.value)}
+                                checked={JSON.parse(searchParams.get("brand") ?? "[]").includes(
+                                    item.value,
+                                )}
                             />
                             <label className="form-check-label" htmlFor={item.id}>
                                 {item.label}

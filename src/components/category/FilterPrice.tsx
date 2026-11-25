@@ -47,7 +47,9 @@ export default function FilterPrice() {
                                 value={item.value}
                                 id={item.id}
                                 onChange={() => handleSelect(item.value)}
-                                checked={JSON.parse(searchParams.get("priceRange") ?? "[]").includes(item.value)}
+                                checked={JSON.parse(
+                                    searchParams.get("priceRange") ?? "[]",
+                                ).includes(item.value)}
                             />
                             <label className="form-check-label" htmlFor={item.id}>
                                 {item.label}

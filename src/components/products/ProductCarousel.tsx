@@ -117,7 +117,10 @@ const ProductCarousel = (props: any) => {
                 )}
             </div>
 
-            <div className="d-flex gap-2 overflow-x-auto mt-3 pb-2" style={{ scrollbarWidth: "thin" }}>
+            <div
+                className="d-flex gap-2 overflow-x-auto mt-3 pb-2"
+                style={{ scrollbarWidth: "thin" }}
+            >
                 {getImageUrl.map((image: any, index: number) => {
                     const isActive = activeIndex === index;
                     return (

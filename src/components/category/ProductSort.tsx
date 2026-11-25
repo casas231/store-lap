@@ -5,7 +5,7 @@ const ProductSort = () => {
     const pathname = usePathname();
     const searchParams = useSearchParams();
     const router = useRouter();
-
+    
     const handleSortProduct = (orderBy: string, order: string) => {
         if (searchParams.get("orderBy") !== orderBy || searchParams.get("order") !== order) {
             const params = new URLSearchParams(searchParams);

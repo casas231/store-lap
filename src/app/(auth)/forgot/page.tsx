@@ -23,10 +23,11 @@ export default function Page() {
                         <h4 className="text-center mb-4">Bạn quên mật khẩu vào tài khoản?</h4>
 
                         <p className="text-center">
-                            Vui lòng nhập địa chỉ email đã đăng ký với chúng tôi để tạo mật khẩu mới.
+                            Vui lòng nhập địa chỉ email đã đăng ký với chúng tôi để tạo mật khẩu
+                            mới.
                             <br />
-                            Chúng tôi sẽ gửi 1 email vào địa chỉ email cung cấp và yêu cầu xác minh trước khi có thể tạo
-                            mật khẩu mới.
+                            Chúng tôi sẽ gửi 1 email vào địa chỉ email cung cấp và yêu cầu xác minh
+                            trước khi có thể tạo mật khẩu mới.
                         </p>
 
                         {/* Form điền email lấy lại mật khẩu */}
