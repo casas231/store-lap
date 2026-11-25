@@ -19,30 +19,37 @@ export default function FilterStorage() {
     const pathname = usePathname();
     const searchParams = useSearchParams();
     const router = useRouter();
+    
     const handleSelectRam = (choice: string) => {
         let newSelected: string[];
+        
         const filterArr = JSON.parse(searchParams.get("ram") ?? "[]");
         if (filterArr.includes(choice)) {
             newSelected = filterArr.filter((value: string) => value !== choice);
         } else {
             newSelected = [...filterArr, choice];
         }
+        
         const params = new URLSearchParams(searchParams);
         params.set("ram", JSON.stringify(newSelected));
         router.push(`${pathname}?${params.toString()}`);
     };
+    
     const handleSelectSsd = (choice: string) => {
         let newSelected: string[];
+        
         const filterArr = JSON.parse(searchParams.get("storage") ?? "[]");
         if (filterArr.includes(choice)) {
             newSelected = filterArr.filter((value: string) => value !== choice);
         } else {
             newSelected = [...filterArr, choice];
         }
+        
         const params = new URLSearchParams(searchParams);
         params.set("storage", JSON.stringify(newSelected));
         router.push(`${pathname}?${params.toString()}`);
     };
+    
     return (
         <div className="storage-filter">
             <div className="fw-bold my-3">Bộ nhớ RAM</div>
