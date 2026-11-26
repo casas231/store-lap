@@ -44,26 +44,26 @@ export default function Header() {
 
                     <ul className="navbar-nav mb-2 mb-lg-0">
                         <li className="nav-item">
-                            <Link className="nav-link" href="/contact">
-                                Liên hệ
-                            </Link>
-                        </li>
-
-                        <li className="nav-item">
                             <Link className="nav-link" href="/cart">
+                                <i className="bi bi-cart me-2" />
                                 Giỏ hàng
                             </Link>
                         </li>
 
                         <li className="nav-item">
                             {loading ? (
-                                <span className="nav-link">Đăng nhập</span>
+                                <span className="nav-link">
+                                    <i className="bi bi-person me-2" />
+                                    Đăng nhập
+                                </span>
                             ) : user ? (
                                 <Link className="nav-link" href="/account">
+                                    <i className="bi bi-person me-2" />
                                     {user.fullName}
                                 </Link>
                             ) : (
                                 <Link className="nav-link" href="/login">
+                                    <i className="bi bi-person me-2" />
                                     Đăng nhập
                                 </Link>
                             )}

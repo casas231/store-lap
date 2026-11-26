@@ -2,7 +2,14 @@
 import { useState } from "react";
 
 export default function ProductCarousel(props: any) {
-    const getImageUrl = props.product.data.images.map((img: any) => img.url).slice(1);
+    const { product } = props;
+
+    const total = product.data.images.length - 1;
+    if (total === 0) {
+        return null;
+    }
+
+    const getImageUrl = product.data.images.map((img: any) => img.url).slice(1);
     const [mainImage, setMainImage] = useState(getImageUrl[0]);
 
     return (
