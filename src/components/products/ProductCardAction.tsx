@@ -1,0 +1,44 @@
+"use client";
+
+const ProductCardAction = (props) => {
+    const { product } = props;
+
+    const addToCart = (product: any) => {
+        const cartItem = JSON.parse(
+            localStorage.getItem("cartItem") ?? '{"data":[],"cartQuantity":0,"total":0}',
+        );
+        const inCart = cartItem.data.find((item: any) => item.id == product.id);
+        if (inCart) {
+            const newCartItem = cartItem.data.map((item: any) => {
+                if (item.id == product.id) {
+                    return { ...item, quantity: item.quantity + 1 };
+                }
+                return item;
+            });
+            localStorage.setItem(
+                "cartItem",
+                JSON.stringify({
+                    data: newCartItem,
+                    cartQuantity: cartItem.cartQuantity + 1,
+                    total: cartItem.total + product.price,
+                }),
+            );
+        } else {
+            localStorage.setItem(
+                "cartItem",
+                JSON.stringify({
+                    data: [...cartItem.data, { ...product, quantity: 1 }],
+                    cartQuantity: cartItem.cartQuantity + 1,
+                    total: cartItem.total + product.price,
+                }),
+            );
+        }
+    };
+    return (
+        <button className="btn btn-danger" onClick={(e) => addToCart(product)}>
+            THÊM VÀO GIỎ
+        </button>
+    );
+};
+
+export default ProductCardAction;

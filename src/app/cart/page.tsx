@@ -1,9 +1,87 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import CartModal from "@/components/cart/CartModal";
 import CustomerForm from "@/components/cart/CustomerForm";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function Page() {
+    const [cartItem, setCartItem] = useState<any>({ data: [], cartQuantity: 0, total: 0 });
+    const [quantities, setQuantities] = useState<Record<string, string>>({});
+    const router = useRouter();
+
+    useEffect(() => {
+        const fetchCartItem = async () => {
+            const cartItemFetching = JSON.parse(
+                localStorage.getItem("cartItem") ?? '{"data":[],"cartQuantity":0,"total":0}',
+            );
+            setCartItem(cartItemFetching);
+            if (cartItemFetching.data.length == 0) {
+                router.push("/cart/empty");
+            }
+        };
+        fetchCartItem();
+    }, []);
+    const addToCart = (product: any, quantity: number) => {
+        const cartItem = JSON.parse(
+            localStorage.getItem("cartItem") ?? '{"data":[],"cartQuantity":0,"total":0}',
+        );
+
+        let oldQuantity;
+        const newCartItem = cartItem.data.map((item: any) => {
+            if (item.id == product.id) {
+                oldQuantity = item.quantity;
+                return { ...item, quantity: quantity };
+            }
+            return item;
+        });
+        localStorage.setItem(
+            "cartItem",
+            JSON.stringify({
+                data: newCartItem,
+                cartQuantity: cartItem.cartQuantity - oldQuantity + quantity,
+                total: cartItem.total - oldQuantity * product.price + product.price * quantity,
+            }),
+        );
+        setCartItem({
+            data: newCartItem,
+            cartQuantity: cartItem.cartQuantity - oldQuantity + quantity,
+            total: cartItem.total - oldQuantity * product.price + product.price * quantity,
+        });
+    };
+
+    const removeItemFromCart = (removeItem: any) => {
+        const cartItemFetching = JSON.parse(
+            localStorage.getItem("cartItem") ?? '{"data":[],"cartQuantity":0,"total":0}',
+        );
+
+        let oldQuantity;
+        const newCartItem = cartItemFetching.data.filter((item: any) => {
+            if (item.id == removeItem.id) {
+                oldQuantity = item.quantity;
+            }
+            return item.id !== removeItem.id;
+        });
+        localStorage.setItem(
+            "cartItem",
+            JSON.stringify({
+                data: newCartItem,
+                cartQuantity: cartItem.cartQuantity - oldQuantity,
+                total: cartItem.total - oldQuantity * removeItem.price,
+            }),
+        );
+        setCartItem({
+            data: newCartItem,
+            cartQuantity: cartItem.cartQuantity - oldQuantity,
+            total: cartItem.total - oldQuantity * removeItem.price,
+        });
+        if (newCartItem.length == 0) {
+            router.push("/cart/empty");
+        }
+    };
+
     return (
         <section>
             {/* Thanh điều hướng */}
@@ -36,65 +114,102 @@ export default function Page() {
 
             {/* Danh sách sản phẩm trong giỏ hàng */}
             <div className="card mt-3">
-                <div className="card-body">
-                    <div className="row cart-item">
-                        <div className="col-md-6">
-                            <div className="d-flex align-items-center gap-3">
-                                <Image
-                                    src="/images/laptop.webp"
-                                    alt="Cart"
-                                    className="img-fluid"
-                                    width={75}
-                                    height={75}
-                                />
+                <div className="card-body d-flex flex-column gap-4">
+                    {cartItem.data.map((item, index) => {
+                        return (
+                            <div key={index} className="row cart-item">
+                                <div className="col-md-6">
+                                    <div className="d-flex align-items-center gap-3">
+                                        <Image
+                                            src={item.images[0].url}
+                                            alt="Cart"
+                                            className="img-fluid"
+                                            width={75}
+                                            height={75}
+                                        />
 
-                                <div className="d-flex flex-column">
-                                    <Link
-                                        href="/macbook-neo-13-inch-a18-pro-8gb-256gb"
-                                        className="fw-bold text-decoration-none text-dark"
+                                        <div className="d-flex flex-column">
+                                            <Link
+                                                href="/macbook-neo-13-inch-a18-pro-8gb-256gb"
+                                                className="fw-bold text-decoration-none text-dark"
+                                            >
+                                                {item.name}
+                                            </Link>
+
+                                            <span>
+                                                <span className="fw-bold">Bảo hành: </span>
+                                                <span className="text-danger">
+                                                    {item.warranty} tháng
+                                                </span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="col-md-2 d-flex justify-content-center align-items-center">
+                                    <p className="mb-0">{item.price.toLocaleString("vi-VN")}đ</p>
+                                </div>
+
+                                <div className="col-md-1 d-flex justify-content-center align-items-center">
+                                    <input
+                                        type="number"
+                                        className="form-control"
+                                        id="quantity"
+                                        min={1}
+                                        style={{ width: "80px" }}
+                                        value={quantities[item.id] ?? String(item.quantity)}
+                                        onChange={(e) => {
+                                            const value = e.target.value;
+
+                                            setQuantities((prev) => ({
+                                                ...prev,
+                                                [item.id]: value,
+                                            }));
+
+                                            if (value !== "" && Number(value) >= 1) {
+                                                addToCart(item, Number(value));
+                                            }
+                                        }}
+                                        onBlur={() => {
+                                            const value = quantities[item.id];
+
+                                            if (!value || Number(value) < 1) {
+                                                setQuantities((prev) => ({
+                                                    ...prev,
+                                                    [item.id]: String(item.quantity),
+                                                }));
+                                            }
+                                        }}
+                                    />
+                                </div>
+
+                                <div className="col-md-2 d-flex justify-content-center align-items-center">
+                                    <strong>
+                                        {(item.quantity * item.price).toLocaleString("vi-VN")}đ
+                                    </strong>
+                                </div>
+
+                                <div className="col-md-1 d-flex justify-content-center align-items-center">
+                                    <button
+                                        type="button"
+                                        className="bg-transparent border-0 p-0"
+                                        onClick={() => removeItemFromCart(item)}
                                     >
-                                        MacBook Neo 13 inch A18 Pro 8GB/256GB
-                                    </Link>
-
-                                    <span>
-                                        <span className="fw-bold">Bảo hành: </span>
-                                        <span className="text-danger">12 tháng</span>
-                                    </span>
+                                        <i className="bi bi-trash"></i>
+                                    </button>
                                 </div>
                             </div>
-                        </div>
-
-                        <div className="col-md-2 d-flex justify-content-center align-items-center">
-                            <p className="mb-0">18.290.000đ</p>
-                        </div>
-
-                        <div className="col-md-1 d-flex justify-content-center align-items-center">
-                            <input
-                                type="number"
-                                className="form-control"
-                                id="quantity"
-                                defaultValue={1}
-                                min={1}
-                                style={{ width: "80px" }}
-                            />
-                        </div>
-
-                        <div className="col-md-2 d-flex justify-content-center align-items-center">
-                            <strong>18.290.000đ</strong>
-                        </div>
-
-                        <div className="col-md-1 d-flex justify-content-center align-items-center">
-                            <button type="button" className="bg-transparent border-0 p-0">
-                                <i className="bi bi-trash"></i>
-                            </button>
-                        </div>
-                    </div>
+                        );
+                    })}
                 </div>
 
                 <hr></hr>
 
                 <h6 className="text-end me-3 mb-3">
-                    Tổng tiền: <span className="h5 fw-bold text-danger">18.290.000đ</span>
+                    Tổng tiền:{" "}
+                    <span className="h5 fw-bold text-danger">
+                        {cartItem.total.toLocaleString("vi-VN")}đ
+                    </span>
                 </h6>
             </div>
 
@@ -150,7 +265,8 @@ export default function Page() {
                                     required
                                 />
                                 <label className="form-check-label fw-bold" htmlFor="acceptTerms">
-                                    Tôi đã đọc và đồng ý với các Điều kiện giao dịch chung của website
+                                    Tôi đã đọc và đồng ý với các Điều kiện giao dịch chung của
+                                    website
                                 </label>
                             </div>
 

@@ -4,6 +4,11 @@ import { useRouter } from "next/navigation";
 
 export default function CartModal() {
     const router = useRouter();
+    const emptyCart = () => {
+        const cartItem = JSON.parse('{"data":[],"cartQuantity":0,"total":0}');
+
+        localStorage.setItem("cartItem", JSON.stringify(cartItem));
+    };
 
     return (
         <div
@@ -33,7 +38,10 @@ export default function CartModal() {
                             type="button"
                             className="btn btn-danger"
                             data-bs-dismiss="modal"
-                            onClick={() => router.push("/cart/empty")}
+                            onClick={() => {
+                                emptyCart();
+                                router.push("/cart/empty");
+                            }}
                         >
                             Xác nhận
                         </button>
