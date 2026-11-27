@@ -229,16 +229,16 @@ export default function ModifyProductModal(props: any) {
                                     Chú ý: Chọn 5 ảnh; Ảnh đầu là ảnh card, 4 ảnh sau là ảnh chi tiết
                                 </p>
                             </div>
-                        </form>
-                    </div>
 
-                    <div className="modal-footer">
-                        <button type="button" className="btn btn-warning" data-bs-dismiss="modal">
-                            Sửa sản phẩm
-                        </button>
-                        <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">
-                            Hủy bỏ
-                        </button>
+                            <div className="col-12 d-flex justify-content-end gap-2 mt-3">
+                                <button type="submit" className="btn btn-warning">
+                                    Sửa sản phẩm
+                                </button>
+                                <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">
+                                    Hủy bỏ
+                                </button>
+                            </div>
+                        </form>
                     </div>
                 </div>
             </div>
