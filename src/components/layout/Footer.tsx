@@ -8,7 +8,7 @@ export default function Footer() {
                     <i className="bi bi-laptop" style={{ fontSize: "30px" }} aria-hidden="true"></i>
                 </Link>
 
-                <span className="col-md-4 mb-0 text-body-secondary">© 2026 StoreLap</span>
+                <span className="mb-0 text-body-secondary">© 2026 StoreLap</span>
             </div>
 
             {/* Địa chỉ liên lạc */}

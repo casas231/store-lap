@@ -3,6 +3,7 @@ import AccountMenu from "@/components/account/AccountMenu";
 import Profile from "@/components/account/Profile";
 import Order from "@/components/account/Order";
 import Password from "@/components/account/Password";
+import { Suspense } from "react";
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
     const { view } = await searchParams;
@@ -25,7 +26,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
 
             <div className="row bg-white border rounded mt-3">
                 <div className="col-md-3 border-end mt-3 mb-3">
-                    <AccountMenu />
+                    <Suspense fallback={<div className="text-muted">Đang tải menu...</div>}>
+                        <AccountMenu />
+                    </Suspense>
                 </div>
 
                 <div className="col-md-9">

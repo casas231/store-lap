@@ -5,6 +5,7 @@ import FilterCPU from "@/components/category/FilterCPU";
 import FilterStorage from "@/components/category/FilterStorage";
 import ProductCard from "@/components/products/ProductCard";
 import ProductSort from "@/components/category/ProductSort";
+import { Suspense } from "react";
 
 export default async function CollectionPage({
     params,
@@ -65,53 +66,57 @@ export default async function CollectionPage({
                         <div className="fw-bold">LỌC SẢN PHẨM</div>
                     </div>
 
-                    <FilterPrice />
+                    <Suspense fallback={<div className="text-muted small">Đang tải bộ lọc...</div>}>
+                        <FilterPrice />
 
-                    <div className="fw-bold mt-3">LỌC SẢN PHẨM</div>
-                    <div className="border-bottom my-3"></div>
+                        <div className="fw-bold mt-3">LỌC SẢN PHẨM</div>
+                        <div className="border-bottom my-3"></div>
 
-                    <FilterBrand />
-                    <FilterCPU />
-                    <FilterStorage />
+                        <FilterBrand />
+                        <FilterCPU />
+                        <FilterStorage />
+                    </Suspense>
                 </div>
             </div>
 
             <div className="d-flex d-md-none gap-2 mb-3 position-relative">
-                <div className="dropdown position-static priceDropdown">
-                    <button
-                        className="btn btn-outline-dark dropdown-toggle"
-                        type="button"
-                        data-bs-toggle="dropdown"
-                        data-bs-display="static"
-                        data-bs-auto-close="outside"
-                        aria-expanded="false"
-                    >
-                        Giá
-                    </button>
+                <Suspense fallback={null}>
+                    <div className="dropdown position-static priceDropdown">
+                        <button
+                            className="btn btn-outline-dark dropdown-toggle"
+                            type="button"
+                            data-bs-toggle="dropdown"
+                            data-bs-display="static"
+                            data-bs-auto-close="outside"
+                            aria-expanded="false"
+                        >
+                            Giá
+                        </button>
 
-                    <div className="dropdown-menu p-3" style={{ left: 8, right: 8, width: "auto" }}>
-                        <FilterPrice />
+                        <div className="dropdown-menu p-3" style={{ left: 8, right: 8, width: "auto" }}>
+                            <FilterPrice />
+                        </div>
                     </div>
-                </div>
 
-                <div className="dropdown position-static featureDropdown">
-                    <button
-                        className="btn btn-outline-dark dropdown-toggle"
-                        type="button"
-                        data-bs-toggle="dropdown"
-                        data-bs-display="static"
-                        data-bs-auto-close="outside"
-                        aria-expanded="false"
-                    >
-                        Lọc sản phẩm
-                    </button>
+                    <div className="dropdown position-static featureDropdown">
+                        <button
+                            className="btn btn-outline-dark dropdown-toggle"
+                            type="button"
+                            data-bs-toggle="dropdown"
+                            data-bs-display="static"
+                            data-bs-auto-close="outside"
+                            aria-expanded="false"
+                        >
+                            Lọc sản phẩm
+                        </button>
 
-                    <div className="dropdown-menu p-3" style={{ left: 8, right: 8, width: "auto" }}>
-                        <FilterBrand />
-                        <FilterCPU />
-                        <FilterStorage />
+                        <div className="dropdown-menu p-3" style={{ left: 8, right: 8, width: "auto" }}>
+                            <FilterBrand />
+                            <FilterCPU />
+                            <FilterStorage />
+                        </div>
                     </div>
-                </div>
+                </Suspense>
             </div>
 
             <div className="col-12 col-md-10">
@@ -120,13 +125,15 @@ export default async function CollectionPage({
                         Tìm thấy <span className="text-primary">{productList?.data?.length ?? 0}</span> sản phẩm
                     </div>
 
-                    <ProductSort />
+                    <Suspense fallback={null}>
+                        <ProductSort />
+                    </Suspense>
                 </div>
 
                 {/* <ProductCard /> */}
                 <div className="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 mt-3">
-                    {productList?.data?.map((product: any, index: number) => {
-                        return <ProductCard key={index} product={product} />;
+                    {productList?.data?.map((product: any) => {
+                        return <ProductCard key={product.id ?? product.sku} product={product} />;
                     })}
                 </div>
             </div>

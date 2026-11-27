@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useAppContext } from "@/context/appContext";
 
 export default function Header() {
-    const { user, setUser, setIsAuth, loading } = useAppContext();
+    const { user, loading } = useAppContext();
 
     return (
         <nav className="navbar sticky-top navbar-expand-lg bg-body-tertiary flex-column">
@@ -56,12 +56,12 @@ export default function Header() {
                                     <i className="bi bi-person me-2" />
                                     Đăng nhập
                                 </span>
-                            ) : user.role === "Admin" ? (
+                            ) : user?.role === "Admin" ? (
                                 <Link className="nav-link" href="/admin">
                                     <i className="bi bi-person me-2" />
                                     {user.fullName}
                                 </Link>
-                            ) : user.role === "User" ? (
+                            ) : user?.role === "User" ? (
                                 <Link className="nav-link" href="/account">
                                     <i className="bi bi-person me-2" />
                                     {user.fullName}

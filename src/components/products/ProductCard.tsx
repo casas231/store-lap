@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function ProductCard({ product }: any) {
     return (
-        <div key={product.id} className="col">
+        <div className="col">
             <div className="card h-100">
                 <div className="position-relative" style={{ paddingBottom: "100%" }}>
                     <img

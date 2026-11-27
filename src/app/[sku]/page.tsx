@@ -9,8 +9,7 @@ type Props = {
 export default async function Page({ params }: Props) {
     const { sku } = await params;
     const getProduct = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/product/${sku}`, {
-        credentials: "include",
-        method: "GET",
+        cache: "no-store",
     });
     if (getProduct.status === 404) {
         notFound();

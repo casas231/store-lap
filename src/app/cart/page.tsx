@@ -41,7 +41,7 @@ export default function Page() {
                         <div className="col-md-6">
                             <div className="d-flex align-items-center gap-3">
                                 <Image
-                                    src="/images/products/1/laptop.webp"
+                                    src="/images/laptop.webp"
                                     alt="Cart"
                                     className="img-fluid"
                                     width={75}
