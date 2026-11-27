@@ -1,0 +1,52 @@
+"use client";
+import { useState } from "react";
+import ModifyProductModal from "@/components/admin/ModifyProductModal";
+
+export default function ProductTable(props: any) {
+    const { products } = props;
+    const [selected, setSelected] = useState<any>(null);
+
+    return (
+        <section>
+            <table className="table mt-3">
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Tên sản phẩm</th>
+                        <th scope="col">Giá</th>
+                        <th scope="col">Tồn kho</th>
+                        <th scope="col">Hành động</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {products.map((product) => (
+                        <tr key={product.id}>
+                            <th scope="row">{product.id}</th>
+                            <td>{product.name}</td>
+                            <td>{product.price.toLocaleString("vi-VN")}đ</td>
+                            <td>{product.stock}</td>
+                            <td>
+                                <button 
+                                    type="button" 
+                                    className="bg-transparent border-0 p-0 me-3 text-primary fw-bold"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#modifyProductModal"
+                                    onClick={() => setSelected(product)}
+                                >
+                                    Sửa
+                                </button>
+
+                                <button type="button" className="bg-transparent border-0 p-0 text-danger fw-bold">
+                                    Xóa
+                                </button>
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+
+            <ModifyProductModal product={selected} />
+        </section>
+    );
+}

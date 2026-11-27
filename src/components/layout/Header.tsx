@@ -56,7 +56,12 @@ export default function Header() {
                                     <i className="bi bi-person me-2" />
                                     Đăng nhập
                                 </span>
-                            ) : user ? (
+                            ) : user.role === "Admin" ? (
+                                <Link className="nav-link" href="/admin">
+                                    <i className="bi bi-person me-2" />
+                                    {user.fullName}
+                                </Link>
+                            ) : user.role === "User" ? (
                                 <Link className="nav-link" href="/account">
                                     <i className="bi bi-person me-2" />
                                     {user.fullName}

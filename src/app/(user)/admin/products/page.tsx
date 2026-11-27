@@ -1,5 +1,7 @@
 import Link from "next/link";
-import ProductModal from "@/components/admin/ProductModal";
+import ProductTable from "@/components/admin/ProductTable";
+import AddProductModal from "@/components/admin/AddProductModal";
+import ModifyProductModal from "@/components/admin/ModifyProductModal";
 
 export default async function Page() {
     let products = { data: [] };
@@ -67,57 +69,19 @@ export default async function Page() {
                                     type="button"
                                     className="btn btn-warning"
                                     data-bs-toggle="modal"
-                                    data-bs-target="#productModal"
+                                    data-bs-target="#addProductModal"
                                 >
                                     Thêm sản phẩm
                                 </button>
                             </div>
                         </div>
 
-                        <table className="table mt-3">
-                            <thead>
-                                <tr>
-                                    <th scope="col">ID</th>
-                                    <th scope="col">Tên sản phẩm</th>
-                                    <th scope="col">Giá</th>
-                                    <th scope="col">Tồn kho</th>
-                                    <th scope="col">Hành động</th>
-                                </tr>
-                            </thead>
-
-                            <tbody>
-                                {products.data.map((product: any, index: number) => {
-                                    return (
-                                        <tr key={index}>
-                                            <th scope="row">{product.id}</th>
-                                            <td>{product.name}</td>
-                                            <td>{product.price.toLocaleString("vi-VN")}đ</td>
-                                            <td>{product.stock}</td>
-                                            <td>
-                                                <button
-                                                    type="button"
-                                                    className="bg-transparent border-0 p-0 me-3 text-primary fw-bold"
-                                                >
-                                                    Sửa
-                                                </button>
-                                                
-                                                <button
-                                                    type="button"
-                                                    className="bg-transparent border-0 p-0 text-danger fw-bold"
-                                                >
-                                                    Xóa
-                                                </button>
-                                            </td>
-                                        </tr>
-                                    );
-                                })}
-                            </tbody>
-                        </table>
+                        <ProductTable products={products.data} />
                     </div>
                 </div>
             </div>
 
-            <ProductModal />
+            <AddProductModal />
         </section>
     );
 }

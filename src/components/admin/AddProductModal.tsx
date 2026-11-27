@@ -1,6 +1,6 @@
-export default function ProductModal() {
+export default function AddProductModal() {
     return (
-        <div className="modal fade" id="productModal" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div className="modal fade" id="addProductModal" data-bs-backdrop="static" data-bs-keyboard="false">
             <div className="modal-dialog modal-dialog-centered modal-xl">
                 <div className="modal-content">
                     <div className="modal-body mx-3 my-3">
@@ -17,11 +17,11 @@ export default function ProductModal() {
                             </div>
 
                             <div className="col-12 col-md-6 row mb-3 align-items-center">
-                                <label htmlFor="productName" className="col-sm-3 col-form-label">
+                                <label htmlFor="name" className="col-sm-3 col-form-label">
                                     Tên sản phẩm
                                 </label>
                                 <div className="col-sm-9">
-                                    <input type="text" className="form-control" id="productName" />
+                                    <input type="text" className="form-control" id="name" />
                                 </div>
                             </div>
 
@@ -93,7 +93,7 @@ export default function ProductModal() {
                                     Giá
                                 </label>
                                 <div className="col-sm-9">
-                                    <input type="text" className="form-control" id="price" />
+                                    <input type="number" className="form-control" id="price" min="0" />
                                 </div>
                             </div>
 
@@ -102,7 +102,7 @@ export default function ProductModal() {
                                     Tồn kho
                                 </label>
                                 <div className="col-sm-9">
-                                    <input type="text" className="form-control" id="stock" />
+                                    <input type="number" className="form-control" id="stock" min="0" />
                                 </div>
                             </div>
 
@@ -111,7 +111,7 @@ export default function ProductModal() {
                                     Giá cũ
                                 </label>
                                 <div className="col-sm-9">
-                                    <input type="text" className="form-control" id="originalPrice" />
+                                    <input type="number" className="form-control" id="originalPrice" min="0" />
                                 </div>
                             </div>
 
@@ -120,7 +120,13 @@ export default function ProductModal() {
                                     Danh mục
                                 </label>
                                 <div className="col-sm-9">
-                                    <input type="text" className="form-control" id="category" />
+                                    <select className="form-select" id="category" aria-label="Danh mục" defaultValue="">
+                                        <option value="">Chọn danh mục</option>
+                                        <option value="laptop,gaming">laptop,gaming</option>
+                                        <option value="laptop,office">laptop,office</option>
+                                        <option value="laptop,graphic">laptop,graphic</option>
+                                        <option value="laptop,workstation">laptop,workstation</option>
+                                    </select>
                                 </div>
                             </div>
 
@@ -129,8 +135,21 @@ export default function ProductModal() {
                                     Bảo hành
                                 </label>
                                 <div className="col-sm-9">
-                                    <input type="text" className="form-control" id="warranty" />
+                                    <input type="number" className="form-control" id="warranty" min="0" />
                                 </div>
+                            </div>
+
+                            <div className="col-12 col-md-6 row align-items-center">
+                                <label htmlFor="image" className="col-sm-3 form-label">
+                                    Ảnh sản phẩm
+                                </label>
+                                <div className="col-sm-9">
+                                    <input type="file" className="form-control" id="image" multiple />
+                                </div>
+                            </div>
+
+                            <div className="col-12 col-md-6 align-items-center">
+                                <p className="fw-bold text-danger">Chú ý: Chọn 5 ảnh; Ảnh đầu là ảnh card, 4 ảnh sau là ảnh chi tiết</p>
                             </div>
                         </form>
                     </div>
