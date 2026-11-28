@@ -44,12 +44,14 @@ const SignupForm = ({ className, ...props }: React.ComponentProps<"form">) => {
 
     async function onSubmit(values: z.TypeOf<typeof formSchema>) {
         try {
+            const { confirmPassword: _confirmPassword, ...payload } = values;
+
             const response = await fetch(
                 `${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/auth/register`,
                 {
                     credentials: "include",
                     method: "POST",
-                    body: JSON.stringify(values),
+                    body: JSON.stringify(payload),
                     headers: {
                         "Content-Type": "application/json",
                     },

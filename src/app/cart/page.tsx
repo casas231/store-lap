@@ -17,19 +17,24 @@ export default function Page() {
             const cartItemFetching = JSON.parse(
                 localStorage.getItem("cartItem") ?? '{"data":[],"cartQuantity":0,"total":0}',
             );
+
             setCartItem(cartItemFetching);
+
             if (cartItemFetching.data.length == 0) {
                 router.push("/cart/empty");
             }
         };
+
         fetchCartItem();
     }, []);
+
     const addToCart = (product: any, quantity: number) => {
         const cartItem = JSON.parse(
             localStorage.getItem("cartItem") ?? '{"data":[],"cartQuantity":0,"total":0}',
         );
 
-        let oldQuantity;
+        let oldQuantity = 0;
+
         const newCartItem = cartItem.data.map((item: any) => {
             if (item.id == product.id) {
                 oldQuantity = item.quantity;
@@ -37,6 +42,7 @@ export default function Page() {
             }
             return item;
         });
+
         localStorage.setItem(
             "cartItem",
             JSON.stringify({
@@ -45,6 +51,7 @@ export default function Page() {
                 total: cartItem.total - oldQuantity * product.price + product.price * quantity,
             }),
         );
+
         setCartItem({
             data: newCartItem,
             cartQuantity: cartItem.cartQuantity - oldQuantity + quantity,
@@ -57,13 +64,16 @@ export default function Page() {
             localStorage.getItem("cartItem") ?? '{"data":[],"cartQuantity":0,"total":0}',
         );
 
-        let oldQuantity;
+        let oldQuantity = 0;
+
         const newCartItem = cartItemFetching.data.filter((item: any) => {
             if (item.id == removeItem.id) {
                 oldQuantity = item.quantity;
             }
+
             return item.id !== removeItem.id;
         });
+
         localStorage.setItem(
             "cartItem",
             JSON.stringify({
@@ -72,11 +82,13 @@ export default function Page() {
                 total: cartItem.total - oldQuantity * removeItem.price,
             }),
         );
+
         setCartItem({
             data: newCartItem,
             cartQuantity: cartItem.cartQuantity - oldQuantity,
             total: cartItem.total - oldQuantity * removeItem.price,
         });
+
         if (newCartItem.length == 0) {
             router.push("/cart/empty");
         }
@@ -115,13 +127,13 @@ export default function Page() {
             {/* Danh sách sản phẩm trong giỏ hàng */}
             <div className="card mt-3">
                 <div className="card-body d-flex flex-column gap-4">
-                    {cartItem.data.map((item, index) => {
+                    {cartItem.data.map((item) => {
                         return (
-                            <div key={index} className="row cart-item">
+                            <div key={item.id ?? item.sku} className="row cart-item">
                                 <div className="col-md-6">
                                     <div className="d-flex align-items-center gap-3">
                                         <Image
-                                            src={item.images[0].url}
+                                            src={item.images?.[0]?.url}
                                             alt="Cart"
                                             className="img-fluid"
                                             width={75}
@@ -130,7 +142,7 @@ export default function Page() {
 
                                         <div className="d-flex flex-column">
                                             <Link
-                                                href="/macbook-neo-13-inch-a18-pro-8gb-256gb"
+                                                href={`/${item.sku}`}
                                                 className="fw-bold text-decoration-none text-dark"
                                             >
                                                 {item.name}

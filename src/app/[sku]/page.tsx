@@ -7,6 +7,13 @@ type Props = {
     params: Promise<{ sku: string }>;
 };
 
+const categoryName: Record<string, string> = {
+    "laptop-gaming": "LAPTOP GAMING",
+    "laptop-office": "LAPTOP VĂN PHÒNG",
+    "laptop-graphic": "LAPTOP ĐỒ HỌA",
+    "laptop-workstation": "LAPTOP WORKSTATION",
+};
+
 export default async function Page({ params }: Props) {
     const { sku } = await params;
     const getProduct = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/product/${sku}`, {
@@ -21,6 +28,10 @@ export default async function Page({ params }: Props) {
         notFound();
     }
 
+    const rawCategory = product.data.category;
+    const categorySlug = String(rawCategory).replace(",", "-").trim();
+    const categoryLabel = categoryName[categorySlug];
+
     return (
         <section>
             {/* Thanh điều hướng */}
@@ -32,8 +43,8 @@ export default async function Page({ params }: Props) {
                         </Link>
                     </li>
                     <li className="breadcrumb-item">
-                        <Link className="text-decoration-none" href="/collection/laptop-gaming">
-                            LAPTOP GAMING
+                        <Link className="text-decoration-none" href={`/collection/${categorySlug}`}>
+                            {categoryLabel}
                         </Link>
                     </li>
                     <li className="breadcrumb-item active" aria-current="page">

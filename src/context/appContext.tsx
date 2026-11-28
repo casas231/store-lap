@@ -29,6 +29,7 @@ export const AppWrapper = (props: IProps) => {
                 const response = await fetch(
                     `${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/auth/user`,
                     {
+                        cache: "no-store",
                         credentials: "include",
                         method: "GET",
                     },

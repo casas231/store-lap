@@ -1,4 +1,5 @@
 "use client";
+import { toast } from "react-toastify";
 
 const ProductCardAction = (props) => {
     const { product } = props;
@@ -35,7 +36,10 @@ const ProductCardAction = (props) => {
         }
     };
     return (
-        <button className="btn btn-danger" onClick={(e) => addToCart(product)}>
+        <button className="btn btn-danger" onClick={() => {
+            addToCart(product);
+            toast.success("Sản phẩm đã được thêm vào giỏ hàng!");
+        }}>
             THÊM VÀO GIỎ
         </button>
     );

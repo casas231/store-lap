@@ -34,6 +34,8 @@ const VerifiedPage = () => {
                     setMessage(res.message);
                 }
             } catch (error) {
+                setError("true");
+                setMessage("Đã xảy ra lỗi trong quá trình xác thực email.");
                 console.log(error);
             } finally {
                 setLoading(false);
@@ -46,7 +48,7 @@ const VerifiedPage = () => {
             {loading ? (
                 <div className="w-100 vh-100 d-flex align-items-center justify-content-center">
                     <div className="spinner-border" role="status">
-                        <span className="visually-hidden">Loading...</span>
+                        <span className="visually-hidden">Đang tải...</span>
                     </div>
                 </div>
             ) : error == "true" ? (
@@ -57,7 +59,7 @@ const VerifiedPage = () => {
                         href="/"
                         className="bg-secondary text-white px-3 py-1 rounded mt-3 text-decoration-none"
                     >
-                        Back to Homepage
+                        Trở về trang chủ
                     </Link>
                 </div>
             ) : (

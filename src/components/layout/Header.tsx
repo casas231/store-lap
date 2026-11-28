@@ -12,7 +12,7 @@ export default function Header() {
             <div className="container-lg">
                 {/* Logo */}
                 <Link className="navbar-brand me-lg-4" href="/">
-                    <Image src="/logo.png" alt="PCStore" width={169} height={60} priority />
+                    <Image src="/logo.png" alt="StoreLap" width={169} height={60} priority />
                 </Link>
 
                 {/* Nút dropdown cho responsive */}

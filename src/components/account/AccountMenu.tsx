@@ -56,7 +56,7 @@ export default function AccountMenu() {
                 className="btn btn-outline-primary border-0 text-start w-100 mt-3"
                 onClick={async () => {
                     await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/auth/logout`, {
-                        method: "POST",
+                        method: "GET",
                         credentials: "include",
                     });
                     setUser(null);

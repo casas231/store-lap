@@ -1,21 +1,27 @@
 "use client";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
 
 const CartAction = (props: any) => {
     const { product } = props;
     const [count, setCount] = useState(1);
+    const router = useRouter();
+
     const addToCart = (product: any, quantity: number) => {
-        const cartItem = JSON.parse(
-            localStorage.getItem("cartItem") ?? '{"data":[],"cartQuantity":0,"total":0}',
-        );
+        const cartItem = JSON.parse(localStorage.getItem("cartItem") ?? '{"data":[],"cartQuantity":0,"total":0}');
+
         const inCart = cartItem.data.find((item: any) => item.id == product.id);
+
         if (inCart) {
             const newCartItem = cartItem.data.map((item: any) => {
                 if (item.id == product.id) {
                     return { ...item, quantity: item.quantity + quantity };
                 }
+
                 return item;
             });
+
             localStorage.setItem(
                 "cartItem",
                 JSON.stringify({
@@ -35,6 +41,7 @@ const CartAction = (props: any) => {
             );
         }
     };
+
     return (
         <div>
             {/* <div className="flex items-center gap-4 mt-4">
@@ -81,14 +88,20 @@ const CartAction = (props: any) => {
 
             <button
                 className="btn btn-primary btn-lg mb-3 me-2"
-                onClick={() => addToCart(product, count)}
+                onClick={() => {
+                    addToCart(product, count);
+                    router.push("/cart");
+                }}
             >
                 <i className="bi bi-cart-plus"></i> ĐẶT HÀNG
             </button>
 
             <button
                 className="btn btn-outline-secondary btn-lg mb-3"
-                onClick={() => addToCart(product, count)}
+                onClick={() => {
+                    addToCart(product, count);
+                    toast.success("Sản phẩm đã được thêm vào giỏ hàng!");
+                }}
             >
                 <i className="bi bi-cart"></i> THÊM VÀO GIỎ
             </button>

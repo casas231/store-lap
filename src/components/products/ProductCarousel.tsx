@@ -7,7 +7,7 @@ export default function ProductCarousel(props: any) {
     const getImageUrl = product.data.images.map((img: any) => img.url).slice(1);
     const [mainImage, setMainImage] = useState(getImageUrl[0]);
 
-    const total = product.data.images.length - 1;
+    const total = product.data.images.length;
     if (total === 0) {
         return null;
     }
