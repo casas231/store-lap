@@ -1,6 +1,27 @@
+"use client";
+
+import { useEffect } from "react";
+
 export default function Banner() {
+    useEffect(() => {
+        let cancelled = false;
+
+        import("bootstrap").then(({ Carousel }) => {
+            if (cancelled) return;
+
+            const element = document.getElementById("Banner");
+            if (element) {
+                Carousel.getOrCreateInstance(element, { interval: 5000, pause: false, }).cycle();
+            }
+        });
+
+        return () => {
+            cancelled = true;
+        };
+    }, []);
+
     return (
-        <div id="Banner" className="carousel slide mt-3" data-bs-ride="carousel">
+        <div id="Banner" className="carousel slide mt-3">
             <div className="carousel-inner rounded">
                 <div className="carousel-item active">
                     <img src="/images/banners/b1.jpg" className="d-block w-100" alt="B1" />
