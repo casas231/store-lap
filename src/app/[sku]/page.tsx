@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import ProductCarousel from "@/components/products/ProductCarousel";
+import CartAction from "@/components/cart/CartAction";
 
 type Props = {
     params: Promise<{ sku: string }>;
@@ -70,7 +71,7 @@ export default async function Page({ params }: Props) {
                     <p className="mb-1">Ổ cứng: {product.data.storage}</p>
                     <p className="mb-3">Màn hình: {product.data.screen}</p>
 
-                    <div className="mb-3 d-flex align-items-center gap-2">
+                    {/* <div className="mb-3 d-flex align-items-center gap-2">
                         <label htmlFor="quantity" className="form-label mb-0">
                             Số lượng:
                         </label>
@@ -90,7 +91,8 @@ export default async function Page({ params }: Props) {
 
                     <Link href="/cart" className="btn btn-outline-secondary btn-lg mb-3">
                         <i className="bi bi-cart"></i> THÊM VÀO GIỎ
-                    </Link>
+                    </Link> */}
+                    <CartAction product={product.data} />
                 </div>
             </div>
 

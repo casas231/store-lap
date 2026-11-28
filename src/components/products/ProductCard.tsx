@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ProductCardAction from "./ProductCardAction";
 
 export default function ProductCard({ product }: any) {
     return (
@@ -35,10 +36,7 @@ export default function ProductCard({ product }: any) {
                         <p className="card-text text-muted">
                             <s>{product.original_price.toLocaleString("vi-VN")}đ</s>
                         </p>
-
-                        <Link href="/cart" className="btn btn-danger">
-                            THÊM VÀO GIỎ
-                        </Link>
+                        <ProductCardAction product={product} />
                     </div>
                 </div>
             </div>
