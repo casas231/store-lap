@@ -6,11 +6,40 @@ import CartModal from "@/components/cart/CartModal";
 import CustomerForm from "@/components/cart/CustomerForm";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useAppContext } from "@/context/appContext";
+import { toast } from "react-toastify";
 
 export default function Page() {
+    const { user, isAuth } = useAppContext();
+
     const [cartItem, setCartItem] = useState<any>({ data: [], cartQuantity: 0, total: 0 });
     const [quantities, setQuantities] = useState<Record<string, string>>({});
     const router = useRouter();
+    // const [formCustomer, setFormCustomer] = useState<{
+    //     user_id: number;
+    //     name: string;
+    //     phone: string;
+    //     email: string;
+    //     address: string;
+    //     city: string;
+    //     ward: string;
+    //     cart_items: any[];
+    // }>({
+    //     user_id: user?.id,
+    //     name: "",
+    //     phone: "",
+    //     email: "",
+    //     address: "",
+    //     city: "",
+    //     ward: "",
+    //     cart_items: cartItem.data.map((item: any) => {
+    //         return {
+    //             product_id: item._id,
+    //             quantity: item.quantity,
+    //             price: item.price,
+    //         };
+    //     }),
+    // });
 
     useEffect(() => {
         const fetchCartItem = async () => {
@@ -92,6 +121,72 @@ export default function Page() {
         if (newCartItem.length == 0) {
             router.push("/cart/empty");
         }
+    };
+
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        if (!isAuth) {
+            toast.error("Vui lòng đăng nhập trước khi đặt hàng.");
+            return;
+        }
+
+        const formData = new FormData(e.currentTarget);
+
+        const customer = {
+            user_id: user?.id,
+            name: formData.get("name"),
+            phone: formData.get("phone"),
+            email: formData.get("email"),
+            address: formData.get("address"),
+            city: formData.get("city"),
+            ward: formData.get("ward"),
+            notes: formData.get("notes"),
+            cart_items: cartItem.data.map((item: any) => {
+                return {
+                    product_id: item.id,
+                    quantity: item.quantity,
+                    price: item.price,
+                };
+            }),
+        };
+
+        const response = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/order`, {
+            credentials: "include",
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(customer),
+        });
+        const resData = await response.json();
+
+        if (resData.status == "success") {
+            toast.success("Đặt hàng thành công.");
+
+            const responsePayment = await fetch(
+                `${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/create_payment_url`,
+                {
+                    credentials: "include",
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        orderId: resData.data[0].order_id,
+                    }),
+                },
+            );
+            const resPaymentData = await responsePayment.json();
+
+            if (resPaymentData.status == "failed") {
+                return;
+            }
+            window.location.href = resPaymentData.checkoutUrl;
+        } else {
+            toast.error(`${resData.error ? Object.values(resData.error)[0] : resData.message}`);
+        }
+
+        console.log(customer);
     };
 
     return (
@@ -226,7 +321,7 @@ export default function Page() {
             </div>
 
             {/* Thông tin người mua & áp voucher */}
-            <form className="card mt-3">
+            <form className="card mt-3" onSubmit={handleSubmit}>
                 <div className="card-body">
                     <div className="row">
                         <CustomerForm />
@@ -250,7 +345,7 @@ export default function Page() {
 
                             <div className="mt-3 d-flex justify-content-between align-items-center">
                                 <span>Tổng cộng</span>
-                                <span>18.290.000đ</span>
+                                <span>{cartItem.total.toLocaleString("vi-VN")}đ</span>
                             </div>
 
                             <div className="d-flex justify-content-between align-items-center">
@@ -260,7 +355,9 @@ export default function Page() {
 
                             <div className="d-flex justify-content-between align-items-center">
                                 <span className="fw-bold">Thành tiền</span>
-                                <span className="h5 fw-bold text-danger">18.290.000đ</span>
+                                <span className="h5 fw-bold text-danger">
+                                    {cartItem.total.toLocaleString("vi-VN")}đ
+                                </span>
                             </div>
 
                             <div className="d-flex justify-content-between align-items-center">
