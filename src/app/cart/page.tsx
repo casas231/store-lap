@@ -14,6 +14,10 @@ export default function Page() {
 
     const [cartItem, setCartItem] = useState<any>({ data: [], cartQuantity: 0, total: 0 });
     const [quantities, setQuantities] = useState<Record<string, string>>({});
+    const [voucherCode, setVoucherCode] = useState<string>("");
+    const [validVoucher, setValidVoucher] = useState<boolean>(false);
+    const [discountValue, setDiscountValue] = useState(0);
+
     const router = useRouter();
     // const [formCustomer, setFormCustomer] = useState<{
     //     user_id: number;
@@ -122,6 +126,30 @@ export default function Page() {
             router.push("/cart/empty");
         }
     };
+    const handleApplyVoucher = async () => {
+        const response = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/voucher/apply`, {
+            credentials: "include",
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ voucher_code: voucherCode, price: cartItem.total }),
+        });
+        const resData = await response.json();
+        if (resData.status == "success") {
+            setValidVoucher(true);
+            setDiscountValue(resData.data.discount_amount);
+            toast.success(resData.message);
+        } else {
+            toast.error(resData.message);
+        }
+    };
+
+    const handleClearVoucher = async () => {
+        setValidVoucher(false);
+        setDiscountValue(0);
+        setVoucherCode("");
+    };
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -148,6 +176,7 @@ export default function Page() {
                     price: item.price,
                 };
             }),
+            voucher_code: voucherCode,
         };
 
         const response = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/order`, {
@@ -336,11 +365,31 @@ export default function Page() {
                                     placeholder="Mã Voucher"
                                     aria-label="Mã Voucher"
                                     aria-describedby="voucher"
+                                    disabled={validVoucher}
+                                    value={voucherCode}
+                                    onChange={(e) => setVoucherCode(String(e.target.value))}
                                 />
-                                <button className="btn btn-primary" type="button" id="voucher">
-                                    <i className="bi bi-ticket-detailed me-2"></i>
-                                    Áp dụng mã voucher
-                                </button>
+                                {!validVoucher ? (
+                                    <button
+                                        className="btn btn-primary"
+                                        type="button"
+                                        id="voucher"
+                                        onClick={handleApplyVoucher}
+                                    >
+                                        <i className="bi bi-ticket-detailed me-2"></i>
+                                        Áp dụng mã voucher
+                                    </button>
+                                ) : (
+                                    <button
+                                        className="btn btn-primary"
+                                        type="button"
+                                        id="voucher"
+                                        onClick={handleClearVoucher}
+                                    >
+                                        <i className="bi bi-ticket-detailed me-2"></i>
+                                        Xóa
+                                    </button>
+                                )}
                             </div>
 
                             <div className="mt-3 d-flex justify-content-between align-items-center">
@@ -350,13 +399,13 @@ export default function Page() {
 
                             <div className="d-flex justify-content-between align-items-center">
                                 <span>Giảm giá Voucher</span>
-                                <span>0đ</span>
+                                <span>{discountValue.toLocaleString("vi-VN")}đ</span>
                             </div>
 
                             <div className="d-flex justify-content-between align-items-center">
                                 <span className="fw-bold">Thành tiền</span>
                                 <span className="h5 fw-bold text-danger">
-                                    {cartItem.total.toLocaleString("vi-VN")}đ
+                                    {(cartItem.total - discountValue).toLocaleString("vi-VN")}đ
                                 </span>
                             </div>
 
