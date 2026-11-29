@@ -7,7 +7,7 @@ import Link from "next/link";
 
 export default function AdminSidebar() {
     const pathname = usePathname();
-    const { setUser, setIsAuth, user } = useAppContext();
+    const { setUser, setIsAuth } = useAppContext();
     const router = useRouter();
 
     return (

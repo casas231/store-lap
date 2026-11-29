@@ -11,7 +11,7 @@ export default function Banner() {
 
             const element = document.getElementById("Banner");
             if (element) {
-                Carousel.getOrCreateInstance(element, { interval: 5000, pause: false, }).cycle();
+                Carousel.getOrCreateInstance(element, { interval: 3000, pause: false, }).cycle();
             }
         });
 
