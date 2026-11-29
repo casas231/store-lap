@@ -22,6 +22,12 @@ export default function Page() {
                 <div className="col-md-3 border-end mt-3 mb-3">
                     <AdminSidebar />
                 </div>
+
+                <div className="col-md-9">
+                    <div className="mx-3 my-3">
+                        <h1>Dashboard</h1>
+                    </div>
+                </div>
             </div>
         </section>
     );

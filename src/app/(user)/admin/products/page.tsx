@@ -1,7 +1,7 @@
 import Link from "next/link";
-import ProductTable from "@/components/admin/ProductTable";
-import AddProductModal from "@/components/admin/AddProductModal";
 import AdminSidebar from "@/components/admin/AdminSidebar";
+import ProductTable from "@/components/admin/products/ProductTable";
+import AddProductModal from "@/components/admin/products/AddProductModal";
 
 export default async function Page() {
     let products = { data: [] };

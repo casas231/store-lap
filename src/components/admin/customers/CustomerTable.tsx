@@ -1,9 +1,10 @@
 "use client";
-import { useState } from "react";
-import ModifyProductModal from "@/components/admin/ModifyProductModal";
 
-export default function ProductTable(props: any) {
-    const { products } = props;
+import { useState } from "react";
+import ModifyCustomerModal from "@/components/admin/customers/ModifyCustomerModal";
+
+export default function CustomerTable(props: any) {
+    const { customers } = props;
     const [selected, setSelected] = useState<any>(null);
 
     return (
@@ -12,27 +13,29 @@ export default function ProductTable(props: any) {
                 <thead>
                     <tr>
                         <th scope="col">ID</th>
-                        <th scope="col">Tên sản phẩm</th>
-                        <th scope="col">Giá</th>
-                        <th scope="col">Tồn kho</th>
+                        <th scope="col">Họ tên</th>
+                        <th scope="col">Điện thoại</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Role</th>
                         <th scope="col">Hành động</th>
                     </tr>
                 </thead>
 
                 <tbody>
-                    {products.map((product) => (
-                        <tr key={product.id}>
-                            <th scope="row">{product.id}</th>
-                            <td>{product.name}</td>
-                            <td>{product.price.toLocaleString("vi-VN")}đ</td>
-                            <td>{product.stock}</td>
+                    {customers.map((customer) => (
+                        <tr key={customer.id}>
+                            <th scope="row">{customer.id}</th>
+                            <td>{customer.fullName}</td>
+                            <td>{customer.phone}</td>
+                            <td>{customer.email}</td>
+                            <td>{customer.role}</td>
                             <td>
-                                <button 
-                                    type="button" 
+                                <button
+                                    type="button"
                                     className="bg-transparent border-0 p-0 me-3 text-primary fw-bold"
                                     data-bs-toggle="modal"
-                                    data-bs-target="#modifyProductModal"
-                                    onClick={() => setSelected(product)}
+                                    data-bs-target="#modifyCustomerModal"
+                                    onClick={() => setSelected(customer)}
                                 >
                                     Sửa
                                 </button>
@@ -45,8 +48,8 @@ export default function ProductTable(props: any) {
                     ))}
                 </tbody>
             </table>
-
-            <ModifyProductModal product={selected} />
+            
+            <ModifyCustomerModal customer={selected} />
         </section>
     );
 }
