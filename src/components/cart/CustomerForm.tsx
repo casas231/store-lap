@@ -1,31 +1,28 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Province, Commune, ProvincesResponse, CommuneResponse } from "../../types/address";
 
 export default function CustomerForm() {
-    const [addressData, setAddressData] = useState<any>({});
-    const [cityList, setCityList] = useState<String[]>([]);
-    const [districtList, setDistrictList] = useState<String[]>([]);
+    const [cityList, setCityList] = useState<Province[]>([]);
+    const [districtList, setDistrictList] = useState<Commune[]>([]);
 
     useEffect(() => {
-        const fetchAddressData = () => {
-            fetch("https://cdn.jsdelivr.net/gh/thien0291/vietnam_dataset@1.0.0/Index.json")
-                .then((response) => response.json())
-                .then((responseJson) => {
-                    setAddressData(responseJson);
-                    setCityList(Object.keys(responseJson));
-                });
-        };
-        fetchAddressData();
+        fetch("https://production.cas.so/address-kit/2025-07-01/provinces")
+            .then((response) => response.json())
+            .then((responseJson: ProvincesResponse) => {
+                setCityList(responseJson.provinces);
+            });
     }, []);
 
     const fetchWard = (city: string) => {
-        fetch(`https://cdn.jsdelivr.net/gh/thien0291/vietnam_dataset@1.0.0/data/${city}.json`)
+        fetch(`https://production.cas.so/address-kit/2025-07-01/provinces/${city}/communes`)
             .then((response) => response.json())
-            .then((responseJson) => {
-                setDistrictList(responseJson.district);
+            .then((responseJson: CommuneResponse) => {
+                setDistrictList(responseJson.communes);
             });
     };
+
     return (
         <div className="col-md-6 customer-info">
             <h5>THÔNG TIN NGƯỜI MUA</h5>
@@ -67,13 +64,7 @@ export default function CustomerForm() {
                     <span className="text-danger fw-bold">*</span>
                 </label>
                 <div className="col-sm-9">
-                    <textarea
-                        className="form-control"
-                        name="address"
-                        id="address"
-                        rows={2}
-                        required
-                    ></textarea>
+                    <textarea className="form-control" name="address" id="address" rows={2} required></textarea>
                 </div>
             </div>
 
@@ -92,25 +83,18 @@ export default function CustomerForm() {
                         required
                         onChange={(e) => {
                             const city = e.target.value;
-
                             // Xóa danh sách phường/xã cũ
                             setDistrictList([]);
 
-                            if (city) {
-                                fetchWard(addressData[city].code);
-                            }
+                            if (city) fetchWard(city);
                         }}
                     >
                         <option value="">Chọn tỉnh/thành phố</option>
-
-                        {cityList.map((city: string, index) => (
-                            <option key={index} value={city}>
-                                {city}
+                        {cityList.map((city) => (
+                            <option key={city.code} value={city.code}>
+                                {city.name}
                             </option>
                         ))}
-                        {/* <option value="1">Hà Nội</option>
-                        <option value="2">TP. Hồ Chí Minh</option>
-                        <option value="3">Đà Nẵng</option> */}
                     </select>
                 </div>
             </div>
@@ -130,21 +114,11 @@ export default function CustomerForm() {
                         required
                     >
                         <option value="">Chọn phường/xã</option>
-                        {districtList.map((district: any) =>
-                            district.ward.map((value: any, index) => {
-                                return (
-                                    <option
-                                        key={`${district.name}-${value.name}-${index}`}
-                                        value={value.pre + " " + value.name}
-                                    >
-                                        {value.pre + " " + value.name}
-                                    </option>
-                                );
-                            }),
-                        )}
-                        {/* <option value="1">1</option>
-                        <option value="2">2</option>
-                        <option value="3">3</option> */}
+                        {districtList.map((commune) => (
+                            <option key={commune.code} value={commune.code}>
+                                {commune.name}
+                            </option>
+                        ))}
                     </select>
                 </div>
             </div>

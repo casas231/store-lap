@@ -1,9 +1,8 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import { useAppContext } from "@/context/appContext";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 
 export default function AccountMenu() {
     const view = useSearchParams().get("view");

@@ -19,6 +19,7 @@ export default function Page() {
     const [discountValue, setDiscountValue] = useState(0);
 
     const router = useRouter();
+
     // const [formCustomer, setFormCustomer] = useState<{
     //     user_id: number;
     //     name: string;
@@ -126,6 +127,7 @@ export default function Page() {
             router.push("/cart/empty");
         }
     };
+
     const handleApplyVoucher = async () => {
         const response = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/voucher/apply`, {
             credentials: "include",
@@ -135,7 +137,9 @@ export default function Page() {
             },
             body: JSON.stringify({ voucher_code: voucherCode, price: cartItem.total }),
         });
+
         const resData = await response.json();
+
         if (resData.status == "success") {
             setValidVoucher(true);
             setDiscountValue(resData.data.discount_amount);
@@ -187,6 +191,7 @@ export default function Page() {
             },
             body: JSON.stringify(customer),
         });
+
         const resData = await response.json();
 
         if (resData.status == "success") {
@@ -205,8 +210,8 @@ export default function Page() {
                     }),
                 },
             );
-            const resPaymentData = await responsePayment.json();
 
+            const resPaymentData = await responsePayment.json();
             if (resPaymentData.status == "failed") {
                 return;
             }

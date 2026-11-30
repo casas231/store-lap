@@ -1,4 +1,28 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Province, Commune, ProvincesResponse, CommuneResponse } from "../../types/address";
+
 export default function Profile() {
+    const [cityList, setCityList] = useState<Province[]>([]);
+    const [districtList, setDistrictList] = useState<Commune[]>([]);
+
+    useEffect(() => {
+        fetch("https://production.cas.so/address-kit/2025-07-01/provinces")
+            .then((response) => response.json())
+            .then((responseJson: ProvincesResponse) => {
+                setCityList(responseJson.provinces);
+            });
+    }, []);
+
+    const fetchWard = (city: string) => {
+        fetch(`https://production.cas.so/address-kit/2025-07-01/provinces/${city}/communes`)
+            .then((response) => response.json())
+            .then((responseJson: CommuneResponse) => {
+                setDistrictList(responseJson.communes);
+            });
+    };
+
     return (
         <div className="profile mx-3 my-3">
             <h3 className="mt-3">Cập nhật thông tin cá nhân</h3>
@@ -35,11 +59,20 @@ export default function Profile() {
                             id="city"
                             aria-label="Tỉnh/Thành phố"
                             defaultValue=""
+                            onChange={(e) => {
+                                const city = e.target.value;
+                                // Xóa danh sách phường/xã cũ
+                                setDistrictList([]);
+
+                                if (city) fetchWard(city);
+                            }}
                         >
                             <option value="">Chọn tỉnh/thành phố</option>
-                            <option value="1">Hà Nội</option>
-                            <option value="2">TP. Hồ Chí Minh</option>
-                            <option value="3">Đà Nẵng</option>
+                            {cityList.map((city) => (
+                                <option key={city.code} value={city.code}>
+                                    {city.name}
+                                </option>
+                            ))}
                         </select>
                     </div>
 
@@ -47,16 +80,13 @@ export default function Profile() {
                         Phường/Xã
                     </label>
                     <div className="col-sm-9 mt-3">
-                        <select
-                            className="form-select"
-                            id="ward"
-                            aria-label="Phường/Xã"
-                            defaultValue=""
-                        >
+                        <select className="form-select" id="ward" aria-label="Phường/Xã" defaultValue="">
                             <option value="">Chọn phường/xã</option>
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
+                            {districtList.map((commune) => (
+                                <option key={commune.code} value={commune.code}>
+                                    {commune.name}
+                                </option>
+                            ))}
                         </select>
                     </div>
 
