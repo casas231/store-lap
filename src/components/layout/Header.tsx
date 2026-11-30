@@ -8,7 +8,7 @@ export default function Header() {
     const { user, loading } = useAppContext();
 
     return (
-        <nav className="navbar sticky-top navbar-expand-lg bg-body-tertiary flex-column">
+        <nav className="navbar sticky-top navbar-expand-lg bg-body-tertiary flex-column border-bottom">
             <div className="container-lg">
                 {/* Logo */}
                 <Link className="navbar-brand me-lg-4" href="/">
