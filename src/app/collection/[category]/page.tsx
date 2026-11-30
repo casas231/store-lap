@@ -6,6 +6,7 @@ import FilterStorage from "@/components/category/FilterStorage";
 import ProductCard from "@/components/products/ProductCard";
 import ProductSort from "@/components/category/ProductSort";
 import { Suspense } from "react";
+import { Product, ProductsResponse } from "@/types/product";
 
 export default async function CollectionPage({
     params,
@@ -36,7 +37,7 @@ export default async function CollectionPage({
         },
     );
 
-    const productList = await response.json();
+    const productList: ProductsResponse = await response.json();
     const categoryName: Record<string, string> = {
         "laptop-gaming": "LAPTOP GAMING",
         "laptop-office": "LAPTOP VĂN PHÒNG",
@@ -132,7 +133,7 @@ export default async function CollectionPage({
 
                 {/* <ProductCard /> */}
                 <div className="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 mt-3">
-                    {productList?.data?.map((product: any) => {
+                    {productList?.data?.map((product: Product) => {
                         return <ProductCard key={product.id ?? product.sku} product={product} />;
                     })}
                 </div>

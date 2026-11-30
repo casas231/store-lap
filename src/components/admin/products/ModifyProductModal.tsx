@@ -1,6 +1,6 @@
-export default function ModifyProductModal(props: any) {
-    const { product } = props;
+import { Product } from "@/types/product";
 
+export default function ModifyProductModal({ product }: { product: Product | null }) {
     return (
         <div className="modal fade" id="modifyProductModal" data-bs-backdrop="static" data-bs-keyboard="false">
             <div className="modal-dialog modal-dialog-centered modal-xl">

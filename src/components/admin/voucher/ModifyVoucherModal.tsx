@@ -1,6 +1,6 @@
-export default function ModifyVoucherModal(props: any) {
-    const { voucher } = props;
+import { Voucher } from "@/types/voucher";
 
+export default function ModifyVoucherModal({ voucher }: { voucher: Voucher | null }) {
     return (
         <div className="modal fade" id="modifyVoucherModal" data-bs-backdrop="static" data-bs-keyboard="false">
             <div className="modal-dialog modal-dialog-centered modal-xl">

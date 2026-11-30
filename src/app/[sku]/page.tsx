@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import ProductCarousel from "@/components/products/ProductCarousel";
 import CartAction from "@/components/cart/CartAction";
+import { ProductDetailResponse } from "@/types/product";
 
 type Props = {
     params: Promise<{ sku: string }>;
@@ -23,7 +24,7 @@ export default async function Page({ params }: Props) {
         notFound();
     }
 
-    const product = await getProduct.json();
+    const product: ProductDetailResponse = await getProduct.json();
     if (!product?.data) {
         notFound();
     }

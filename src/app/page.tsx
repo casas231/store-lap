@@ -1,10 +1,11 @@
 import Banner from "@/components/common/Banner";
 import ProductCard from "@/components/products/ProductCard";
+import { Product, ProductsResponse } from "@/types/product";
 
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-    let products = { data: [] };
+    let products: ProductsResponse = { data: [] };
 
     try {
         const fetchProducts = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/product/filter/laptop`, {
@@ -29,7 +30,7 @@ export default async function Home() {
 
             {/* Thẻ sản phẩm */}
             <div className="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 mt-3">
-                {products.data.map((product: any, index: number) => {
+                {products.data.map((product: Product, index: number) => {
                     return <ProductCard key={index} product={product} />;
                 })}
             </div>

@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import ModifyProductModal from "@/components/admin/products/ModifyProductModal";
+import { Product } from "@/types/product";
 
-export default function ProductTable(props: any) {
-    const { products } = props;
-    const [selected, setSelected] = useState<any>(null);
+export default function ProductTable({ products }: { products: Product[] }) {
+    const [selected, setSelected] = useState<Product | null>(null);
 
     return (
         <section>

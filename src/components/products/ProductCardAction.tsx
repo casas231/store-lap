@@ -1,21 +1,22 @@
 "use client";
 import { toast } from "react-toastify";
+import { Product } from "@/types/product";
+import { CartItem, CartState } from "@/types/cart";
 
-const ProductCardAction = (props) => {
-    const { product } = props;
+const ProductCardAction = ({ product }: { product: Product }) => {
+    const addToCart = (product: Product) => {
+        const cartItem = JSON.parse(localStorage.getItem("cartItem") ?? '{"data":[],"cartQuantity":0,"total":0}');
 
-    const addToCart = (product: any) => {
-        const cartItem = JSON.parse(
-            localStorage.getItem("cartItem") ?? '{"data":[],"cartQuantity":0,"total":0}',
-        );
-        const inCart = cartItem.data.find((item: any) => item.id == product.id);
+        const inCart = cartItem.data.find((item: CartItem) => item.id == product.id);
         if (inCart) {
-            const newCartItem = cartItem.data.map((item: any) => {
+            const newCartItem = cartItem.data.map((item: CartItem) => {
                 if (item.id == product.id) {
                     return { ...item, quantity: item.quantity + 1 };
                 }
+
                 return item;
             });
+
             localStorage.setItem(
                 "cartItem",
                 JSON.stringify({
@@ -35,11 +36,15 @@ const ProductCardAction = (props) => {
             );
         }
     };
+
     return (
-        <button className="btn btn-danger" onClick={() => {
-            addToCart(product);
-            toast.success("Sản phẩm đã được thêm vào giỏ hàng!");
-        }}>
+        <button
+            className="btn btn-danger"
+            onClick={() => {
+                addToCart(product);
+                toast.success("Sản phẩm đã được thêm vào giỏ hàng!");
+            }}
+        >
             THÊM VÀO GIỎ
         </button>
     );

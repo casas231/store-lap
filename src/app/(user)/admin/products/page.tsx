@@ -2,9 +2,10 @@ import Link from "next/link";
 import AdminSidebar from "@/components/admin/AdminSidebar";
 import ProductTable from "@/components/admin/products/ProductTable";
 import AddProductModal from "@/components/admin/products/AddProductModal";
+import { ProductsResponse } from "@/types/product";
 
 export default async function Page() {
-    let products = { data: [] };
+    let products: ProductsResponse = { data: [] };
 
     try {
         const fetchProducts = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/product/filter/laptop`, {

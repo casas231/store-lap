@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import ModifyCustomerModal from "@/components/admin/customers/ModifyCustomerModal";
+import { Customer } from "@/types/customer";
 
-export default function CustomerTable(props: any) {
-    const { customers } = props;
-    const [selected, setSelected] = useState<any>(null);
+export default function CustomerTable({ customers }: { customers: Customer[] }) {
+    const [selected, setSelected] = useState<Customer | null>(null);
 
     return (
         <section>

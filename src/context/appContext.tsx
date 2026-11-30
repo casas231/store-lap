@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import { User } from "@/data/user";
+import { User } from "@/types/user";
 
 interface IAppContext {
     user: User | null;

@@ -1,11 +1,10 @@
 "use client";
 import { useState } from "react";
+import { ProductDetailResponse, ProductImage } from "@/types/product";
 
-export default function ProductCarousel(props: any) {
-    const { product } = props;
-
-    const getImageUrl = product.data.images.map((img: any) => img.url).slice(1);
-    const [mainImage, setMainImage] = useState(getImageUrl[0]);
+export default function ProductCarousel({ product }: { product: ProductDetailResponse }) {
+    const getImageUrl = product.data.images.map((img: ProductImage) => img.url).slice(1);
+    const [mainImage, setMainImage] = useState<string>(getImageUrl[0] ?? "");
 
     const total = product.data.images.length;
     if (total === 0) {

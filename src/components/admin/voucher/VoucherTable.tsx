@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import ModifyVoucherModal from "@/components/admin/voucher/ModifyVoucherModal";
+import { Voucher } from "@/types/voucher";
 
-export default function VoucherTable(props: any) {
-    const { vouchers } = props;
-    const [selected, setSelected] = useState<any>(null);
+export default function VoucherTable({ vouchers }: { vouchers: Voucher[] }) {
+    const [selected, setSelected] = useState<Voucher | null>(null);
 
     return (
         <section>

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import ProductCardAction from "./ProductCardAction";
+import { Product } from "@/types/product";
 
-export default function ProductCard({ product }: any) {
+export default function ProductCard({ product }: { product: Product }) {
     return (
         <div className="col">
             <div className="card h-100">

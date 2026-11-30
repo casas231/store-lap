@@ -2,19 +2,19 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
+import { Product } from "@/types/product";
+import { CartItem, CartState } from "@/types/cart";
 
-const CartAction = (props: any) => {
-    const { product } = props;
+const CartAction = ({ product }: { product: Product }) => {
     const [count, setCount] = useState(1);
     const router = useRouter();
 
-    const addToCart = (product: any, quantity: number) => {
+    const addToCart = (product: Product, quantity: number) => {
         const cartItem = JSON.parse(localStorage.getItem("cartItem") ?? '{"data":[],"cartQuantity":0,"total":0}');
 
-        const inCart = cartItem.data.find((item: any) => item.id == product.id);
-
+        const inCart = cartItem.data.find((item: CartItem) => item.id == product.id);
         if (inCart) {
-            const newCartItem = cartItem.data.map((item: any) => {
+            const newCartItem = cartItem.data.map((item: CartItem) => {
                 if (item.id == product.id) {
                     return { ...item, quantity: item.quantity + quantity };
                 }
@@ -43,34 +43,7 @@ const CartAction = (props: any) => {
     };
 
     return (
-        <div>
-            {/* <div className="flex items-center gap-4 mt-4">
-                <div className="text-[20px] font-semibold">Số lượng</div>
-                <div className="flex items-center w-fit rounded-lg overflow-hidden border-[1px]">
-                    <button
-                        onClick={() => setCount((count) => count + 1)}
-                        className="flex justify-center items-center w-10 h-12 cursor-pointer active:translate-y-1"
-                    >
-                        <Plus className="w-6 h-6" />
-                    </button>
-                    <span className="flex justify-center items-center w-10 h-12 text-[20px]">
-                        {count}
-                    </span>
-                    <button
-                        disabled={count == 1}
-                        onClick={() => setCount((count) => count - 1)}
-                        className="flex justify-center items-center w-10 h-12 cursor-pointer active:translate-y-1"
-                    >
-                        <Minus className="w-[20px] h-[20px]" />
-                    </button>
-                </div>
-            </div>
-            <button
-                onClick={() => addToCart(laptop!, count)}
-                className="w-70 h-14 bg-[#B71C1C] hover:bg-[#b93636] rounded-lg cursor-pointer mt-4 text-white font-bold text-[18px] active:bg-orange-700 active:translate-y-1"
-            >
-                Thêm vào giỏ hàng
-            </button> */}
+        <section>
             <div className="mb-3 d-flex align-items-center gap-2">
                 <label htmlFor="quantity" className="form-label mb-0">
                     Số lượng:
@@ -105,7 +78,7 @@ const CartAction = (props: any) => {
             >
                 <i className="bi bi-cart"></i> THÊM VÀO GIỎ
             </button>
-        </div>
+        </section>
     );
 };
 

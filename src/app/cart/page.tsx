@@ -8,11 +8,12 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAppContext } from "@/context/appContext";
 import { toast } from "react-toastify";
+import { CartItem, CartState } from "@/types/cart";
 
 export default function Page() {
     const { user, isAuth } = useAppContext();
 
-    const [cartItem, setCartItem] = useState<any>({ data: [], cartQuantity: 0, total: 0 });
+    const [cartItem, setCartItem] = useState<CartState>({ data: [], cartQuantity: 0, total: 0 });
     const [quantities, setQuantities] = useState<Record<string, string>>({});
     const [voucherCode, setVoucherCode] = useState<string>("");
     const [validVoucher, setValidVoucher] = useState<boolean>(false);
@@ -20,35 +21,9 @@ export default function Page() {
 
     const router = useRouter();
 
-    // const [formCustomer, setFormCustomer] = useState<{
-    //     user_id: number;
-    //     name: string;
-    //     phone: string;
-    //     email: string;
-    //     address: string;
-    //     city: string;
-    //     ward: string;
-    //     cart_items: any[];
-    // }>({
-    //     user_id: user?.id,
-    //     name: "",
-    //     phone: "",
-    //     email: "",
-    //     address: "",
-    //     city: "",
-    //     ward: "",
-    //     cart_items: cartItem.data.map((item: any) => {
-    //         return {
-    //             product_id: item._id,
-    //             quantity: item.quantity,
-    //             price: item.price,
-    //         };
-    //     }),
-    // });
-
     useEffect(() => {
         const fetchCartItem = async () => {
-            const cartItemFetching = JSON.parse(
+            const cartItemFetching: CartState = JSON.parse(
                 localStorage.getItem("cartItem") ?? '{"data":[],"cartQuantity":0,"total":0}',
             );
 
@@ -62,14 +37,14 @@ export default function Page() {
         fetchCartItem();
     }, []);
 
-    const addToCart = (product: any, quantity: number) => {
-        const cartItem = JSON.parse(
+    const addToCart = (product: CartItem, quantity: number) => {
+        const cartItem: CartState = JSON.parse(
             localStorage.getItem("cartItem") ?? '{"data":[],"cartQuantity":0,"total":0}',
         );
 
         let oldQuantity = 0;
 
-        const newCartItem = cartItem.data.map((item: any) => {
+        const newCartItem = cartItem.data.map((item: CartItem) => {
             if (item.id == product.id) {
                 oldQuantity = item.quantity;
                 return { ...item, quantity: quantity };
@@ -93,14 +68,14 @@ export default function Page() {
         });
     };
 
-    const removeItemFromCart = (removeItem: any) => {
-        const cartItemFetching = JSON.parse(
+    const removeItemFromCart = (removeItem: CartItem) => {
+        const cartItemFetching: CartState = JSON.parse(
             localStorage.getItem("cartItem") ?? '{"data":[],"cartQuantity":0,"total":0}',
         );
 
         let oldQuantity = 0;
 
-        const newCartItem = cartItemFetching.data.filter((item: any) => {
+        const newCartItem = cartItemFetching.data.filter((item: CartItem) => {
             if (item.id == removeItem.id) {
                 oldQuantity = item.quantity;
             }
@@ -173,7 +148,7 @@ export default function Page() {
             city: formData.get("city"),
             ward: formData.get("ward"),
             notes: formData.get("notes"),
-            cart_items: cartItem.data.map((item: any) => {
+            cart_items: cartItem.data.map((item: CartItem) => {
                 return {
                     product_id: item.id,
                     quantity: item.quantity,
@@ -256,7 +231,7 @@ export default function Page() {
             {/* Danh sách sản phẩm trong giỏ hàng */}
             <div className="card mt-3">
                 <div className="card-body d-flex flex-column gap-4">
-                    {cartItem.data.map((item) => {
+                    {cartItem.data.map((item: CartItem) => {
                         return (
                             <div key={item.id ?? item.sku} className="row cart-item">
                                 <div className="col-md-6">
