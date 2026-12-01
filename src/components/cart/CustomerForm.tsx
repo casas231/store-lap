@@ -1,26 +1,34 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Province, Commune, ProvincesResponse, CommuneResponse } from "../../types/address";
+import { Province, Commune, ProvinceWithWards } from "@/types/address";
 
 export default function CustomerForm() {
     const [cityList, setCityList] = useState<Province[]>([]);
     const [districtList, setDistrictList] = useState<Commune[]>([]);
 
     useEffect(() => {
-        fetch("https://production.cas.so/address-kit/2025-07-01/provinces")
-            .then((response) => response.json())
-            .then((responseJson: ProvincesResponse) => {
-                setCityList(responseJson.provinces);
-            });
+        fetch("https://provinces.open-api.vn/api/v2/p/")
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error(`Tải danh sách tỉnh thất bại: ${response.status}`);
+                }
+                return response.json() as Promise<Province[]>;
+            })
+            .then(setCityList)
+            .catch((error) => console.error("Lỗi khi tải danh sách tỉnh:", error));
     }, []);
 
-    const fetchWard = (city: string) => {
-        fetch(`https://production.cas.so/address-kit/2025-07-01/provinces/${city}/communes`)
-            .then((response) => response.json())
-            .then((responseJson: CommuneResponse) => {
-                setDistrictList(responseJson.communes);
-            });
+    const fetchWard = (city: number) => {
+        fetch(`https://provinces.open-api.vn/api/v2/p/${city}?depth=2`)
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error(`Tải danh sách phường/xã thất bại: ${response.status}`);
+                }
+                return response.json() as Promise<ProvinceWithWards>;
+            })
+            .then((province) => setDistrictList(province.wards))
+            .catch((error) => console.error("Lỗi khi tải danh sách phường/xã:", error));
     };
 
     return (
@@ -86,7 +94,7 @@ export default function CustomerForm() {
                             // Xóa danh sách phường/xã cũ
                             setDistrictList([]);
 
-                            if (city) fetchWard(city);
+                            if (city) fetchWard(Number(city));
                         }}
                     >
                         <option value="">Chọn tỉnh/thành phố</option>

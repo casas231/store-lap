@@ -1,17 +1,13 @@
 export type Province = {
-    code: string;
+    code: number;
     name: string;
 };
 
 export type Commune = {
-    code: string;
+    code: number;
     name: string;
 }
 
-export type ProvincesResponse = {
-    provinces: Province[];
-};
-
-export type CommuneResponse = {
-    communes: Commune[];
+export type ProvinceWithWards = Province & {
+    wards: Commune[];
 };
