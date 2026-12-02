@@ -39,13 +39,13 @@ const ProductCardAction = ({ product }: { product: Product }) => {
 
     return (
         <button
-            className="btn btn-danger"
+            className="btn btn-danger btn-sm"
             onClick={() => {
                 addToCart(product);
                 toast.success("Sản phẩm đã được thêm vào giỏ hàng!");
             }}
         >
-            THÊM VÀO GIỎ
+            <i className="bi bi-cart" />
         </button>
     );
 };

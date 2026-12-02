@@ -33,14 +33,31 @@ export default function ProductCard({ product }: { product: Product }) {
                     </h6>
 
                     <div className="mt-auto">
-                        <h5 className="card-text" style={{ color: "red" }}>
-                            {product.price.toLocaleString("vi-VN")}đ
-                        </h5>
+                        <div className="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h5 className="card-text" style={{ color: "red" }}>
+                                    {product.price.toLocaleString("vi-VN")}đ
+                                </h5>
 
-                        <p className="card-text text-muted">
-                            <s>{product.original_price.toLocaleString("vi-VN")}đ</s>
-                        </p>
-                        <ProductCardAction product={product} />
+                                <p className="card-text text-muted">
+                                    <s>{product.original_price.toLocaleString("vi-VN")}đ</s>
+                                </p>
+                            </div>
+
+                            <span className="badge text-bg-danger">
+                                -{Math.round(((product.original_price - product.price) / product.original_price) * 100)}%
+                            </span>
+                        </div>
+
+                        <div className="d-flex justify-content-between align-items-center">
+                            <ProductCardAction product={product} />
+
+                            {product.stock > 0 ? (
+                                <span className="badge rounded-pill bg-success-subtle text-success-emphasis">Còn hàng</span>
+                            ) : (
+                                <span className="badge rounded-pill bg-danger-subtle text-danger-emphasis">Hết hàng</span>
+                            )}
+                        </div>
                     </div>
                 </div>
             </div>
