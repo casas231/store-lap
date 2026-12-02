@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { ProductDetailResponse, ProductImage } from "@/types/product";
+import Image from "next/image";
 
 export default function ProductCarousel({ product }: { product: ProductDetailResponse }) {
     const getImageUrl = product.data.images.map((img: ProductImage) => img.url).slice(1);
@@ -13,16 +14,27 @@ export default function ProductCarousel({ product }: { product: ProductDetailRes
 
     return (
         <div className="col-md-6 mb-4">
-            <img src={mainImage} alt="Laptop" className="img-fluid rounded mb-3 product-image" id="mainImage" />
+            <Image
+                src={mainImage}
+                alt="Laptop"
+                className="img-fluid rounded mb-3 product-image"
+                id="mainImage"
+                width={1020}
+                height={680}
+                sizes="(max-width: 767px) 100vw, 50vw"
+            />
 
             <div className="d-flex justify-content-between gap-2">
                 {getImageUrl.map((src: string, index: number) => (
-                    <img
-                        key={index}
+                    <Image
+                        key={src}
                         src={src}
                         alt={`Thumbnail ${index + 1}`}
-                        className={`thumbnail rounded cursor-pointer ${mainImage === src ? "active border border-primary" : ""}`}
-                        style={{ cursor: "pointer", maxWidth: "22%" }}
+                        className={`rounded ${mainImage === src ? "border border-primary" : ""}`}
+                        style={{ cursor: "pointer", maxWidth: "22%", height: "auto" }}
+                        width={1020}
+                        height={680}
+                        sizes="(max-width: 767px) 22vw, 150px"
                         onClick={() => setMainImage(src)}
                     />
                 ))}

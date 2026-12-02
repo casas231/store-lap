@@ -239,7 +239,7 @@ export default function Page() {
                                         <Image
                                             src={item.images?.[0]?.url}
                                             alt="Cart"
-                                            className="img-fluid"
+                                            className="object-fit-contain"
                                             width={75}
                                             height={75}
                                         />

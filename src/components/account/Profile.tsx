@@ -37,31 +37,37 @@ export default function Profile() {
 
             <form className="mt-3">
                 <div className="row mb-3 align-items-center">
-                    <label htmlFor="name" className="col-sm-3 col-form-label mt-3">
+                    <label htmlFor="name" className="col-sm-3 col-form-label">
                         Họ tên
                     </label>
-                    <div className="col-sm-9 mt-3">
+                    <div className="col-sm-9">
                         <input type="text" className="form-control" id="name" />
                     </div>
+                </div>
 
-                    <label htmlFor="email" className="col-sm-3 col-form-label mt-3">
+                <div className="row mb-3 align-items-center">
+                    <label htmlFor="email" className="col-sm-3 col-form-label">
                         Email
                     </label>
-                    <div className="col-sm-9 mt-3">
+                    <div className="col-sm-9">
                         <input type="email" className="form-control" id="email" />
                     </div>
+                </div>
 
-                    <label htmlFor="address" className="col-sm-3 col-form-label mt-3">
+                <div className="row mb-3 align-items-center">
+                    <label htmlFor="address" className="col-sm-3 col-form-label">
                         Địa chỉ nhà
                     </label>
-                    <div className="col-sm-9 mt-3">
+                    <div className="col-sm-9">
                         <input type="text" className="form-control" id="address" />
                     </div>
+                </div>
 
-                    <label htmlFor="city" className="col-sm-3 col-form-label mt-3">
+                <div className="row mb-3 align-items-center">
+                    <label htmlFor="city" className="col-sm-3 col-form-label">
                         Tỉnh/Thành phố
                     </label>
-                    <div className="col-sm-9 mt-3">
+                    <div className="col-sm-9">
                         <select
                             className="form-select"
                             id="city"
@@ -83,11 +89,13 @@ export default function Profile() {
                             ))}
                         </select>
                     </div>
+                </div>
 
-                    <label htmlFor="ward" className="col-sm-3 col-form-label mt-3">
+                <div className="row mb-3 align-items-center">
+                    <label htmlFor="ward" className="col-sm-3 col-form-label">
                         Phường/Xã
                     </label>
-                    <div className="col-sm-9 mt-3">
+                    <div className="col-sm-9">
                         <select className="form-select" id="ward" aria-label="Phường/Xã" defaultValue="">
                             <option value="">Chọn phường/xã</option>
                             {districtList.map((commune) => (
@@ -97,16 +105,20 @@ export default function Profile() {
                             ))}
                         </select>
                     </div>
+                </div>
 
-                    <label htmlFor="phone" className="col-sm-3 col-form-label mt-3">
+                <div className="row mb-3 align-items-center">
+                    <label htmlFor="phone" className="col-sm-3 col-form-label">
                         Số điện thoại
                     </label>
-                    <div className="col-sm-9 mt-3">
+                    <div className="col-sm-9">
                         <input type="text" className="form-control" id="phone" />
                     </div>
+                </div>
 
-                    <div className="col-sm-3 mt-3"></div>
-                    <div className="col-sm-9 mt-3">
+                <div className="row mb-3 align-items-center">
+                    <div className="col-sm-3"></div>
+                    <div className="col-sm-9">
                         <button type="submit" className="btn btn-danger px-4 py-2">
                             THAY ĐỔI
                         </button>

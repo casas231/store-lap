@@ -1,16 +1,19 @@
 import Link from "next/link";
 import ProductCardAction from "./ProductCardAction";
 import { Product } from "@/types/product";
+import Image from "next/image";
 
 export default function ProductCard({ product }: { product: Product }) {
     return (
         <div className="col">
             <div className="card h-100">
                 <div className="position-relative" style={{ paddingBottom: "100%" }}>
-                    <img
+                    <Image
                         src={product.images?.[0]?.url}
-                        className="position-absolute top-0 start-0 w-100 h-100 d-inline-block object-fit-contain"
                         alt={product.name}
+                        fill
+                        className="object-fit-contain"
+                        sizes="(max-width: 576px) 50vw, (max-width: 992px) 33vw, 25vw"
                     />
                 </div>
 
