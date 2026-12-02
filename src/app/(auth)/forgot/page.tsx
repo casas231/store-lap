@@ -1,6 +1,32 @@
+"use client";
 import Link from "next/link";
+import { toast } from "react-toastify";
 
 export default function Page() {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        const formData = new FormData(e.currentTarget);
+
+        const response = await fetch(
+            `${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/auth/forgot-password`,
+            {
+                credentials: "include",
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ email: formData.get("email") }),
+            },
+        );
+        const resData = await response.json();
+
+        if (resData.status == "success") {
+            toast.success("Chúng tôi đã gửi email reset mật khẩu cho bạn!");
+        } else {
+            toast.error(`${resData.error ? Object.values(resData.error)[0] : resData.message}`);
+        }
+    };
+
     return (
         <section>
             {/* Thanh điều hướng */}
@@ -31,9 +57,10 @@ export default function Page() {
                         </p>
 
                         {/* Form điền email lấy lại mật khẩu */}
-                        <form>
+                        <form onSubmit={handleSubmit}>
                             <input
                                 type="email"
+                                name="email"
                                 className="form-control mx-auto"
                                 style={{ maxWidth: "36rem" }}
                                 placeholder="Nhập email đã đăng ký*"
