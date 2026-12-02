@@ -80,7 +80,7 @@ export default function Profile() {
                     <label htmlFor="name" className="col-sm-3 col-form-label">
                         Họ tên
                     </label>
-                    <div className="col-sm-9 mt-3">
+                    <div className="col-sm-9">
                         <input
                             type="text"
                             className="form-control"
@@ -95,7 +95,7 @@ export default function Profile() {
                     <label htmlFor="email" className="col-sm-3 col-form-label">
                         Email
                     </label>
-                    <div className="col-sm-9 mt-3">
+                    <div className="col-sm-9">
                         <input
                             type="email"
                             className="form-control"
@@ -111,7 +111,7 @@ export default function Profile() {
                     <label htmlFor="address" className="col-sm-3 col-form-label">
                         Địa chỉ nhà
                     </label>
-                    <div className="col-sm-9 mt-3">
+                    <div className="col-sm-9">
                         <input
                             type="text"
                             className="form-control"
@@ -158,7 +158,7 @@ export default function Profile() {
                     <label htmlFor="ward" className="col-sm-3 col-form-label">
                         Phường/Xã
                     </label>
-                    <div className="col-sm-9 mt-3">
+                    <div className="col-sm-9">
                         <select
                             className="form-select"
                             id="ward"
@@ -184,7 +184,7 @@ export default function Profile() {
                     <label htmlFor="phone" className="col-sm-3 col-form-label">
                         Số điện thoại
                     </label>
-                    <div className="col-sm-9 mt-3">
+                    <div className="col-sm-9">
                         <input
                             type="text"
                             className="form-control"
