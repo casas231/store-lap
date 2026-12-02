@@ -2,10 +2,50 @@
 
 import { useEffect, useState } from "react";
 import { Province, Commune, ProvinceWithWards } from "@/types/address";
+import { useAppContext } from "@/context/appContext";
+import { toast } from "react-toastify";
 
 export default function Profile() {
+    const { user } = useAppContext();
     const [cityList, setCityList] = useState<Province[]>([]);
     const [districtList, setDistrictList] = useState<Commune[]>([]);
+
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        const formData = new FormData(e.currentTarget);
+        console.log("Form data:", {
+            name: formData.get("name"),
+            email: formData.get("email"),
+            address: formData.get("address"),
+            city: formData.get("city") == "" ? user?.city : formData.get("city"),
+            ward: formData.get("ward") == "" ? user?.ward : formData.get("ward"),
+            phone: formData.get("phone"),
+        });
+        const response = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/profile/update`, {
+            credentials: "include",
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                id: user?.id,
+                fullName: formData.get("name"),
+                address: formData.get("address"),
+                city: formData.get("city") == "" ? user?.city : formData.get("city"),
+                ward: formData.get("ward") == "" ? user?.ward : formData.get("ward"),
+                phone: formData.get("phone"),
+            }),
+        });
+        const resData = await response.json();
+
+        if (resData.status === "success") {
+            toast.success(resData.message);
+        } else {
+            toast.error(
+                resData.error ? (Object.values(resData.error)[0] as string) : resData.message,
+            );
+        }
+    };
 
     useEffect(() => {
         fetch("https://provinces.open-api.vn/api/v2/p/")
@@ -35,13 +75,19 @@ export default function Profile() {
         <div className="profile mx-3 my-3">
             <h3 className="mt-3">Cập nhật thông tin cá nhân</h3>
 
-            <form className="mt-3">
+            <form className="mt-3" onSubmit={handleSubmit}>
                 <div className="row mb-3 align-items-center">
                     <label htmlFor="name" className="col-sm-3 col-form-label">
                         Họ tên
                     </label>
-                    <div className="col-sm-9">
-                        <input type="text" className="form-control" id="name" />
+                    <div className="col-sm-9 mt-3">
+                        <input
+                            type="text"
+                            className="form-control"
+                            id="name"
+                            name="name"
+                            defaultValue={user?.fullName || ""}
+                        />
                     </div>
                 </div>
 
@@ -49,8 +95,15 @@ export default function Profile() {
                     <label htmlFor="email" className="col-sm-3 col-form-label">
                         Email
                     </label>
-                    <div className="col-sm-9">
-                        <input type="email" className="form-control" id="email" />
+                    <div className="col-sm-9 mt-3">
+                        <input
+                            type="email"
+                            className="form-control"
+                            id="email"
+                            name="email"
+                            defaultValue={user?.email || ""}
+                            disabled
+                        />
                     </div>
                 </div>
 
@@ -58,8 +111,14 @@ export default function Profile() {
                     <label htmlFor="address" className="col-sm-3 col-form-label">
                         Địa chỉ nhà
                     </label>
-                    <div className="col-sm-9">
-                        <input type="text" className="form-control" id="address" />
+                    <div className="col-sm-9 mt-3">
+                        <input
+                            type="text"
+                            className="form-control"
+                            id="address"
+                            name="address"
+                            defaultValue={user?.address || ""}
+                        />
                     </div>
                 </div>
 
@@ -71,8 +130,12 @@ export default function Profile() {
                         <select
                             className="form-select"
                             id="city"
+                            name="city"
                             aria-label="Tỉnh/Thành phố"
-                            defaultValue=""
+                            defaultValue={
+                                cityList.filter((city) => String(city.code) == user?.city)[0]
+                                    ?.code || ""
+                            }
                             onChange={(e) => {
                                 const city = e.target.value;
                                 // Xóa danh sách phường/xã cũ
@@ -95,8 +158,18 @@ export default function Profile() {
                     <label htmlFor="ward" className="col-sm-3 col-form-label">
                         Phường/Xã
                     </label>
-                    <div className="col-sm-9">
-                        <select className="form-select" id="ward" aria-label="Phường/Xã" defaultValue="">
+                    <div className="col-sm-9 mt-3">
+                        <select
+                            className="form-select"
+                            id="ward"
+                            name="ward"
+                            aria-label="Phường/Xã"
+                            defaultValue={
+                                districtList.filter(
+                                    (commune) => String(commune.code) == user?.ward,
+                                )[0]?.code || ""
+                            }
+                        >
                             <option value="">Chọn phường/xã</option>
                             {districtList.map((commune) => (
                                 <option key={commune.code} value={commune.code}>
@@ -111,8 +184,14 @@ export default function Profile() {
                     <label htmlFor="phone" className="col-sm-3 col-form-label">
                         Số điện thoại
                     </label>
-                    <div className="col-sm-9">
-                        <input type="text" className="form-control" id="phone" />
+                    <div className="col-sm-9 mt-3">
+                        <input
+                            type="text"
+                            className="form-control"
+                            id="phone"
+                            name="phone"
+                            defaultValue={user?.phone || ""}
+                        />
                     </div>
                 </div>
 
