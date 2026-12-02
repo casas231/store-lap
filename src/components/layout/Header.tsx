@@ -3,9 +3,30 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useAppContext } from "@/context/appContext";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 
 export default function Header() {
     const { user, loading } = useAppContext();
+    const router = useRouter();
+    const searchParams = useSearchParams();
+
+    // Đồng bộ ô input với param `q` trên URL (để khi F5 hoặc back trang vẫn giữ từ khóa)
+    const [keyword, setKeyword] = useState(searchParams.get("q") || "");
+
+    useEffect(() => {
+        setKeyword(searchParams.get("q") || "");
+    }, [searchParams]);
+
+    const handleSearch = (e: React.FormEvent) => {
+        e.preventDefault();
+        const trimmed = keyword.trim();
+        if (!trimmed) {
+            router.push("/collection/all");
+            return;
+        }
+        router.push(`/collection/all?q=${encodeURIComponent(trimmed)}`);
+    };
 
     return (
         <nav className="navbar sticky-top navbar-expand-lg bg-body-tertiary flex-column border-bottom">
@@ -30,10 +51,16 @@ export default function Header() {
 
                 <div className="collapse navbar-collapse" id="navbarSupportedContent">
                     {/* Thanh tìm kiếm */}
-                    <form className="d-flex col-lg-6 mx-lg-auto my-2 my-lg-0" role="search">
+                    <form
+                        onSubmit={handleSearch}
+                        className="d-flex col-lg-6 mx-lg-auto my-2 my-lg-0"
+                        role="search"
+                    >
                         <input
                             className="form-control me-2"
                             type="search"
+                            value={keyword}
+                            onChange={(e) => setKeyword(e.target.value)}
                             placeholder="Tìm kiếm sản phẩm..."
                             aria-label="Search"
                         />
