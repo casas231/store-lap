@@ -1,9 +1,45 @@
+"use client";
+
+import { toast } from "react-toastify";
+
 export default function Password() {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        const formData = new FormData(e.currentTarget);
+        if (formData.get("new_password") !== formData.get("retype_password")) {
+            toast.error("Mật khẩu nhập lại không khớp");
+            return;
+        }
+
+        const response = await fetch(
+            `${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/password/update`,
+            {
+                credentials: "include",
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    oldPassword: formData.get("old_password"),
+                    newPassword: formData.get("new_password"),
+                }),
+            },
+        );
+        const resData = await response.json();
+
+        if (resData.status === "success") {
+            toast.success(resData.message);
+        } else {
+            toast.error(
+                resData.error ? (Object.values(resData.error)[0] as string) : resData.message,
+            );
+        }
+    };
     return (
         <div className="password mx-3 my-3">
             <h3 className="mt-3">Thay đổi mật khẩu</h3>
 
-            <form className="mt-3">
+            <form className="mt-3" onSubmit={handleSubmit}>
                 <div className="row mb-3 align-items-center">
                     <label htmlFor="old_password" className="col-sm-3 col-form-label">
                         Mật khẩu cũ
@@ -13,7 +49,9 @@ export default function Password() {
                             type="password"
                             className="form-control"
                             id="old_password"
+                            name="old_password"
                             placeholder="Nhập mật khẩu cũ"
+                            required
                         />
                     </div>
                 </div>
@@ -27,7 +65,9 @@ export default function Password() {
                             type="password"
                             className="form-control"
                             id="new_password"
+                            name="new_password"
                             placeholder="Nhập mật khẩu mới"
+                            required
                         />
                     </div>
                 </div>
@@ -41,7 +81,9 @@ export default function Password() {
                             type="password"
                             className="form-control"
                             id="retype_password"
+                            name="retype_password"
                             placeholder="Nhập lại mật khẩu mới"
+                            required
                         />
                     </div>
                 </div>
