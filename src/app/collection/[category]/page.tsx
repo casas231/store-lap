@@ -14,6 +14,7 @@ export default async function CollectionPage({
 }: {
     params: Promise<{ category: string }>;
     searchParams: Promise<{
+        q?: string;
         cpu?: string;
         ram?: string;
         card?: string;
@@ -27,9 +28,21 @@ export default async function CollectionPage({
 }) {
     const { category } = await params;
     const searchParam = await searchParams;
+    const query = new URLSearchParams({
+        q: searchParam.q ?? "",
+        orderBy: searchParam.orderBy ?? "id",
+        order: searchParam.order ?? "1",
+        page: searchParam.page ?? "1",
+        limit: "10",
+        brand: searchParam.brand ?? "[]",
+        cpu: searchParam.cpu ?? "[]",
+        ram: searchParam.ram ?? "[]",
+        storage: searchParam.storage ?? "[]",
+        priceRange: searchParam.priceRange ?? "[]",
+    });
 
     const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/product/filter/${category}?orderBy=${searchParam.orderBy ?? "id"}&order=${searchParam.order ?? "1"}&page=${searchParam.page ?? "1"}&limit=10&brand=${searchParam.brand ?? "[]"}&cpu=${searchParam.cpu ?? "[]"}&ram=${searchParam.ram ?? "[]"}&storage=${searchParam.storage ?? "[]"}&priceRange=${searchParam.priceRange ?? "[]"}`,
+        `${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/product/filter/${category}?${query.toString()}`,
         {
             cache: "no-store",
             credentials: "include",
@@ -39,6 +52,7 @@ export default async function CollectionPage({
 
     const productList: ProductsResponse = await response.json();
     const categoryName: Record<string, string> = {
+        all: searchParam.q ? `KẾT QUẢ TÌM KIẾM: "${searchParam.q}"` : "TẤT CẢ SẢN PHẨM",
         "laptop-gaming": "LAPTOP GAMING",
         "laptop-office": "LAPTOP VĂN PHÒNG",
         "laptop-graphic": "LAPTOP ĐỒ HỌA",
@@ -94,7 +108,10 @@ export default async function CollectionPage({
                             Giá
                         </button>
 
-                        <div className="dropdown-menu p-3" style={{ left: 8, right: 8, width: "auto" }}>
+                        <div
+                            className="dropdown-menu p-3"
+                            style={{ left: 8, right: 8, width: "auto" }}
+                        >
                             <FilterPrice />
                         </div>
                     </div>
@@ -111,7 +128,10 @@ export default async function CollectionPage({
                             Lọc sản phẩm
                         </button>
 
-                        <div className="dropdown-menu p-3" style={{ left: 8, right: 8, width: "auto" }}>
+                        <div
+                            className="dropdown-menu p-3"
+                            style={{ left: 8, right: 8, width: "auto" }}
+                        >
                             <FilterBrand />
                             <FilterCPU />
                             <FilterStorage />
@@ -123,7 +143,9 @@ export default async function CollectionPage({
             <div className="col-12 col-md-10">
                 <div className="justify-content-between align-items-center d-flex">
                     <div className="fw-bold">
-                        Tìm thấy <span className="text-primary">{productList?.data?.length ?? 0}</span> sản phẩm
+                        Tìm thấy{" "}
+                        <span className="text-primary">{productList?.data?.length ?? 0}</span> sản
+                        phẩm
                     </div>
 
                     <Suspense fallback={null}>
