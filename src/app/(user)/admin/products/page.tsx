@@ -8,9 +8,12 @@ export default async function Page() {
     let products: ProductsResponse = { data: [] };
 
     try {
-        const fetchProducts = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/product/filter/laptop`, {
-            cache: "no-store",
-        });
+        const fetchProducts = await fetch(
+            `${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/product/filter/laptop?page=1&limit=1000`,
+            {
+                cache: "no-store",
+            },
+        );
         if (fetchProducts.ok) {
             products = await fetchProducts.json();
         }

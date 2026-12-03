@@ -35,11 +35,17 @@ export default function ProductCard({ product }: { product: Product }) {
                     <div className="mt-auto">
                         <div className="d-flex justify-content-between align-items-center mb-3">
                             <div>
-                                <h5 className="card-text" style={{ color: "red" }}>
+                                <h5 className="card-text fs-6 d-md-none" style={{ color: "red" }}>
+                                    {product.price.toLocaleString("vi-VN")}đ
+                                </h5>
+                                <h5 className="card-text d-none d-md-block" style={{ color: "red" }}>
                                     {product.price.toLocaleString("vi-VN")}đ
                                 </h5>
 
-                                <p className="card-text text-muted">
+                                <p className="card-text text-muted small d-md-none">
+                                    <s>{product.original_price.toLocaleString("vi-VN")}đ</s>
+                                </p>
+                                <p className="card-text text-muted d-none d-md-block">
                                     <s>{product.original_price.toLocaleString("vi-VN")}đ</s>
                                 </p>
                             </div>

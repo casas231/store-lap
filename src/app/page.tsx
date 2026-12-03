@@ -9,9 +9,12 @@ export default async function Home() {
     let products: ProductsResponse = { data: [] };
 
     try {
-        const fetchProducts = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/product/filter/laptop`, {
-            cache: "no-store",
-        });
+        const fetchProducts = await fetch(
+            `${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/product/filter/laptop?page=1&limit=1000`,
+            {
+                cache: "no-store",
+            },
+        );
         if (fetchProducts.ok) {
             products = await fetchProducts.json();
         }
@@ -29,14 +32,11 @@ export default async function Home() {
             {/* Banner chạy */}
             <Banner />
 
-            <ProductSlide products={products.data} />
-
-            {/* Thẻ sản phẩm */}
-            <div className="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 mt-3">
-                {products.data.map((product: Product, index: number) => {
-                    return <ProductCard key={index} product={product} />;
-                })}
-            </div>
+            {/* Slide sản phẩm */}
+            <ProductSlide products={products.data} category="laptop,gaming" />
+            <ProductSlide products={products.data} category="laptop,office" />
+            <ProductSlide products={products.data} category="laptop,graphic" />
+            <ProductSlide products={products.data} category="laptop,workstation" />
         </div>
     );
 }

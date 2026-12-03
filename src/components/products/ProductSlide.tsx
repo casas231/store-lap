@@ -9,28 +9,37 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 
-export default function ProductSlide({ products }: { products: Product[] }) {
+type Props = {
+    products: Product[];
+    category: string;
+};
+
+const categoryName: Record<string, string> = {
+    "laptop,gaming": "LAPTOP GAMING",
+    "laptop,office": "LAPTOP VĂN PHÒNG",
+    "laptop,graphic": "LAPTOP ĐỒ HỌA",
+    "laptop,workstation": "LAPTOP WORKSTATION",
+};
+
+export default function ProductSlide({ products, category }: Props) {
     return (
-        <div className="card mt-3">
+        <div className="card mt-3 border-0 border-md">
             <div className="d-flex align-items-center bg-white rounded">
-                <span
-                    className="d-inline-block px-2 py-2 text-white fw-bold fs-4 bg-success"
-                    style={{ borderRadius: "6px 0 6px 0" }}
-                >
-                    LAPTOP GAMING
+                <span className="d-inline-block px-2 py-2 text-white fw-bold fs-4 bg-success rounded">
+                    {categoryName[category]}
                 </span>
 
                 <Link
-                    href="/collection/laptop-gaming"
-                    className="ms-auto me-3 fw-bold text-decoration-none text-success"
+                    href={`/collection/${category.replace(",", "-")}`}
+                    className="ms-auto me-3 fw-bold text-decoration-none text-success d-none d-md-block"
                 >
-                    Xem tất cả »
+                    Xem tất cả <i className="bi bi-chevron-double-right"></i>
                 </Link>
             </div>
 
             <Swiper
                 modules={[Navigation, Autoplay]}
-                className="mx-3 my-3"
+                className="mx-0 my-3"
                 slidesPerView={2}
                 spaceBetween={16}
                 grabCursor={true}
@@ -47,12 +56,23 @@ export default function ProductSlide({ products }: { products: Product[] }) {
                     1024: { slidesPerView: 5 },
                 }}
             >
-                {products.map((product: Product) => (
-                    <SwiperSlide key={product.id}>
-                        <ProductCard product={product} />
-                    </SwiperSlide>
-                ))}
+                {products
+                    .filter((product: Product) => product.category === category)
+                    .map((product: Product) => (
+                        <SwiperSlide key={product.id}>
+                            <ProductCard product={product} />
+                        </SwiperSlide>
+                    ))}
             </Swiper>
+
+            <div className="d-flex justify-content-center d-md-none">
+                <Link
+                    href={`/collection/${category.replace(",", "-")}`}
+                    className="btn btn-outline-success rounded-pill fw-semibold"
+                >
+                    Xem tất cả <i className="bi bi-chevron-double-right"></i>
+                </Link>
+            </div>
         </div>
     );
 }

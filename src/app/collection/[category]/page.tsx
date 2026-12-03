@@ -33,7 +33,7 @@ export default async function CollectionPage({
         orderBy: searchParam.orderBy ?? "id",
         order: searchParam.order ?? "1",
         page: searchParam.page ?? "1",
-        limit: "10",
+        limit: "1000",
         brand: searchParam.brand ?? "[]",
         cpu: searchParam.cpu ?? "[]",
         ram: searchParam.ram ?? "[]",
@@ -108,10 +108,7 @@ export default async function CollectionPage({
                             Giá
                         </button>
 
-                        <div
-                            className="dropdown-menu p-3"
-                            style={{ left: 8, right: 8, width: "auto" }}
-                        >
+                        <div className="dropdown-menu p-3" style={{ left: 8, right: 8, width: "auto" }}>
                             <FilterPrice />
                         </div>
                     </div>
@@ -128,10 +125,7 @@ export default async function CollectionPage({
                             Lọc sản phẩm
                         </button>
 
-                        <div
-                            className="dropdown-menu p-3"
-                            style={{ left: 8, right: 8, width: "auto" }}
-                        >
+                        <div className="dropdown-menu p-3" style={{ left: 8, right: 8, width: "auto" }}>
                             <FilterBrand />
                             <FilterCPU />
                             <FilterStorage />
@@ -143,9 +137,7 @@ export default async function CollectionPage({
             <div className="col-12 col-md-10">
                 <div className="justify-content-between align-items-center d-flex">
                     <div className="fw-bold">
-                        Tìm thấy{" "}
-                        <span className="text-primary">{productList?.data?.length ?? 0}</span> sản
-                        phẩm
+                        Tìm thấy <span className="text-primary">{productList?.data?.length ?? 0}</span> sản phẩm
                     </div>
 
                     <Suspense fallback={null}>
