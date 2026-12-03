@@ -1,6 +1,7 @@
 import Banner from "@/components/common/Banner";
 import ProductCard from "@/components/products/ProductCard";
 import { Product, ProductsResponse } from "@/types/product";
+import ProductSlide from "@/components/products/ProductSlide";
 
 export const dynamic = "force-dynamic";
 
@@ -27,6 +28,8 @@ export default async function Home() {
 
             {/* Banner chạy */}
             <Banner />
+
+            <ProductSlide products={products.data} />
 
             {/* Thẻ sản phẩm */}
             <div className="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 mt-3">

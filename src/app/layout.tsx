@@ -6,6 +6,7 @@ import Footer from "@/components/layout/Footer";
 import { Metadata } from "next";
 import { ToastContainer } from "react-toastify";
 import { AppWrapper } from "@/context/appContext";
+import { Suspense } from "react";
 
 export const metadata: Metadata = {
     title: "StoreLap",
@@ -17,7 +18,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <html lang="vi" data-scroll-behavior="smooth">
             <body>
                 <AppWrapper>
-                    <Header />
+                    <Suspense fallback={null}>
+                        <Header />
+                    </Suspense>
 
                     <main className="container-lg">
                         {children}
