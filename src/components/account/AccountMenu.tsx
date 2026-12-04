@@ -54,13 +54,18 @@ export default function AccountMenu() {
                 type="button"
                 className="btn btn-outline-primary border-0 text-start w-100 mt-3"
                 onClick={async () => {
-                    await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/auth/logout`, {
-                        method: "GET",
-                        credentials: "include",
-                    });
-                    setUser(null);
-                    setIsAuth(false);
-                    router.replace("/");
+                    try {
+                        await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/auth/logout`, {
+                            method: "GET",
+                            credentials: "include",
+                        });
+                    } catch (error) {
+                        console.error(error);
+                    } finally {
+                        setUser(null);
+                        setIsAuth(false);
+                        router.replace("/");
+                    }
                 }}
             >
                 <i className="bi bi-power me-2" />

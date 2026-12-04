@@ -42,7 +42,7 @@ export default function CustomerForm() {
                     <span className="text-danger fw-bold">*</span>
                 </label>
                 <div className="col-sm-9">
-                    <input type="text" name="name" className="form-control" id="name" required />
+                    <input type="text" name="name" className="form-control" id="fullName" required />
                 </div>
             </div>
 

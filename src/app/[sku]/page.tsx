@@ -17,14 +17,20 @@ const categoryName: Record<string, string> = {
 
 export default async function Page({ params }: Props) {
     const { sku } = await params;
-    const getProduct = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/product/${sku}`, {
-        cache: "no-store",
-    });
-    if (getProduct.status === 404) {
-        notFound();
+    let product: ProductDetailResponse | null = null;
+
+    try {
+        const getProduct = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/product/${sku}`, {
+            cache: "no-store",
+        });
+        
+        if (getProduct.ok) {
+            product = await getProduct.json();
+        }
+    } catch (error) {
+        console.error(error);
     }
 
-    const product: ProductDetailResponse = await getProduct.json();
     if (!product?.data) {
         notFound();
     }

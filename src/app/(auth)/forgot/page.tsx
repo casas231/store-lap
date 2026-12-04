@@ -7,23 +7,25 @@ export default function Page() {
         e.preventDefault();
         const formData = new FormData(e.currentTarget);
 
-        const response = await fetch(
-            `${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/auth/forgot-password`,
-            {
+        try {
+            const response = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/auth/forgot-password`, {
                 credentials: "include",
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({ email: formData.get("email") }),
-            },
-        );
-        const resData = await response.json();
+            });
 
-        if (resData.status == "success") {
-            toast.success("Chúng tôi đã gửi email reset mật khẩu cho bạn!");
-        } else {
-            toast.error(`${resData.error ? Object.values(resData.error)[0] : resData.message}`);
+            const resData = await response.json();
+            if (resData.status == "success") {
+                toast.success("Chúng tôi đã gửi email reset mật khẩu cho bạn!");
+            } else {
+                toast.error(`${resData.error ? Object.values(resData.error)[0] : resData.message}`);
+            }
+        } catch (error) {
+            console.error(error);
+            toast.error("Đã có lỗi xảy ra, vui lòng thử lại sau.");
         }
     };
 
@@ -49,11 +51,10 @@ export default function Page() {
                         <h4 className="text-center mb-4">Bạn quên mật khẩu vào tài khoản?</h4>
 
                         <p className="text-center">
-                            Vui lòng nhập địa chỉ email đã đăng ký với chúng tôi để tạo mật khẩu
-                            mới.
+                            Vui lòng nhập địa chỉ email đã đăng ký với chúng tôi để tạo mật khẩu mới.
                             <br />
-                            Chúng tôi sẽ gửi 1 email vào địa chỉ email cung cấp và yêu cầu xác minh
-                            trước khi có thể tạo mật khẩu mới.
+                            Chúng tôi sẽ gửi 1 email vào địa chỉ email cung cấp và yêu cầu xác minh trước khi có thể tạo
+                            mật khẩu mới.
                         </p>
 
                         {/* Form điền email lấy lại mật khẩu */}

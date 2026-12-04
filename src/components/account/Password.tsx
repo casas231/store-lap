@@ -11,9 +11,8 @@ export default function Password() {
             return;
         }
 
-        const response = await fetch(
-            `${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/password/update`,
-            {
+        try {
+            const response = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/password/update`, {
                 credentials: "include",
                 method: "PUT",
                 headers: {
@@ -23,16 +22,17 @@ export default function Password() {
                     oldPassword: formData.get("old_password"),
                     newPassword: formData.get("new_password"),
                 }),
-            },
-        );
-        const resData = await response.json();
+            });
 
-        if (resData.status === "success") {
-            toast.success(resData.message);
-        } else {
-            toast.error(
-                resData.error ? (Object.values(resData.error)[0] as string) : resData.message,
-            );
+            const resData = await response.json();
+            if (resData.status === "success") {
+                toast.success(resData.message);
+            } else {
+                toast.error(resData.error ? (Object.values(resData.error)[0] as string) : resData.message);
+            }
+        } catch (error) {
+            console.error(error);
+            toast.error("Đã có lỗi xảy ra, vui lòng thử lại sau.");
         }
     };
     return (

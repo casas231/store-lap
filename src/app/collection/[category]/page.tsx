@@ -41,16 +41,24 @@ export default async function CollectionPage({
         priceRange: searchParam.priceRange ?? "[]",
     });
 
-    const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/product/filter/${category}?${query.toString()}`,
-        {
-            cache: "no-store",
-            credentials: "include",
-            method: "GET",
-        },
-    );
+    let productList: ProductsResponse = { data: [] };
 
-    const productList: ProductsResponse = await response.json();
+    try {
+        const response = await fetch(
+            `${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/product/filter/${category}?${query.toString()}`,
+            {
+                cache: "no-store",
+                method: "GET",
+            },
+        );
+
+        if (response.ok) {
+            productList = await response.json();
+        }
+    } catch (error) {
+        console.error(error);
+    }
+
     const categoryName: Record<string, string> = {
         all: searchParam.q ? `KẾT QUẢ TÌM KIẾM: "${searchParam.q}"` : "TẤT CẢ SẢN PHẨM",
         "laptop-gaming": "LAPTOP GAMING",

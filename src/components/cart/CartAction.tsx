@@ -55,7 +55,7 @@ const CartAction = ({ product }: { product: Product }) => {
                     defaultValue={1}
                     min={1}
                     style={{ width: "80px" }}
-                    onChange={(e) => setCount(Number(e.target.value))}
+                    onChange={(e) => setCount(Math.max(1, parseInt(e.target.value) || 1))}
                 />
             </div>
 

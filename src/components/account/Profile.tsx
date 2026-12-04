@@ -21,29 +21,33 @@ export default function Profile() {
             ward: formData.get("ward") == "" ? user?.ward : formData.get("ward"),
             phone: formData.get("phone"),
         });
-        const response = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/profile/update`, {
-            credentials: "include",
-            method: "PUT",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-                id: user?.id,
-                fullName: formData.get("name"),
-                address: formData.get("address"),
-                city: formData.get("city") == "" ? user?.city : formData.get("city"),
-                ward: formData.get("ward") == "" ? user?.ward : formData.get("ward"),
-                phone: formData.get("phone"),
-            }),
-        });
-        const resData = await response.json();
 
-        if (resData.status === "success") {
-            toast.success(resData.message);
-        } else {
-            toast.error(
-                resData.error ? (Object.values(resData.error)[0] as string) : resData.message,
-            );
+        try {
+            const response = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/profile/update`, {
+                credentials: "include",
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    id: user?.id,
+                    fullName: formData.get("name"),
+                    address: formData.get("address"),
+                    city: formData.get("city") == "" ? user?.city : formData.get("city"),
+                    ward: formData.get("ward") == "" ? user?.ward : formData.get("ward"),
+                    phone: formData.get("phone"),
+                }),
+            });
+
+            const resData = await response.json();
+            if (resData.status === "success") {
+                toast.success(resData.message);
+            } else {
+                toast.error(resData.error ? (Object.values(resData.error)[0] as string) : resData.message);
+            }
+        } catch (error) {
+            console.error(error);
+            toast.error("Đã có lỗi xảy ra, vui lòng thử lại sau.");
         }
     };
 
@@ -132,10 +136,7 @@ export default function Profile() {
                             id="city"
                             name="city"
                             aria-label="Tỉnh/Thành phố"
-                            defaultValue={
-                                cityList.filter((city) => String(city.code) == user?.city)[0]
-                                    ?.code || ""
-                            }
+                            defaultValue={cityList.filter((city) => String(city.code) == user?.city)[0]?.code || ""}
                             onChange={(e) => {
                                 const city = e.target.value;
                                 // Xóa danh sách phường/xã cũ
@@ -165,9 +166,7 @@ export default function Profile() {
                             name="ward"
                             aria-label="Phường/Xã"
                             defaultValue={
-                                districtList.filter(
-                                    (commune) => String(commune.code) == user?.ward,
-                                )[0]?.code || ""
+                                districtList.filter((commune) => String(commune.code) == user?.ward)[0]?.code || ""
                             }
                         >
                             <option value="">Chọn phường/xã</option>

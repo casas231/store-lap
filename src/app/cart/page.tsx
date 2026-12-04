@@ -104,23 +104,27 @@ export default function Page() {
     };
 
     const handleApplyVoucher = async () => {
-        const response = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/voucher/apply`, {
-            credentials: "include",
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({ voucher_code: voucherCode, price: cartItem.total }),
-        });
+        try {
+            const response = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/voucher/apply`, {
+                credentials: "include",
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ voucher_code: voucherCode, price: cartItem.total }),
+            });
 
-        const resData = await response.json();
-
-        if (resData.status == "success") {
-            setValidVoucher(true);
-            setDiscountValue(resData.data.discount_amount);
-            toast.success(resData.message);
-        } else {
-            toast.error(resData.message);
+            const resData = await response.json();
+            if (resData.status == "success") {
+                setValidVoucher(true);
+                setDiscountValue(resData.data.discount_amount);
+                toast.success(resData.message);
+            } else {
+                toast.error(resData.message);
+            }
+        } catch (error) {
+            console.error(error);
+            toast.error("Đã có lỗi xảy ra, vui lòng thử lại sau.");
         }
     };
 
@@ -158,23 +162,21 @@ export default function Page() {
             voucher_code: voucherCode,
         };
 
-        const response = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/order`, {
-            credentials: "include",
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify(customer),
-        });
+        try {
+            const response = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/order`, {
+                credentials: "include",
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(customer),
+            });
 
-        const resData = await response.json();
+            const resData = await response.json();
+            if (resData.status == "success") {
+                toast.success("Đặt hàng thành công.");
 
-        if (resData.status == "success") {
-            toast.success("Đặt hàng thành công.");
-
-            const responsePayment = await fetch(
-                `${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/create_payment_url`,
-                {
+                const responsePayment = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/create_payment_url`, {
                     credentials: "include",
                     method: "POST",
                     headers: {
@@ -183,16 +185,19 @@ export default function Page() {
                     body: JSON.stringify({
                         orderId: resData.data[0].order_id,
                     }),
-                },
-            );
+                });
 
-            const resPaymentData = await responsePayment.json();
-            if (resPaymentData.status == "failed") {
-                return;
+                const resPaymentData = await responsePayment.json();
+                if (resPaymentData.status == "failed") {
+                    return;
+                }
+                window.location.href = resPaymentData.checkoutUrl;
+            } else {
+                toast.error(`${resData.error ? Object.values(resData.error)[0] : resData.message}`);
             }
-            window.location.href = resPaymentData.checkoutUrl;
-        } else {
-            toast.error(`${resData.error ? Object.values(resData.error)[0] : resData.message}`);
+        } catch (error) {
+            console.error(error);
+            toast.error("Đã có lỗi xảy ra, vui lòng thử lại sau.");
         }
 
         console.log(customer);
@@ -254,9 +259,7 @@ export default function Page() {
 
                                             <span>
                                                 <span className="fw-bold">Bảo hành: </span>
-                                                <span className="text-danger">
-                                                    {item.warranty} tháng
-                                                </span>
+                                                <span className="text-danger">{item.warranty} tháng</span>
                                             </span>
                                         </div>
                                     </div>
@@ -270,7 +273,7 @@ export default function Page() {
                                     <input
                                         type="number"
                                         className="form-control"
-                                        id="quantity"
+                                        id={`quantity-${item.id}`}
                                         min={1}
                                         style={{ width: "80px" }}
                                         value={quantities[item.id] ?? String(item.quantity)}
@@ -300,9 +303,7 @@ export default function Page() {
                                 </div>
 
                                 <div className="col-md-2 d-flex justify-content-center align-items-center">
-                                    <strong>
-                                        {(item.quantity * item.price).toLocaleString("vi-VN")}đ
-                                    </strong>
+                                    <strong>{(item.quantity * item.price).toLocaleString("vi-VN")}đ</strong>
                                 </div>
 
                                 <div className="col-md-1 d-flex justify-content-center align-items-center">
@@ -322,10 +323,7 @@ export default function Page() {
                 <hr></hr>
 
                 <h6 className="text-end me-3 mb-3">
-                    Tổng tiền:{" "}
-                    <span className="h5 fw-bold text-danger">
-                        {cartItem.total.toLocaleString("vi-VN")}đ
-                    </span>
+                    Tổng tiền: <span className="h5 fw-bold text-danger">{cartItem.total.toLocaleString("vi-VN")}đ</span>
                 </h6>
             </div>
 
@@ -385,7 +383,7 @@ export default function Page() {
                             <div className="d-flex justify-content-between align-items-center">
                                 <span className="fw-bold">Thành tiền</span>
                                 <span className="h5 fw-bold text-danger">
-                                    {(cartItem.total - discountValue).toLocaleString("vi-VN")}đ
+                                    {Math.max(0, cartItem.total - discountValue).toLocaleString("vi-VN")}đ
                                 </span>
                             </div>
 
@@ -403,8 +401,7 @@ export default function Page() {
                                     required
                                 />
                                 <label className="form-check-label fw-bold" htmlFor="acceptTerms">
-                                    Tôi đã đọc và đồng ý với các Điều kiện giao dịch chung của
-                                    website
+                                    Tôi đã đọc và đồng ý với các Điều kiện giao dịch chung của website
                                 </label>
                             </div>
 
