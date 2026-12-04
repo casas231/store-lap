@@ -33,7 +33,22 @@ export default function Header() {
             <div className="container-lg">
                 {/* Logo */}
                 <Link className="navbar-brand me-lg-4" href="/">
-                    <Image src="/logo.png" alt="StoreLap" width={169} height={60} priority />
+                    <Image
+                        className="d-none d-md-block"
+                        src="/logo.png"
+                        alt="StoreLap"
+                        width={169}
+                        height={60}
+                        priority
+                    />
+
+                    <Image
+                        className="d-block d-md-none"
+                        src="/logo.png"
+                        alt="StoreLap"
+                        width={141}
+                        height={48}
+                    />
                 </Link>
 
                 {/* Nút dropdown cho responsive */}
@@ -51,11 +66,7 @@ export default function Header() {
 
                 <div className="collapse navbar-collapse" id="navbarSupportedContent">
                     {/* Thanh tìm kiếm */}
-                    <form
-                        onSubmit={handleSearch}
-                        className="d-flex col-lg-6 mx-lg-auto my-2 my-lg-0"
-                        role="search"
-                    >
+                    <form onSubmit={handleSearch} className="d-flex col-lg-6 mx-lg-auto my-2 my-lg-0" role="search">
                         <input
                             className="form-control me-2"
                             type="search"
