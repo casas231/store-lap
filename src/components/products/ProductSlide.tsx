@@ -23,7 +23,7 @@ const categoryName: Record<string, string> = {
 
 export default function ProductSlide({ products, category }: Props) {
     return (
-        <div className="card mt-3 border-0 border-md">
+        <div className="mt-3">
             <div className="d-flex align-items-center bg-white rounded">
                 <span className="d-inline-block px-2 py-2 text-white fw-bold fs-4 bg-success rounded">
                     {categoryName[category]}
