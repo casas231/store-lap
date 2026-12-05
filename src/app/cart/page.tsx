@@ -1,11 +1,10 @@
 "use client";
-
 import Link from "next/link";
 import Image from "next/image";
 import CartModal from "@/components/cart/CartModal";
 import CustomerForm from "@/components/cart/CustomerForm";
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "nextjs-toploader/app";
 import { useAppContext } from "@/context/appContext";
 import { toast } from "react-toastify";
 import { CartItem, CartState } from "@/types/cart";

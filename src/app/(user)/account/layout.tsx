@@ -1,6 +1,6 @@
 "use client";
 import { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "nextjs-toploader/app";
 import { useAppContext } from "@/context/appContext";
 
 export default function AccountLayout({ children }: { children: React.ReactNode }) {

@@ -23,7 +23,7 @@ export default function Banner() {
                     alt="B1"
                     width={2856}
                     height={1087}
-                    priority
+                    loading="eager"
                     sizes="100vw"
                 />
             </SwiperSlide>

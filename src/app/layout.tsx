@@ -7,6 +7,7 @@ import { Metadata } from "next";
 import { ToastContainer } from "react-toastify";
 import { AppWrapper } from "@/context/appContext";
 import { Suspense } from "react";
+import NextTopLoader from "nextjs-toploader";
 
 export const metadata: Metadata = {
     title: "StoreLap",
@@ -17,6 +18,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     return (
         <html lang="vi" data-scroll-behavior="smooth">
             <body>
+                <NextTopLoader color="#0d6efd" showSpinner={false} />
+
                 <AppWrapper>
                     <Suspense fallback={null}>
                         <Header />

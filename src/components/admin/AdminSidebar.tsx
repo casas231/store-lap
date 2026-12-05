@@ -1,8 +1,7 @@
 "use client";
-
 import { usePathname } from "next/navigation";
 import { useAppContext } from "@/context/appContext";
-import { useRouter } from "next/navigation";
+import { useRouter } from "nextjs-toploader/app";
 import Link from "next/link";
 
 export default function AdminSidebar() {

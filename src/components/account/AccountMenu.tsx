@@ -1,6 +1,6 @@
 "use client";
-
-import { useSearchParams, useRouter } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import { useRouter } from "nextjs-toploader/app";
 import { useAppContext } from "@/context/appContext";
 import Link from "next/link";
 

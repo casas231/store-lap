@@ -1,9 +1,9 @@
 "use client";
-
 import Link from "next/link";
 import Image from "next/image";
 import { useAppContext } from "@/context/appContext";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import { useRouter } from "nextjs-toploader/app";
 import { useEffect, useState } from "react";
 
 export default function Header() {
@@ -39,7 +39,7 @@ export default function Header() {
                         alt="StoreLap"
                         width={169}
                         height={60}
-                        priority
+                        loading="eager"
                     />
 
                     <Image
@@ -48,6 +48,7 @@ export default function Header() {
                         alt="StoreLap"
                         width={141}
                         height={48}
+                        loading="eager"
                     />
                 </Link>
 
