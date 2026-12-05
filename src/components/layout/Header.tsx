@@ -7,7 +7,7 @@ import { useRouter } from "nextjs-toploader/app";
 import { useEffect, useState } from "react";
 
 export default function Header() {
-    const { user, loading } = useAppContext();
+    const { user, loading, cartQuantity } = useAppContext();
     const router = useRouter();
     const searchParams = useSearchParams();
 
@@ -84,7 +84,18 @@ export default function Header() {
                     <ul className="navbar-nav mb-2 mb-lg-0">
                         <li className="nav-item">
                             <Link className="nav-link" href="/cart">
-                                <i className="bi bi-cart me-2" />
+                                <span className="position-relative me-2">
+                                    <i className="bi bi-cart" />
+                                    {cartQuantity > 0 && (
+                                        <span
+                                            className="position-absolute top-0 start-100 translate-middle badge rounded-circle bg-danger d-flex align-items-center justify-content-center p-0"
+                                            style={{ width: 18, height: 18, fontSize: 11 }}
+                                        >
+                                            {cartQuantity}
+                                            <span className="visually-hidden">Số hàng trong giỏ</span>
+                                        </span>
+                                    )}
+                                </span>
                                 Giỏ hàng
                             </Link>
                         </li>

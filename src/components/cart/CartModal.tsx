@@ -1,5 +1,6 @@
 "use client";
 import { useRouter } from "nextjs-toploader/app";
+import { useAppContext } from "@/context/appContext";
 
 export default function CartModal() {
     const router = useRouter();
@@ -8,6 +9,7 @@ export default function CartModal() {
 
         localStorage.setItem("cartItem", JSON.stringify(cartItem));
     };
+    const { setCartQuantity } = useAppContext();
 
     return (
         <div className="modal fade" id="deleteCartModal" data-bs-backdrop="static" data-bs-keyboard="false">
@@ -31,6 +33,7 @@ export default function CartModal() {
                             data-bs-dismiss="modal"
                             onClick={() => {
                                 emptyCart();
+                                setCartQuantity(0);
                                 router.push("/cart/empty");
                             }}
                         >

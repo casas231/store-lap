@@ -10,7 +10,7 @@ import { toast } from "react-toastify";
 import { CartItem, CartState } from "@/types/cart";
 
 export default function Page() {
-    const { user, isAuth } = useAppContext();
+    const { user, isAuth, setCartQuantity } = useAppContext();
 
     const [cartItem, setCartItem] = useState<CartState>({ data: [], cartQuantity: 0, total: 0 });
     const [quantities, setQuantities] = useState<Record<string, string>>({});
@@ -60,6 +60,8 @@ export default function Page() {
             }),
         );
 
+        setCartQuantity(newCartItem.length);
+
         setCartItem({
             data: newCartItem,
             cartQuantity: cartItem.cartQuantity - oldQuantity + quantity,
@@ -90,6 +92,8 @@ export default function Page() {
                 total: cartItem.total - oldQuantity * removeItem.price,
             }),
         );
+
+        setCartQuantity(newCartItem.length);
 
         setCartItem({
             data: newCartItem,
@@ -174,6 +178,9 @@ export default function Page() {
             const resData = await response.json();
             if (resData.status == "success") {
                 toast.success("Đặt hàng thành công.");
+                localStorage.removeItem("cartItem");
+                setCartItem({ data: [], cartQuantity: 0, total: 0 });
+                setCartQuantity(0);
 
                 const responsePayment = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/create_payment_url`, {
                     credentials: "include",

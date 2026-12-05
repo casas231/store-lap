@@ -4,10 +4,12 @@ import { useRouter } from "nextjs-toploader/app";
 import { toast } from "react-toastify";
 import { Product } from "@/types/product";
 import { CartItem, CartState } from "@/types/cart";
+import { useAppContext } from "@/context/appContext";
 
 const CartAction = ({ product }: { product: Product }) => {
     const [count, setCount] = useState(1);
     const router = useRouter();
+    const { setCartQuantity } = useAppContext();
 
     const addToCart = (product: Product, quantity: number) => {
         const cartItem = JSON.parse(localStorage.getItem("cartItem") ?? '{"data":[],"cartQuantity":0,"total":0}');
@@ -30,6 +32,8 @@ const CartAction = ({ product }: { product: Product }) => {
                     total: cartItem.total + product.price * quantity,
                 }),
             );
+
+            setCartQuantity(newCartItem.length);
         } else {
             localStorage.setItem(
                 "cartItem",
@@ -39,6 +43,8 @@ const CartAction = ({ product }: { product: Product }) => {
                     total: cartItem.total + product.price * quantity,
                 }),
             );
+
+            setCartQuantity(cartItem.data.length + 1);
         }
     };
 

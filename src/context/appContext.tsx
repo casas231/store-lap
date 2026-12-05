@@ -10,6 +10,8 @@ interface IAppContext {
     setIsAuth: (v: boolean) => void;
     loading: boolean;
     setLoading: (v: boolean) => void;
+    cartQuantity: number;
+    setCartQuantity: (q: number) => void;
 }
 
 type IProps = {
@@ -22,6 +24,7 @@ export const AppWrapper = (props: IProps) => {
     const [user, setUser] = useState<User | null>(null);
     const [isAuth, setIsAuth] = useState<boolean>(false);
     const [loading, setLoading] = useState<boolean>(true);
+    const [cartQuantity, setCartQuantity] = useState<number>(0);
 
     useEffect(() => {
         const fetchUserAccount = async () => {
@@ -46,7 +49,6 @@ export const AppWrapper = (props: IProps) => {
                 }
             } catch (error) {
                 console.log(error);
-
                 setUser(null);
                 setIsAuth(false);
             } finally {
@@ -55,6 +57,19 @@ export const AppWrapper = (props: IProps) => {
         };
 
         fetchUserAccount();
+    }, []);
+
+    useEffect(() => {
+        try {
+            const raw = localStorage.getItem("cartItem");
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                setCartQuantity(parsed.data?.length ?? 0);
+            }
+        } catch (error) {
+            console.log(error);
+            setCartQuantity(0);
+        }
     }, []);
 
     return (
@@ -66,6 +81,8 @@ export const AppWrapper = (props: IProps) => {
                 setIsAuth,
                 loading,
                 setLoading,
+                cartQuantity,
+                setCartQuantity,
             }}
         >
             {props.children}

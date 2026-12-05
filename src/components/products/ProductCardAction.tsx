@@ -2,8 +2,11 @@
 import { toast } from "react-toastify";
 import { Product } from "@/types/product";
 import { CartItem, CartState } from "@/types/cart";
+import { useAppContext } from "@/context/appContext";
 
 const ProductCardAction = ({ product }: { product: Product }) => {
+    const { setCartQuantity } = useAppContext();
+
     const addToCart = (product: Product) => {
         const cartItem = JSON.parse(localStorage.getItem("cartItem") ?? '{"data":[],"cartQuantity":0,"total":0}');
 
@@ -25,6 +28,8 @@ const ProductCardAction = ({ product }: { product: Product }) => {
                     total: cartItem.total + product.price,
                 }),
             );
+
+            setCartQuantity(newCartItem.length);
         } else {
             localStorage.setItem(
                 "cartItem",
@@ -34,6 +39,8 @@ const ProductCardAction = ({ product }: { product: Product }) => {
                     total: cartItem.total + product.price,
                 }),
             );
+
+            setCartQuantity(cartItem.data.length + 1);
         }
     };
 
