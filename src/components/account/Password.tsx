@@ -5,6 +5,8 @@ import { toast } from "react-toastify";
 export default function Password() {
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        const form = e.currentTarget;
+
         const formData = new FormData(e.currentTarget);
         if (formData.get("new_password") !== formData.get("retype_password")) {
             toast.error("Mật khẩu nhập lại không khớp");
@@ -27,6 +29,7 @@ export default function Password() {
             const resData = await response.json();
             if (resData.status === "success") {
                 toast.success(resData.message);
+                form.reset();
             } else {
                 toast.error(resData.error ? (Object.values(resData.error)[0] as string) : resData.message);
             }
@@ -35,6 +38,7 @@ export default function Password() {
             toast.error("Đã có lỗi xảy ra, vui lòng thử lại sau.");
         }
     };
+
     return (
         <div className="password mx-3 my-3">
             <h3 className="mt-3">Thay đổi mật khẩu</h3>

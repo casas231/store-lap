@@ -8,6 +8,7 @@ import { ToastContainer } from "react-toastify";
 import { AppWrapper } from "@/context/appContext";
 import { Suspense } from "react";
 import NextTopLoader from "nextjs-toploader";
+import Chat from "@/components/common/Chat";
 
 export const metadata: Metadata = {
     title: "StoreLap",
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
                     <main className="container-lg">
                         {children}
+                        <Chat />
                     </main>
 
                     <BootstrapClient />
