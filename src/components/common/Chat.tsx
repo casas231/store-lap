@@ -51,7 +51,6 @@ export default function Chat() {
                             alt="Logo shop"
                             width={32}
                             height={32}
-                            className="rounded-circle"
                         />
 
                         <div className="lh-sm">
@@ -67,7 +66,7 @@ export default function Chat() {
                         />
                     </div>
 
-                    <div className="card-body" style={{ height: 300, overflowY: "auto" }}>
+                    <div className="card-body" style={{ height: 320, overflowY: "auto" }}>
                         {messages.map((m, i) => (
                             <div key={i} className={`d-flex mb-2 ${m.role === "user" ? "justify-content-end" : ""}`}>
                                 <span
@@ -98,7 +97,7 @@ export default function Chat() {
 
             <button
                 type="button"
-                className="rounded-circle position-fixed bottom-0 end-0 m-4 shadow p-0 border-0 bg-transparent overflow-hidden"
+                className="rounded-circle position-fixed bottom-0 end-0 m-4 shadow p-0 border-0 bg-white overflow-hidden"
                 style={{ width: 56, height: 56, zIndex: 1050 }}
                 onClick={() => setOpen(!open)}
                 aria-label="Mở chatbot"
