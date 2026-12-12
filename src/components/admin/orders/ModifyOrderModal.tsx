@@ -1,8 +1,17 @@
 import { Order } from "@/types/order";
+import OrderItemsTable from "@/components/admin/orders/OrderItemsTable";
 
-export default function ModifyOrderModal({ order }: { order: Order | null }) {
+type Props = {
+    mode: "add" | "edit";
+    order?: Order | null;
+}
+
+export default function ModifyOrderModal({ mode, order }: Props) {
+    const isEdit = mode === "edit";
+    const modalId = mode === "add" ? "addOrderModal" : "modifyOrderModal";
+
     return (
-        <div className="modal fade" id="modifyOrderModal" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div className="modal fade" id={modalId} data-bs-backdrop="static" data-bs-keyboard="false">
             <div className="modal-dialog modal-dialog-centered modal-xl">
                 <div className="modal-content">
                     <div className="modal-body mx-3 my-3">
@@ -62,7 +71,7 @@ export default function ModifyOrderModal({ order }: { order: Order | null }) {
                                         type="number"
                                         className="form-control"
                                         id="modify-total-payment"
-                                        defaultValue={order?.total_payment ?? ""}
+                                        defaultValue={isEdit ? (order?.total_payment ?? "") : ""}
                                     />
                                 </div>
                             </div>
@@ -76,7 +85,7 @@ export default function ModifyOrderModal({ order }: { order: Order | null }) {
                                         type="text"
                                         className="form-control"
                                         id="modify-receiver-name"
-                                        defaultValue={order?.receiver_name ?? ""}
+                                        defaultValue={isEdit ? (order?.receiver_name ?? "") : ""}
                                     />
                                 </div>
                             </div>
@@ -90,7 +99,7 @@ export default function ModifyOrderModal({ order }: { order: Order | null }) {
                                         type="text"
                                         className="form-control"
                                         id="modify-receiver-phone"
-                                        defaultValue={order?.receiver_phone ?? ""}
+                                        defaultValue={isEdit ? (order?.receiver_phone ?? "") : ""}
                                     />
                                 </div>
                             </div>
@@ -104,7 +113,7 @@ export default function ModifyOrderModal({ order }: { order: Order | null }) {
                                         type="email"
                                         className="form-control"
                                         id="modify-receiver-email"
-                                        defaultValue={order?.receiver_email ?? ""}
+                                        defaultValue={isEdit ? (order?.receiver_email ?? "") : ""}
                                     />
                                 </div>
                             </div>
@@ -118,7 +127,7 @@ export default function ModifyOrderModal({ order }: { order: Order | null }) {
                                         type="text"
                                         className="form-control"
                                         id="modify-address"
-                                        defaultValue={order?.address ?? ""}
+                                        defaultValue={isEdit ? (order?.address ?? "") : ""}
                                     />
                                 </div>
                             </div>
@@ -132,7 +141,7 @@ export default function ModifyOrderModal({ order }: { order: Order | null }) {
                                         type="text"
                                         className="form-control"
                                         id="modify-city"
-                                        defaultValue={order?.city ?? ""}
+                                        defaultValue={isEdit ? (order?.city ?? "") : ""}
                                     />
                                 </div>
                             </div>
@@ -146,7 +155,7 @@ export default function ModifyOrderModal({ order }: { order: Order | null }) {
                                         type="text"
                                         className="form-control"
                                         id="modify-ward"
-                                        defaultValue={order?.ward ?? ""}
+                                        defaultValue={isEdit ? (order?.ward ?? "") : ""}
                                     />
                                 </div>
                             </div>
@@ -161,7 +170,7 @@ export default function ModifyOrderModal({ order }: { order: Order | null }) {
                                         step="1"
                                         className="form-control"
                                         id="modify-created-at"
-                                        defaultValue={order?.created_at ?? ""}
+                                        defaultValue={isEdit ? (order?.created_at ?? "") : ""}
                                         disabled
                                     />
                                 </div>
@@ -176,14 +185,16 @@ export default function ModifyOrderModal({ order }: { order: Order | null }) {
                                         type="text"
                                         className="form-control"
                                         id="modify-notes"
-                                        defaultValue={order?.notes ?? ""}
+                                        defaultValue={isEdit ? (order?.notes ?? "") : ""}
                                     />
                                 </div>
                             </div>
 
+                            <OrderItemsTable items={isEdit ? (order?.items ?? []) : []} />
+
                             <div className="col-12 d-flex justify-content-end gap-2 mt-3">
                                 <button type="submit" className="btn btn-warning">
-                                    Sửa sản phẩm
+                                    Sửa đơn hàng
                                 </button>
                                 <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">
                                     Hủy bỏ

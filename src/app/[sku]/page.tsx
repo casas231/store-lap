@@ -89,27 +89,6 @@ export default async function Page({ params }: Props) {
                     <p className="mb-1">Ổ cứng: {product.data.storage}</p>
                     <p className="mb-3">Màn hình: {product.data.screen}</p>
 
-                    {/* <div className="mb-3 d-flex align-items-center gap-2">
-                        <label htmlFor="quantity" className="form-label mb-0">
-                            Số lượng:
-                        </label>
-                        <input
-                            type="number"
-                            className="form-control"
-                            id="quantity"
-                            defaultValue={1}
-                            min={1}
-                            style={{ width: "80px" }}
-                        />
-                    </div>
-
-                    <Link href="/cart" className="btn btn-primary btn-lg mb-3 me-2">
-                        <i className="bi bi-cart-plus"></i> ĐẶT HÀNG
-                    </Link>
-
-                    <Link href="/cart" className="btn btn-outline-secondary btn-lg mb-3">
-                        <i className="bi bi-cart"></i> THÊM VÀO GIỎ
-                    </Link> */}
                     <CartAction product={product.data} />
                 </div>
             </div>

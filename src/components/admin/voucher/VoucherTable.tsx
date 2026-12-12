@@ -55,7 +55,7 @@ export default function VoucherTable({ vouchers }: { vouchers: Voucher[] }) {
                 </tbody>
             </table>
 
-            <ModifyVoucherModal voucher={selected} />
+            <ModifyVoucherModal mode="edit" voucher={selected} />
         </section>
     );
 }

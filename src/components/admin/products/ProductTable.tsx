@@ -47,7 +47,7 @@ export default function ProductTable({ products }: { products: Product[] }) {
                 </tbody>
             </table>
 
-            <ModifyProductModal product={selected} />
+            <ModifyProductModal mode="edit" product={selected} />
         </section>
     );
 }

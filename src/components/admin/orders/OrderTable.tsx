@@ -18,7 +18,7 @@ export default function OrderTable({ orders }: { orders: Order[] }) {
 
     return (
         <section>
-            <table className="table mt-3">
+            <table className="table">
                 <thead>
                     <tr>
                         <th scope="col">ID</th>
@@ -62,7 +62,7 @@ export default function OrderTable({ orders }: { orders: Order[] }) {
                 </tbody>
             </table>
 
-            <ModifyOrderModal order={selected} />
+            <ModifyOrderModal mode="edit" order={selected} />
         </section>
     );
 }

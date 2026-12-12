@@ -1,7 +1,7 @@
 import Link from "next/link";
 import AdminSidebar from "@/components/admin/AdminSidebar";
 import VoucherTable from "@/components/admin/voucher/VoucherTable";
-import AddVoucherModal from "@/components/admin/voucher/AddVoucherModal";
+import ModifyVoucherModal from "@/components/admin/voucher/ModifyVoucherModal";
 
 const vouchers = [
     {
@@ -74,7 +74,7 @@ export default function Page() {
                 </div>
             </div>
 
-            <AddVoucherModal />
+            <ModifyVoucherModal mode="add" />
         </section>
     );
 }

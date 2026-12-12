@@ -5,7 +5,7 @@ import { useAppContext } from "@/context/appContext";
 export default function CartModal() {
     const router = useRouter();
     const emptyCart = () => {
-        const cartItem = JSON.parse('{"data":[],"cartQuantity":0,"total":0}');
+        const cartItem = { data: [], cartQuantity: 0, total: 0 };
 
         localStorage.setItem("cartItem", JSON.stringify(cartItem));
     };

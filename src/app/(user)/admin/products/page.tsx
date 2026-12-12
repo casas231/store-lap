@@ -1,8 +1,8 @@
 import Link from "next/link";
 import AdminSidebar from "@/components/admin/AdminSidebar";
 import ProductTable from "@/components/admin/products/ProductTable";
-import AddProductModal from "@/components/admin/products/AddProductModal";
 import { ProductsResponse } from "@/types/product";
+import ModifyProductModal from "@/components/admin/products/ModifyProductModal";
 
 export default async function Page() {
     let products: ProductsResponse = { data: [] };
@@ -62,7 +62,7 @@ export default async function Page() {
                 </div>
             </div>
 
-            <AddProductModal />
+            <ModifyProductModal mode="add" />
         </section>
     );
 }

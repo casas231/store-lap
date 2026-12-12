@@ -1,6 +1,7 @@
 import Link from "next/link";
 import AdminSidebar from "@/components/admin/AdminSidebar";
 import OrderTabs from "@/components/admin/orders/OrderTabs";
+import ModifyOrderModal from "@/components/admin/orders/ModifyOrderModal";
 
 export default function Page() {
     return (
@@ -33,7 +34,7 @@ export default function Page() {
                                 type="button"
                                 className="btn btn-warning"
                                 data-bs-toggle="modal"
-                                data-bs-target="#addCustomerModal"
+                                data-bs-target="#addOrderModal"
                             >
                                 Thêm đơn hàng
                             </button>
@@ -43,6 +44,8 @@ export default function Page() {
                     </div>
                 </div>
             </div>
+
+            <ModifyOrderModal mode="add" />
         </section>
     );
 }

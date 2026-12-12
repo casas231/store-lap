@@ -1,12 +1,20 @@
 import { Product } from "@/types/product";
 
-export default function ModifyProductModal({ product }: { product: Product | null }) {
+type Props = {
+    mode: "add" | "edit";
+    product?: Product | null;
+}
+
+export default function ModifyProductModal({ mode, product }: Props) {
+    const isEdit = mode === "edit";
+    const modalId = mode === "add" ? "addProductModal" : "modifyProductModal";
+
     return (
-        <div className="modal fade" id="modifyProductModal" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div className="modal fade" id={modalId} data-bs-backdrop="static" data-bs-keyboard="false">
             <div className="modal-dialog modal-dialog-centered modal-xl">
                 <div className="modal-content">
                     <div className="modal-body mx-3 my-3">
-                        <h3 className="modal-title mb-3">Sửa sản phẩm</h3>
+                        <h3 className="modal-title mb-3">Thêm/sửa sản phẩm</h3>
 
                         <form key={product?.id} className="row mt-3 g-3">
                             <div className="col-12 col-md-6 row mb-3 align-items-center">
@@ -18,7 +26,7 @@ export default function ModifyProductModal({ product }: { product: Product | nul
                                         type="text"
                                         className="form-control"
                                         id="modify-sku"
-                                        defaultValue={product?.sku ?? ""}
+                                        defaultValue={isEdit ? product?.sku ?? "" : ""}
                                     />
                                 </div>
                             </div>
@@ -32,7 +40,7 @@ export default function ModifyProductModal({ product }: { product: Product | nul
                                         type="text"
                                         className="form-control"
                                         id="modify-name"
-                                        defaultValue={product?.name ?? ""}
+                                        defaultValue={isEdit ? product?.name ?? "" : ""}
                                     />
                                 </div>
                             </div>
@@ -46,7 +54,7 @@ export default function ModifyProductModal({ product }: { product: Product | nul
                                         type="text"
                                         className="form-control"
                                         id="modify-cpu"
-                                        defaultValue={product?.cpu ?? ""}
+                                        defaultValue={isEdit ? product?.cpu ?? "" : ""}
                                     />
                                 </div>
                             </div>
@@ -60,7 +68,7 @@ export default function ModifyProductModal({ product }: { product: Product | nul
                                         type="text"
                                         className="form-control"
                                         id="modify-card"
-                                        defaultValue={product?.card ?? ""}
+                                        defaultValue={isEdit ? product?.card ?? "" : ""}
                                     />
                                 </div>
                             </div>
@@ -74,7 +82,7 @@ export default function ModifyProductModal({ product }: { product: Product | nul
                                         type="text"
                                         className="form-control"
                                         id="modify-ram"
-                                        defaultValue={product?.ram ?? ""}
+                                        defaultValue={isEdit ? product?.ram ?? "" :  ""}
                                     />
                                 </div>
                             </div>
@@ -88,7 +96,7 @@ export default function ModifyProductModal({ product }: { product: Product | nul
                                         type="text"
                                         className="form-control"
                                         id="modify-storage"
-                                        defaultValue={product?.storage ?? ""}
+                                        defaultValue={isEdit ? product?.storage ?? "" : ""}
                                     />
                                 </div>
                             </div>
@@ -102,7 +110,7 @@ export default function ModifyProductModal({ product }: { product: Product | nul
                                         type="text"
                                         className="form-control"
                                         id="modify-screen"
-                                        defaultValue={product?.screen ?? ""}
+                                        defaultValue={isEdit ? product?.screen ?? "" : ""}
                                     />
                                 </div>
                             </div>
@@ -116,7 +124,7 @@ export default function ModifyProductModal({ product }: { product: Product | nul
                                         type="text"
                                         className="form-control"
                                         id="modify-battery"
-                                        defaultValue={product?.battery ?? ""}
+                                        defaultValue={isEdit ? product?.battery ?? "" : ""}
                                     />
                                 </div>
                             </div>
@@ -130,7 +138,7 @@ export default function ModifyProductModal({ product }: { product: Product | nul
                                         type="text"
                                         className="form-control"
                                         id="modify-os"
-                                        defaultValue={product?.os ?? ""}
+                                        defaultValue={isEdit ? product?.os ?? "" : ""}
                                     />
                                 </div>
                             </div>
@@ -145,7 +153,7 @@ export default function ModifyProductModal({ product }: { product: Product | nul
                                         className="form-control"
                                         id="modify-price"
                                         min="0"
-                                        defaultValue={product?.price ?? ""}
+                                        defaultValue={isEdit ? product?.price ?? "" : ""}
                                     />
                                 </div>
                             </div>
@@ -160,7 +168,7 @@ export default function ModifyProductModal({ product }: { product: Product | nul
                                         className="form-control"
                                         id="modify-stock"
                                         min="0"
-                                        defaultValue={product?.stock ?? ""}
+                                        defaultValue={isEdit ? product?.stock ?? "" : ""}
                                     />
                                 </div>
                             </div>
@@ -175,7 +183,7 @@ export default function ModifyProductModal({ product }: { product: Product | nul
                                         className="form-control"
                                         id="modify-originalPrice"
                                         min="0"
-                                        defaultValue={product?.original_price ?? ""}
+                                        defaultValue={isEdit ? product?.original_price ?? "" : ""}
                                     />
                                 </div>
                             </div>
@@ -189,7 +197,7 @@ export default function ModifyProductModal({ product }: { product: Product | nul
                                         className="form-select"
                                         id="modify-category"
                                         aria-label="Danh mục"
-                                        defaultValue={product?.category ?? ""}
+                                        defaultValue={isEdit ? product?.category ?? "" : ""}
                                     >
                                         <option value="">Chọn danh mục</option>
                                         <option value="laptop,gaming">laptop,gaming</option>
@@ -210,7 +218,7 @@ export default function ModifyProductModal({ product }: { product: Product | nul
                                         className="form-control"
                                         id="modify-warranty"
                                         min="0"
-                                        defaultValue={product?.warranty ?? ""}
+                                        defaultValue={isEdit ? product?.warranty ?? "" : ""}
                                     />
                                 </div>
                             </div>
@@ -232,7 +240,7 @@ export default function ModifyProductModal({ product }: { product: Product | nul
 
                             <div className="col-12 d-flex justify-content-end gap-2 mt-3">
                                 <button type="submit" className="btn btn-warning">
-                                    Sửa sản phẩm
+                                    Thêm/sửa sản phẩm
                                 </button>
                                 <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">
                                     Hủy bỏ

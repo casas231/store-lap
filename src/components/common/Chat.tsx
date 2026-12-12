@@ -24,13 +24,15 @@ export default function Chat() {
         setLoading(true);
 
         try {
-            const response = await fetch("/api/chat", {
+            const response = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/chat`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ messages: next }),
             });
+            if (!response.ok) throw new Error("Request failed");
+
             const data = await response.json();
-            setMessages([...next, { role: "model", text: data.reply }]);
+            setMessages([...next, { role: "model", text: data.reply || "Không có phản hồi." }]);
         } catch {
             setMessages([...next, { role: "model", text: "Đã có lỗi xảy ra, vui lòng thử lại sau." }]);
         } finally {

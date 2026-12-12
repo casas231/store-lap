@@ -1,7 +1,7 @@
 import Link from "next/link";
 import AdminSidebar from "@/components/admin/AdminSidebar";
 import CustomerTable from "@/components/admin/customers/CustomerTable";
-import AddCustomerModal from "@/components/admin/customers/AddCustomerModal";
+import ModifyCustomerModal from "@/components/admin/customers/ModifyCustomerModal";
 
 const customers = [
     {
@@ -64,7 +64,7 @@ export default function Page() {
                 </div>
             </div>
 
-            <AddCustomerModal />
+            <ModifyCustomerModal mode="add" />
         </section>
     );
 }

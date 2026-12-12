@@ -49,7 +49,7 @@ export default function CustomerTable({ customers }: { customers: Customer[] }) 
                 </tbody>
             </table>
             
-            <ModifyCustomerModal customer={selected} />
+            <ModifyCustomerModal mode="edit" customer={selected} />
         </section>
     );
 }

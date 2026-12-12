@@ -37,7 +37,7 @@ export default function CustomerForm() {
             <p>Để tiếp tục đặt hàng, quý khách xin vui lòng nhập thông tin bên dưới</p>
 
             <div className="mb-3 row align-items-center">
-                <label htmlFor="fullName" className="col-sm-3 col-form-label">
+                <label htmlFor="name" className="col-sm-3 col-form-label">
                     Họ tên
                     <span className="text-danger fw-bold">*</span>
                 </label>

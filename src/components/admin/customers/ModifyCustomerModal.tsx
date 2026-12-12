@@ -1,12 +1,20 @@
 import { Customer } from "@/types/customer";
 
-export default function ModifyCustomerModal({ customer }: { customer: Customer | null }) {
+type Props = {
+    mode: "add" | "edit";
+    customer?: Customer | null;
+};
+
+export default function ModifyCustomerModal({ mode, customer }: Props) {
+    const isEdit = mode === "edit";
+    const modalId = isEdit ? "modifyCustomerModal" : "addCustomerModal";
+
     return (
-        <div className="modal fade" id="modifyCustomerModal" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div className="modal fade" id={modalId} data-bs-backdrop="static" data-bs-keyboard="false">
             <div className="modal-dialog modal-dialog-centered modal-xl">
                 <div className="modal-content">
                     <div className="modal-body mx-3 my-3">
-                        <h3 className="modal-title mb-3">Sửa khách hàng</h3>
+                        <h3 className="modal-title mb-3">Thêm/sửa khách hàng</h3>
 
                         <form key={customer?.id} className="row mt-3 g-3">
                             <div className="col-12 col-md-6 row mb-3 align-items-center">
@@ -18,7 +26,7 @@ export default function ModifyCustomerModal({ customer }: { customer: Customer |
                                         type="text"
                                         className="form-control"
                                         id="fullName"
-                                        defaultValue={customer?.fullName ?? ""}
+                                        defaultValue={isEdit ? (customer?.fullName ?? "") : ""}
                                     />
                                 </div>
                             </div>
@@ -32,7 +40,7 @@ export default function ModifyCustomerModal({ customer }: { customer: Customer |
                                         type="tel"
                                         className="form-control"
                                         id="phone"
-                                        defaultValue={customer?.phone ?? ""}
+                                        defaultValue={isEdit ? (customer?.phone ?? "") : ""}
                                     />
                                 </div>
                             </div>
@@ -42,7 +50,12 @@ export default function ModifyCustomerModal({ customer }: { customer: Customer |
                                     Địa chỉ
                                 </label>
                                 <div className="col-sm-9">
-                                    <input type="text" className="form-control" id="address" defaultValue={customer?.address ?? ""} />
+                                    <input
+                                        type="text"
+                                        className="form-control"
+                                        id="address"
+                                        defaultValue={isEdit ? (customer?.address ?? "") : ""}
+                                    />
                                 </div>
                             </div>
 
@@ -51,7 +64,12 @@ export default function ModifyCustomerModal({ customer }: { customer: Customer |
                                     Email
                                 </label>
                                 <div className="col-sm-9">
-                                    <input type="email" className="form-control" id="email" defaultValue={customer?.email ?? ""} />
+                                    <input
+                                        type="email"
+                                        className="form-control"
+                                        id="email"
+                                        defaultValue={isEdit ? (customer?.email ?? "") : ""}
+                                    />
                                 </div>
                             </div>
 
@@ -69,7 +87,12 @@ export default function ModifyCustomerModal({ customer }: { customer: Customer |
                                     Role
                                 </label>
                                 <div className="col-sm-9">
-                                    <select className="form-select" id="role" aria-label="Role" defaultValue={customer?.role ?? ""}>
+                                    <select
+                                        className="form-select"
+                                        id="role"
+                                        aria-label="Role"
+                                        defaultValue={isEdit ? (customer?.role ?? "") : ""}
+                                    >
                                         <option value="">Chọn role</option>
                                         <option value="Admin">Admin</option>
                                         <option value="User">User</option>

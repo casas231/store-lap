@@ -20,7 +20,6 @@ export default function OrderTabs() {
     const status = params.get("status") || "all";
 
     const changeTab = (s: string) => {
-        console.log("click", s);
         router.replace(s === "all" ? "/admin/orders" : `/admin/orders?status=${s}`);
     };
 

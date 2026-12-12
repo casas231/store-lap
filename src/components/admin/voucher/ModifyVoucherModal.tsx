@@ -1,12 +1,20 @@
 import { Voucher } from "@/types/voucher";
 
-export default function ModifyVoucherModal({ voucher }: { voucher: Voucher | null }) {
+type Props = {
+    mode: "add" | "edit";
+    voucher?: Voucher | null;
+}
+
+export default function ModifyVoucherModal({ mode, voucher }: Props) {
+    const isEdit = mode === "edit";
+    const modalId = mode === "add" ? "addVoucherModal" : "modifyVoucherModal";
+
     return (
-        <div className="modal fade" id="modifyVoucherModal" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div className="modal fade" id={modalId} data-bs-backdrop="static" data-bs-keyboard="false">
             <div className="modal-dialog modal-dialog-centered modal-xl">
                 <div className="modal-content">
                     <div className="modal-body mx-3 my-3">
-                        <h3 className="modal-title mb-3">Sửa voucher</h3>
+                        <h3 className="modal-title mb-3">Thêm/sửa voucher</h3>
 
                         <form key={voucher?.id} className="row mt-3 g-3">
                             <div className="col-12 col-md-6 row mb-3 align-items-center">
@@ -18,7 +26,7 @@ export default function ModifyVoucherModal({ voucher }: { voucher: Voucher | nul
                                         type="text"
                                         className="form-control"
                                         id="code"
-                                        defaultValue={voucher?.code ?? ""}
+                                        defaultValue={isEdit ? voucher?.code ?? "" : ""}
                                     />
                                 </div>
                             </div>
@@ -32,7 +40,7 @@ export default function ModifyVoucherModal({ voucher }: { voucher: Voucher | nul
                                         className="form-select"
                                         id="discountType"
                                         aria-label="Role"
-                                        defaultValue={voucher?.discount_type ?? ""}
+                                        defaultValue={isEdit ? voucher?.discount_type ?? "" : ""}
                                     >
                                         <option value="">Chọn loại voucher</option>
                                         <option value="percent">Phần trăm</option>
@@ -50,7 +58,7 @@ export default function ModifyVoucherModal({ voucher }: { voucher: Voucher | nul
                                         type="number"
                                         className="form-control"
                                         id="discountValue"
-                                        defaultValue={voucher?.discount_value ?? ""}
+                                        defaultValue={isEdit ? voucher?.discount_value ?? "" : ""}
                                         min={0}
                                     />
                                 </div>
@@ -65,7 +73,7 @@ export default function ModifyVoucherModal({ voucher }: { voucher: Voucher | nul
                                         type="number"
                                         className="form-control"
                                         id="maxDiscount"
-                                        defaultValue={voucher?.max_discount ?? ""}
+                                        defaultValue={isEdit ? voucher?.max_discount ?? "" : ""}
                                         min={1}
                                     />
                                 </div>
@@ -80,7 +88,7 @@ export default function ModifyVoucherModal({ voucher }: { voucher: Voucher | nul
                                         type="number"
                                         className="form-control"
                                         id="minOrderValue"
-                                        defaultValue={voucher?.min_order_value ?? ""}
+                                        defaultValue={isEdit ? voucher?.min_order_value ?? "" : ""}
                                         min={0}
                                     />
                                 </div>
@@ -95,7 +103,7 @@ export default function ModifyVoucherModal({ voucher }: { voucher: Voucher | nul
                                         type="number"
                                         className="form-control"
                                         id="usageLimit"
-                                        defaultValue={voucher?.usage_limit ?? ""}
+                                        defaultValue={isEdit ? voucher?.usage_limit ?? "" : ""}
                                         min={1}
                                     />
                                 </div>
@@ -110,7 +118,7 @@ export default function ModifyVoucherModal({ voucher }: { voucher: Voucher | nul
                                         type="number"
                                         className="form-control"
                                         id="usedCount"
-                                        defaultValue={voucher?.used_count ?? ""}
+                                        defaultValue={isEdit ? voucher?.used_count ?? "" : ""}
                                         min={0}
                                     />
                                 </div>
@@ -125,7 +133,7 @@ export default function ModifyVoucherModal({ voucher }: { voucher: Voucher | nul
                                         type="date"
                                         className="form-control"
                                         id="startDate"
-                                        defaultValue={voucher?.start_date ?? ""}
+                                        defaultValue={isEdit ? voucher?.start_date ?? "" : ""}
                                     />
                                 </div>
                             </div>
@@ -139,7 +147,7 @@ export default function ModifyVoucherModal({ voucher }: { voucher: Voucher | nul
                                         type="date"
                                         className="form-control"
                                         id="endDate"
-                                        defaultValue={voucher?.end_date ?? ""}
+                                        defaultValue={isEdit ? voucher?.end_date ?? "" : ""}
                                     />
                                 </div>
                             </div>
@@ -153,7 +161,7 @@ export default function ModifyVoucherModal({ voucher }: { voucher: Voucher | nul
                                         type="number"
                                         className="form-control"
                                         id="isActive"
-                                        defaultValue={voucher?.is_active ?? ""}
+                                        defaultValue={isEdit ? voucher?.is_active ?? "" : ""}
                                         min={0}
                                         max={1}
                                     />
@@ -162,7 +170,7 @@ export default function ModifyVoucherModal({ voucher }: { voucher: Voucher | nul
 
                             <div className="col-12 d-flex justify-content-end gap-2 mt-3">
                                 <button type="submit" className="btn btn-warning">
-                                    Sửa voucher
+                                    Thêm/sửa voucher
                                 </button>
                                 <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">
                                     Hủy bỏ
