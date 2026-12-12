@@ -13,6 +13,9 @@ export default function Header() {
 
     // Đồng bộ ô input với param `q` trên URL (để khi F5 hoặc back trang vẫn giữ từ khóa)
     const [keyword, setKeyword] = useState(searchParams.get("q") || "");
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(() => setMounted(true), []);
 
     useEffect(() => {
         setKeyword(searchParams.get("q") || "");
@@ -86,7 +89,7 @@ export default function Header() {
                             <Link className="nav-link" href="/cart">
                                 <span className="position-relative me-2">
                                     <i className="bi bi-cart" />
-                                    {cartQuantity > 0 && (
+                                    {mounted && cartQuantity > 0 && (
                                         <span
                                             className="position-absolute top-0 start-100 translate-middle badge rounded-circle bg-danger d-flex align-items-center justify-content-center p-0"
                                             style={{ width: 18, height: 18, fontSize: 11 }}

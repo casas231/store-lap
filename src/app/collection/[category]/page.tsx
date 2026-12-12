@@ -8,10 +8,7 @@ import ProductSort from "@/components/category/ProductSort";
 import { Suspense } from "react";
 import { Product, ProductsResponse } from "@/types/product";
 
-export default async function CollectionPage({
-    params,
-    searchParams,
-}: {
+export default async function CollectionPage({ params, searchParams }: {
     params: Promise<{ category: string }>;
     searchParams: Promise<{
         q?: string;
@@ -28,6 +25,7 @@ export default async function CollectionPage({
 }) {
     const { category } = await params;
     const searchParam = await searchParams;
+    
     const query = new URLSearchParams({
         q: searchParam.q ?? "",
         orderBy: searchParam.orderBy ?? "id",
