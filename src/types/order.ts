@@ -1,15 +1,10 @@
 export type Order = {
     id: number;
     order_id: number;
-    payment_status: "Pending" | "Paid" | "Unpaid";
-    status:
-        | "waiting-payment"
-        | "pending-confirmation"
-        | "waiting-pickup"
-        | "in-transit"
-        | "delivered"
-        | "canceled";
-    payment_method: "Offline" | "Online";
+    user_id: number;
+    payment_status: string;
+    status: string;
+    payment_method: string;
     total_payment: number;
     receiver_name: string;
     receiver_phone: string;

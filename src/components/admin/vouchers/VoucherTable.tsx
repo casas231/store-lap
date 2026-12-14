@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import ModifyVoucherModal from "@/components/admin/voucher/ModifyVoucherModal";
+import ModifyVoucherModal from "@/components/admin/vouchers/ModifyVoucherModal";
 import { Voucher } from "@/types/voucher";
 
 export default function VoucherTable({ vouchers }: { vouchers: Voucher[] }) {

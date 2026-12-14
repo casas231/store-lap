@@ -46,8 +46,8 @@ export default function AdminSidebar() {
             </Link>
 
             <Link
-                href="/admin/voucher"
-                className={`btn border-0 text-start w-100 mt-3 ${pathname === "/admin/voucher" ? "btn-primary" : "btn-outline-primary"}`}
+                href="/admin/vouchers"
+                className={`btn border-0 text-start w-100 mt-3 ${pathname === "/admin/vouchers" ? "btn-primary" : "btn-outline-primary"}`}
             >
                 <i className="bi bi-ticket-detailed-fill me-2" />
                 Voucher

@@ -2,25 +2,7 @@ import Link from "next/link";
 import AdminSidebar from "@/components/admin/AdminSidebar";
 import CustomerTable from "@/components/admin/customers/CustomerTable";
 import ModifyCustomerModal from "@/components/admin/customers/ModifyCustomerModal";
-
-const customers = [
-    {
-        id: 1,
-        fullName: "Admin",
-        phone: "0845230106",
-        address: "Admin",
-        email: "admin@storelap.com",
-        role: "Admin",
-    },
-    {
-        id: 2,
-        fullName: "Nguyễn Đức Anh",
-        phone: "0845230106",
-        address: "Kim Giang",
-        email: "231ducanhnguyen@gmail.com",
-        role: "User",
-    },
-];
+import customers from "@/data/customers.json";
 
 export default function Page() {
     return (

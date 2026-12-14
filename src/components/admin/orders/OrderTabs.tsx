@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { orders } from "@/components/admin/orders/OrderMock";
+import orders from "@/data/orders.json";
 import OrderTable from "@/components/admin/orders/OrderTable";
 
 const tabNames = [

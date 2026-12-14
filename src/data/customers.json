@@ -1,0 +1,18 @@
+[
+    {
+        "id": 1,
+        "fullName": "Admin",
+        "phone": "0845230106",
+        "address": "Admin",
+        "email": "admin@storelap.com",
+        "role": "Admin"
+    },
+    {
+        "id": 2,
+        "fullName": "Nguyễn Đức Anh",
+        "phone": "0845230106",
+        "address": "Kim Giang",
+        "email": "231ducanhnguyen@gmail.com",
+        "role": "User"
+    }
+]
