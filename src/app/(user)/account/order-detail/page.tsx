@@ -1,8 +1,9 @@
-import orders from "@/data/orders.json";
 import Link from "next/link";
 import Image from "next/image";
 import AccountMenu from "@/components/account/AccountMenu";
 import { Suspense } from "react";
+import { cookies } from "next/headers";
+import type { Order } from "@/types/order";
 
 type Props = {
     searchParams: Promise<{
@@ -11,26 +12,43 @@ type Props = {
 };
 
 const orderStatusLabel: Record<string, string> = {
-    "waiting-payment": "Chờ thanh toán",
-    "pending-confirmation": "Chờ xác nhận",
-    "waiting-pickup": "Chờ bàn giao",
-    "in-transit": "Đang vận chuyển",
-    delivered: "Đã giao",
-    canceled: "Đã hủy",
+    "waiting_payment": "Chờ thanh toán",
+    "pending_confirmation": "Chờ xác nhận",
+    "waiting_pickup": "Chờ bàn giao",
+    "in_transit": "Đang vận chuyển",
+    "delivered": "Đã giao",
+    "cancelled": "Đã hủy",
 };
 
 export default async function Page({ searchParams }: Props) {
     const params = await searchParams;
-
     const orderId = params["order-id"];
     if (!orderId) {
         return <p className="mt-3">Thiếu mã đơn hàng.</p>;
     }
 
-    const order = orders.find((o) => String(o.order_id) === orderId);
+    let order: Order | null = null;
+
+    try {
+        const cookieStore = await cookies();
+        const response = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/order/detail/${encodeURIComponent(orderId)}`, {
+            headers: { cookie: cookieStore.toString() },
+            cache: "no-store",
+        });
+
+        if (!response.ok) throw new Error(`Lỗi: ${response.status}`);
+
+        const result = await response.json();
+        order = result.data;
+    } catch (error) {
+        console.log(error);
+    }
+
     if (!order) {
         return <p className="mt-3">Không tìm thấy đơn hàng.</p>;
     }
+
+    const items = order.items ?? [];
 
     return (
         <section>
@@ -102,17 +120,22 @@ export default async function Page({ searchParams }: Props) {
                             )}
                         </div>
 
-                        {order.items.map((item) => (
+                        {items.map((item) => (
                             <div
                                 key={item.id}
                                 className="d-flex flex-column flex-md-row justify-content-between align-items-stretch align-items-md-center gap-3 mt-3"
                             >
                                 <div className="d-flex align-items-center gap-2">
-                                    <Image src="/images/placeholder.webp" alt="Product Image" width={64} height={64} />
+                                    <Image
+                                        src={item.product.images?.[0]?.url ?? "/images/placeholder.webp"}
+                                        alt="Product Image"
+                                        width={64}
+                                        height={64}
+                                    />
                                     <div>
-                                        <p className="mb-1 fw-bold text-break">TÊN SẢN PHẨM</p>
+                                        <p className="mb-1 fw-bold text-break">{item.product.name.toUpperCase() ?? "TÊN SẢN PHẨM"}</p>
                                         <p className="mb-1 fw-bold small">
-                                            {order.total_payment.toLocaleString("vi-VN")}đ
+                                            {item.price.toLocaleString("vi-VN")}đ
                                         </p>
                                     </div>
                                 </div>
@@ -151,7 +174,7 @@ export default async function Page({ searchParams }: Props) {
                                     </li>
                                     <li className="list-group-item d-flex justify-content-between align-items-center px-0 py-2 py-md-3">
                                         <span className="text-muted">Ghi chú:</span>
-                                        <span className="fw-bold">{order.notes}</span>
+                                        <span className="fw-bold">{order.notes ?? ""}</span>
                                     </li>
                                 </ul>
                             </div>
@@ -167,7 +190,7 @@ export default async function Page({ searchParams }: Props) {
                                 <ul className="list-group list-group-flush">
                                     <li className="list-group-item d-flex justify-content-between align-items-center px-2 py-2 py-md-3">
                                         <span className="text-muted">Số lượng sản phẩm:</span>
-                                        <span className="fw-bold">{order.items.length}</span>
+                                        <span className="fw-bold">{items.length}</span>
                                     </li>
                                     <li className="list-group-item d-flex justify-content-between align-items-center px-2 py-2 py-md-3">
                                         <span className="text-muted">Tổng tiền hàng:</span>
@@ -187,7 +210,7 @@ export default async function Page({ searchParams }: Props) {
                                         <div className="fw-bold text-danger">{order.total_payment.toLocaleString("vi-VN")}đ</div>
                                     </li>
                                     {order.payment_method === "Online" ? (
-                                        <li className="list-group-item d-flex justify-content-between align-items-center px-2 py-2 py-md-3">
+                                        <li className="list-group-item d-flex justify-content-between align-items-start px-2 py-2 py-md-3">
                                             <div>
                                                 <span className="fw-bold">Tổng số tiền đã thanh toán:</span>
                                                 <span className="text-muted small d-block">(Đã thanh toán trước)</span>
@@ -195,7 +218,7 @@ export default async function Page({ searchParams }: Props) {
                                             <div>{order.total_payment.toLocaleString("vi-VN")}đ</div>
                                         </li>
                                     ): (
-                                        <li className="list-group-item d-flex justify-content-between align-items-center px-2 py-2 py-md-3">
+                                        <li className="list-group-item d-flex justify-content-between align-items-start px-2 py-2 py-md-3">
                                             <div>
                                                 <span className="fw-bold">Tổng số tiền đã thanh toán:</span>
                                                 <span className="text-muted small d-block">(Đã thanh toán trước)</span>
@@ -204,7 +227,7 @@ export default async function Page({ searchParams }: Props) {
                                         </li>                                        
                                     )}
                                     {order.payment_method === "Online" ? (
-                                        <li className="list-group-item d-flex justify-content-between align-items-center px-2 py-2 py-md-3">
+                                        <li className="list-group-item d-flex justify-content-between align-items-start px-2 py-2 py-md-3">
                                             <div>
                                                 <span className="fw-bold">Tổng số tiền còn lại:</span>
                                                 <span className="text-muted small d-block">(Cần phải thanh toán thêm)</span>
@@ -212,7 +235,7 @@ export default async function Page({ searchParams }: Props) {
                                             <div className="fw-bold text-danger">0đ</div>
                                         </li>
                                     ): (
-                                        <li className="list-group-item d-flex justify-content-between align-items-center px-2 py-2 py-md-3">
+                                        <li className="list-group-item d-flex justify-content-between align-items-start px-2 py-2 py-md-3">
                                             <div>
                                                 <span className="fw-bold">Tổng số tiền còn lại:</span>
                                                 <span className="text-muted small d-block">(Cần phải thanh toán thêm)</span>

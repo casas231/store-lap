@@ -1,3 +1,5 @@
+import { Product } from "./product";
+
 export type Order = {
     id: number;
     order_id: number;
@@ -23,4 +25,5 @@ export type OrderItems = {
     product_id: number;
     quantity: number;
     price: number;
+    product: Product;
 }

@@ -18,7 +18,7 @@ export default function Banner() {
         >
             <SwiperSlide>
                 <Image
-                    src="/images/banners/b1.jpg"
+                    src="/images/banners/b1.webp"
                     className="d-block w-100 h-auto"
                     alt="B1"
                     width={2856}
@@ -30,7 +30,7 @@ export default function Banner() {
 
             <SwiperSlide>
                 <Image
-                    src="/images/banners/b2.jpg"
+                    src="/images/banners/b2.webp"
                     className="d-block w-100 h-auto"
                     alt="B2"
                     width={2856}
@@ -41,7 +41,7 @@ export default function Banner() {
 
             <SwiperSlide>
                 <Image
-                    src="/images/banners/b3.jpg"
+                    src="/images/banners/b3.webp"
                     className="d-block w-100 h-auto"
                     alt="B3"
                     width={2856}
