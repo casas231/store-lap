@@ -25,5 +25,5 @@ export type OrderItems = {
     product_id: number;
     quantity: number;
     price: number;
-    product: Product;
+    product?: Product;
 }

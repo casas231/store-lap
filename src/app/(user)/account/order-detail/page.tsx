@@ -127,13 +127,13 @@ export default async function Page({ searchParams }: Props) {
                             >
                                 <div className="d-flex align-items-center gap-2">
                                     <Image
-                                        src={item.product.images?.[0]?.url ?? "/images/placeholder.webp"}
+                                        src={item.product?.images?.[0]?.url ?? "/images/placeholder.webp"}
                                         alt="Product Image"
                                         width={64}
                                         height={64}
                                     />
                                     <div>
-                                        <p className="mb-1 fw-bold text-break">{item.product.name.toUpperCase() ?? "TÊN SẢN PHẨM"}</p>
+                                        <p className="mb-1 fw-bold text-break">{item.product?.name.toUpperCase() ?? "TÊN SẢN PHẨM"}</p>
                                         <p className="mb-1 fw-bold small">
                                             {item.price.toLocaleString("vi-VN")}đ
                                         </p>
@@ -148,7 +148,7 @@ export default async function Page({ searchParams }: Props) {
                                         </span>
 
                                         <Link
-                                            href={`/${encodeURIComponent(item.product.sku)}`}
+                                            href={`/${encodeURIComponent(item.product?.sku ?? "")}`}
                                             className="btn btn-outline-danger text-nowrap"
                                         >
                                             Mua lại
