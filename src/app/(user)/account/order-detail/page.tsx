@@ -147,7 +147,12 @@ export default async function Page({ searchParams }: Props) {
                                             <span className="fw-bold">{item.quantity}</span>
                                         </span>
 
-                                        <button className="btn btn-outline-danger text-nowrap">Mua lại</button>
+                                        <Link
+                                            href={`/${encodeURIComponent(item.product.sku)}`}
+                                            className="btn btn-outline-danger text-nowrap"
+                                        >
+                                            Mua lại
+                                        </Link>
                                     </div>
                                 </div>
                             </div>
