@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import AccountMenu from "@/components/account/AccountMenu";
 import { Suspense } from "react";
+import { cookies } from "next/headers";
 import type { Order } from "@/types/order";
 
 type Props = {
@@ -29,9 +30,10 @@ export default async function Page({ searchParams }: Props) {
     let order: Order | null = null;
 
     try {
+        const cookieStore = await cookies();
         const response = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/order/detail/${encodeURIComponent(orderId)}`, {
+            headers: { cookie: cookieStore.toString() },
             cache: "no-store",
-            credentials: "include",
         });
 
         if (!response.ok) throw new Error(`Lỗi: ${response.status}`);
