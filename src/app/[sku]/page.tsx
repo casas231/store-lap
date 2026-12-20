@@ -3,6 +3,8 @@ import Link from "next/link";
 import ProductCarousel from "@/components/products/ProductCarousel";
 import CartAction from "@/components/cart/CartAction";
 import { ProductDetailResponse } from "@/types/product";
+import reviews from "@/data/reviews.json";
+import ProductReview from "@/components/products/ProductReview";
 
 type Props = {
     params: Promise<{ sku: string }>;
@@ -137,6 +139,18 @@ export default async function Page({ params }: Props) {
                         <div className="col-3 fw-bold">Hệ điều hành</div>
                         <div className="col-9">{product.data.os}</div>
                     </div>
+                </div>
+            </div>
+
+            {/* Thẻ đánh giá sản phẩm */}
+            <div className="card mt-3">
+                <div className="card-body">
+                    <ProductReview 
+                        reviews={reviews.filter((review) => review.product_id === product.data.id)}
+                        product_id={product.data.id}
+                        product_name={product.data.name} 
+                        image_url={product.data.images[0]?.url}
+                    />
                 </div>
             </div>
         </section>

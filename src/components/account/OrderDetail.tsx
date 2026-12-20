@@ -39,7 +39,6 @@ export default function OrderDetail({ orderId }: { orderId: string }) {
                 setOrder(result.data);
             } catch (error) {
                 if (error instanceof Error && error.name === "AbortError") return;
-                console.error(error);
                 setOrder(null);
             } finally {
                 if (!controller.signal.aborted) setLoading(false);
