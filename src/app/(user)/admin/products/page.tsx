@@ -14,6 +14,7 @@ export default async function Page() {
                 cache: "no-store",
             },
         );
+        
         if (fetchProducts.ok) {
             products = await fetchProducts.json();
         }

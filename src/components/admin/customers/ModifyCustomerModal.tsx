@@ -1,4 +1,7 @@
+"use client";
+
 import { Customer } from "@/types/customer";
+import { toast } from "react-toastify";
 
 type Props = {
     mode: "add" | "edit";
@@ -9,14 +12,47 @@ export default function ModifyCustomerModal({ mode, customer }: Props) {
     const isEdit = mode === "edit";
     const modalId = isEdit ? "modifyCustomerModal" : "addCustomerModal";
 
+    async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+        e.preventDefault();
+
+        const form = new FormData(e.currentTarget);
+        const payload = {
+            ...(isEdit ? { userId: customer?.id } : {}),
+            fullName: String(form.get("fullName") ?? ""),
+            phone: String(form.get("phone") ?? ""),
+            address: String(form.get("address") ?? ""),
+            email: String(form.get("email") ?? ""),
+            password: String(form.get("password") ?? ""),
+            role: String(form.get("role") || "User"),
+        };
+
+        try {
+            const response = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/admin/user`, {
+                method: isEdit ? "PUT" : "POST",
+                credentials: "include",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(payload),
+            });
+
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.message || `Lỗi: ${response.status}`);
+
+            window.location.reload();
+        } catch (error) {
+            toast.error(error instanceof Error ? error.message : "Không lưu được khách hàng");
+        }
+    }
+
     return (
         <div className="modal fade" id={modalId} data-bs-backdrop="static" data-bs-keyboard="false">
             <div className="modal-dialog modal-dialog-centered modal-xl">
                 <div className="modal-content">
                     <div className="modal-body mx-3 my-3">
-                        <h3 className="modal-title mb-3">Thêm/sửa khách hàng</h3>
+                        <h3 className="modal-title mb-3">{isEdit ? "Sửa khách hàng" : "Thêm khách hàng"}</h3>
 
-                        <form key={customer?.id} className="row mt-3 g-3">
+                        <form key={customer?.id} onSubmit={handleSubmit} className="row mt-3 g-3">
                             <div className="col-12 col-md-6 row mb-3 align-items-center">
                                 <label htmlFor="fullName" className="col-sm-3 col-form-label">
                                     Họ tên
@@ -26,7 +62,9 @@ export default function ModifyCustomerModal({ mode, customer }: Props) {
                                         type="text"
                                         className="form-control"
                                         id="fullName"
+                                        name="fullName"
                                         defaultValue={isEdit ? (customer?.fullName ?? "") : ""}
+                                        required
                                     />
                                 </div>
                             </div>
@@ -40,6 +78,7 @@ export default function ModifyCustomerModal({ mode, customer }: Props) {
                                         type="tel"
                                         className="form-control"
                                         id="phone"
+                                        name="phone"
                                         defaultValue={isEdit ? (customer?.phone ?? "") : ""}
                                     />
                                 </div>
@@ -54,6 +93,7 @@ export default function ModifyCustomerModal({ mode, customer }: Props) {
                                         type="text"
                                         className="form-control"
                                         id="address"
+                                        name="address"
                                         defaultValue={isEdit ? (customer?.address ?? "") : ""}
                                     />
                                 </div>
@@ -68,7 +108,9 @@ export default function ModifyCustomerModal({ mode, customer }: Props) {
                                         type="email"
                                         className="form-control"
                                         id="email"
+                                        name="email"
                                         defaultValue={isEdit ? (customer?.email ?? "") : ""}
+                                        required
                                     />
                                 </div>
                             </div>
@@ -78,7 +120,13 @@ export default function ModifyCustomerModal({ mode, customer }: Props) {
                                     Mật khẩu mới
                                 </label>
                                 <div className="col-sm-9">
-                                    <input type="password" className="form-control" id="password" />
+                                    <input
+                                        type="password"
+                                        className="form-control"
+                                        id="password"
+                                        name="password"
+                                        required={!isEdit}
+                                    />
                                 </div>
                             </div>
 
@@ -90,8 +138,10 @@ export default function ModifyCustomerModal({ mode, customer }: Props) {
                                     <select
                                         className="form-select"
                                         id="role"
+                                        name="role"
                                         aria-label="Role"
                                         defaultValue={isEdit ? (customer?.role ?? "") : ""}
+                                        required
                                     >
                                         <option value="">Chọn role</option>
                                         <option value="Admin">Admin</option>
@@ -102,7 +152,7 @@ export default function ModifyCustomerModal({ mode, customer }: Props) {
 
                             <div className="col-12 d-flex justify-content-end gap-2 mt-3">
                                 <button type="submit" className="btn btn-warning">
-                                    Sửa khách hàng
+                                    {isEdit ? "Sửa khách hàng" : "Thêm khách hàng"}
                                 </button>
                                 <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">
                                     Hủy bỏ

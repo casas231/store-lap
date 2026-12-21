@@ -11,3 +11,7 @@ export type Voucher = {
     end_date: string;
     is_active: number;
 }
+
+export type VouchersResponse = {
+    data: Voucher[];
+}

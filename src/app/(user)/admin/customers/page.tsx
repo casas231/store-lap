@@ -1,8 +1,7 @@
 import Link from "next/link";
 import AdminSidebar from "@/components/admin/AdminSidebar";
-import CustomerTable from "@/components/admin/customers/CustomerTable";
 import ModifyCustomerModal from "@/components/admin/customers/ModifyCustomerModal";
-import customers from "@/data/customers.json";
+import GetCustomers from "@/components/admin/customers/CustomerManager";
 
 export default function Page() {
     return (
@@ -41,7 +40,7 @@ export default function Page() {
                             </button>
                         </div>
 
-                        <CustomerTable customers={customers} />
+                        <GetCustomers />
                     </div>
                 </div>
             </div>

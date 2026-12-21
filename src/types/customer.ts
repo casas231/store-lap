@@ -6,3 +6,7 @@ export type Customer = {
     email: string;
     role: "Admin" | "User" | string;
 };
+
+export type CustomersResponse = {
+    data: Customer[];
+}

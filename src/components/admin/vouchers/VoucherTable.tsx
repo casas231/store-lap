@@ -4,7 +4,12 @@ import { useState } from "react";
 import ModifyVoucherModal from "@/components/admin/vouchers/ModifyVoucherModal";
 import { Voucher } from "@/types/voucher";
 
-export default function VoucherTable({ vouchers }: { vouchers: Voucher[] }) {
+type Props = {
+    vouchers: Voucher[];
+    onDelete: (id: number) => Promise<void>;
+};
+
+export default function VoucherTable({ vouchers, onDelete }: Props) {
     const [selected, setSelected] = useState<Voucher | null>(null);
 
     return (
@@ -28,7 +33,11 @@ export default function VoucherTable({ vouchers }: { vouchers: Voucher[] }) {
                             <th scope="row">{voucher.id}</th>
                             <td>{voucher.code}</td>
                             <td>{voucher.discount_type === "percent" ? "Phần trăm" : "Cố định"}</td>
-                            <td>{voucher.discount_value}</td>
+                            <td>
+                                {voucher.discount_type === "percent"
+                                    ? `${voucher.discount_value}%`
+                                    : `${voucher.discount_value.toLocaleString("vi-VN")}đ`}
+                            </td>
                             <td>
                                 {voucher.max_discount === null
                                     ? "Không giới hạn"
@@ -46,7 +55,15 @@ export default function VoucherTable({ vouchers }: { vouchers: Voucher[] }) {
                                     Sửa
                                 </button>
 
-                                <button type="button" className="bg-transparent border-0 p-0 text-danger fw-bold">
+                                <button
+                                    type="button"
+                                    className="bg-transparent border-0 p-0 text-danger fw-bold"
+                                    onClick={() => {
+                                        if (confirm(`Bạn có chắc chắn muốn xóa voucher ${voucher.code}?`)) {
+                                            void onDelete(voucher.id);
+                                        }
+                                    }}
+                                >
                                     Xóa
                                 </button>
                             </td>

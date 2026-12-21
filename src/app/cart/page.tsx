@@ -316,7 +316,11 @@ export default function Page() {
                                     <button
                                         type="button"
                                         className="bg-transparent border-0 p-0"
-                                        onClick={() => removeItemFromCart(item)}
+                                        onClick={() => {
+                                            if (confirm(`Bạn có chắc chắn muốn xóa sản phẩm ${item.name}?`)) {
+                                                void removeItemFromCart(item);
+                                            }
+                                        }}
                                     >
                                         <i className="bi bi-trash"></i>
                                     </button>

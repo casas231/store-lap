@@ -4,7 +4,12 @@ import { useState } from "react";
 import ModifyCustomerModal from "@/components/admin/customers/ModifyCustomerModal";
 import { Customer } from "@/types/customer";
 
-export default function CustomerTable({ customers }: { customers: Customer[] }) {
+type Props = {
+    customers: Customer[];
+    onDelete: (userId: number) => Promise<void>;
+};
+
+export default function CustomerTable({ customers, onDelete }: Props) {
     const [selected, setSelected] = useState<Customer | null>(null);
 
     return (
@@ -40,7 +45,15 @@ export default function CustomerTable({ customers }: { customers: Customer[] }) 
                                     Sửa
                                 </button>
 
-                                <button type="button" className="bg-transparent border-0 p-0 text-danger fw-bold">
+                                <button
+                                    type="button"
+                                    className="bg-transparent border-0 p-0 text-danger fw-bold"
+                                    onClick={() => {
+                                        if (confirm(`Bạn có chắc chắn muốn xóa khách hàng ${customer.fullName}?`)) {
+                                            void onDelete(customer.id);
+                                        }
+                                    }}
+                                >
                                     Xóa
                                 </button>
                             </td>
@@ -48,7 +61,7 @@ export default function CustomerTable({ customers }: { customers: Customer[] }) 
                     ))}
                 </tbody>
             </table>
-            
+
             <ModifyCustomerModal mode="edit" customer={selected} />
         </section>
     );

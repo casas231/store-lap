@@ -1,10 +1,9 @@
 import Link from "next/link";
 import AdminSidebar from "@/components/admin/AdminSidebar";
-import VoucherTable from "@/components/admin/vouchers/VoucherTable";
 import ModifyVoucherModal from "@/components/admin/vouchers/ModifyVoucherModal";
-import vouchers from "@/data/vouchers.json";
+import GetVouchers from "@/components/admin/vouchers/VoucherManager";
 
-export default function Page() {
+export default async function Page() {
     return (
         <section>
             {/* Thanh điều hướng */}
@@ -41,7 +40,7 @@ export default function Page() {
                             </button>
                         </div>
 
-                        <VoucherTable vouchers={vouchers} />
+                        <GetVouchers />
                     </div>
                 </div>
             </div>
