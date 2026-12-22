@@ -24,7 +24,7 @@ export default async function Page({ params }: Props) {
     try {
         const getProduct = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/product/${sku}`, {
             method: "GET",
-            next: { revalidate: 60 },
+            cache: "no-store",
         });
 
         if (getProduct.ok) {

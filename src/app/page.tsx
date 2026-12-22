@@ -11,7 +11,7 @@ export default async function Home() {
                 `${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/product/filter/${category}?limit=15`,
                 {
                     method: "GET",
-                    next: { revalidate: 60 },
+                    cache: "no-store",
                 },
             );
 
