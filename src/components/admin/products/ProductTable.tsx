@@ -4,7 +4,12 @@ import { useState } from "react";
 import ModifyProductModal from "@/components/admin/products/ModifyProductModal";
 import { Product } from "@/types/product";
 
-export default function ProductTable({ products }: { products: Product[] }) {
+type Props = {
+    products: Product[];
+    onDelete: (id: number) => Promise<void>;
+};
+
+export default function ProductTable({ products, onDelete }: Props) {
     const [selected, setSelected] = useState<Product | null>(null);
 
     return (
@@ -25,11 +30,11 @@ export default function ProductTable({ products }: { products: Product[] }) {
                         <tr key={product.id}>
                             <th scope="row">{product.id}</th>
                             <td>{product.name}</td>
-                            <td>{product.price.toLocaleString("vi-VN")}đ</td>
+                            <td>{(product.price ?? 0).toLocaleString("vi-VN")}đ</td>
                             <td>{product.stock}</td>
                             <td>
-                                <button 
-                                    type="button" 
+                                <button
+                                    type="button"
                                     className="bg-transparent border-0 p-0 me-3 text-primary fw-bold"
                                     data-bs-toggle="modal"
                                     data-bs-target="#modifyProductModal"
@@ -38,7 +43,15 @@ export default function ProductTable({ products }: { products: Product[] }) {
                                     Sửa
                                 </button>
 
-                                <button type="button" className="bg-transparent border-0 p-0 text-danger fw-bold">
+                                <button
+                                    type="button"
+                                    className="bg-transparent border-0 p-0 text-danger fw-bold"
+                                    onClick={() => {
+                                        if (confirm(`Bạn có chắc chắn muốn xóa sản phẩm ${product.name}?`)) {
+                                            void onDelete(product.id);
+                                        }
+                                    }}
+                                >
                                     Xóa
                                 </button>
                             </td>

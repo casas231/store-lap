@@ -1,28 +1,9 @@
 import Link from "next/link";
 import AdminSidebar from "@/components/admin/AdminSidebar";
-import ProductTable from "@/components/admin/products/ProductTable";
-import { ProductsResponse } from "@/types/product";
 import ModifyProductModal from "@/components/admin/products/ModifyProductModal";
+import GetProducts from "@/components/admin/products/ProductManager";
 
 export default async function Page() {
-    let products: ProductsResponse = { data: [] };
-
-    try {
-        const fetchProducts = await fetch(
-            `${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/product/filter/laptop?page=1&limit=1000`,
-            {
-                method: "GET",
-                cache: "no-store",
-            },
-        );
-        
-        if (fetchProducts.ok) {
-            products = await fetchProducts.json();
-        }
-    } catch (error) {
-        console.error("Lỗi API:", error);
-    }
-
     return (
         <section>
             {/* Thanh điều hướng */}
@@ -59,7 +40,7 @@ export default async function Page() {
                             </button>
                         </div>
 
-                        <ProductTable products={products.data} />
+                        <GetProducts />
                     </div>
                 </div>
             </div>

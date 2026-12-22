@@ -2,6 +2,7 @@
 
 import { Customer } from "@/types/customer";
 import { toast } from "react-toastify";
+import { useState } from "react";
 
 type Props = {
     mode: "add" | "edit";
@@ -11,9 +12,11 @@ type Props = {
 export default function ModifyCustomerModal({ mode, customer }: Props) {
     const isEdit = mode === "edit";
     const modalId = isEdit ? "modifyCustomerModal" : "addCustomerModal";
+    const [submitting, setSubmitting] = useState(false);
 
     async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
+        if (submitting) return;
 
         const form = new FormData(e.currentTarget);
         const payload = {
@@ -26,6 +29,7 @@ export default function ModifyCustomerModal({ mode, customer }: Props) {
             role: String(form.get("role") || "User"),
         };
 
+        setSubmitting(true);
         try {
             const response = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/admin/user`, {
                 method: isEdit ? "PUT" : "POST",
@@ -42,6 +46,8 @@ export default function ModifyCustomerModal({ mode, customer }: Props) {
             window.location.reload();
         } catch (error) {
             toast.error(error instanceof Error ? error.message : "Không lưu được khách hàng");
+        } finally {
+            setSubmitting(false);
         }
     }
 
@@ -151,10 +157,15 @@ export default function ModifyCustomerModal({ mode, customer }: Props) {
                             </div>
 
                             <div className="col-12 d-flex justify-content-end gap-2 mt-3">
-                                <button type="submit" className="btn btn-warning">
+                                <button type="submit" className="btn btn-warning" disabled={submitting}>
                                     {isEdit ? "Sửa khách hàng" : "Thêm khách hàng"}
                                 </button>
-                                <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">
+                                <button
+                                    type="button"
+                                    className="btn btn-secondary"
+                                    data-bs-dismiss="modal"
+                                    disabled={submitting}
+                                >
                                     Hủy bỏ
                                 </button>
                             </div>
