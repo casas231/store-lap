@@ -11,6 +11,7 @@ export default async function Page() {
         const fetchProducts = await fetch(
             `${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/product/filter/laptop?page=1&limit=1000`,
             {
+                method: "GET",
                 cache: "no-store",
             },
         );

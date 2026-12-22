@@ -32,6 +32,7 @@ export default function OrderTabs() {
                 const response = await fetch(
                     `${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/order/${encodeURIComponent(status)}`,
                     {
+                        method: "GET",
                         credentials: "include",
                         cache: "no-store",
                         signal: controller.signal,

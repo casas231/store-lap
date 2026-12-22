@@ -58,6 +58,7 @@ export default function AccountMenu() {
                     try {
                         await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/auth/logout`, {
                             method: "GET",
+                            cache: "no-store",
                             credentials: "include",
                         });
                     } catch (error) {

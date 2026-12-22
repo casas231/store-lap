@@ -23,6 +23,7 @@ const VerifiedPage = () => {
                     {
                         credentials: "include",
                         method: "GET",
+                        cache: "no-store",
                     },
                 );
                 const res = await response.json();

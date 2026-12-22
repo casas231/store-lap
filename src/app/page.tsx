@@ -9,7 +9,10 @@ export default async function Home() {
         categories.map(async (category) => {
             const response = await fetch(
                 `${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/product/filter/${category}?limit=15`,
-                { cache: "no-store" },
+                {
+                    method: "GET",
+                    next: { revalidate: 60 },
+                },
             );
 
             if (!response.ok) throw new Error(`Không lấy được ${category}`);

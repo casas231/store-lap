@@ -16,6 +16,7 @@ export default function GetVouchers() {
                 const response = await fetch(
                     `${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/admin/vouchers?page=1&limit=1000`,
                     {
+                        method: "GET",
                         credentials: "include",
                         cache: "no-store",
                     },

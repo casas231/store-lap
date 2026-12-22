@@ -45,7 +45,6 @@ export default async function CollectionPage({ params, searchParams }: {
         const response = await fetch(
             `${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/product/filter/${category}?${query.toString()}`,
             {
-                cache: "no-store",
                 method: "GET",
             },
         );

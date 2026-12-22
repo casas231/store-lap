@@ -27,6 +27,7 @@ export default function OrderDetail({ orderId }: { orderId: string }) {
                 const response = await fetch(
                     `${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/order/detail/${encodeURIComponent(orderId)}`,
                     {
+                        method: "GET",
                         credentials: "include",
                         cache: "no-store",
                         signal: controller.signal,

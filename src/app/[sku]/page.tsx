@@ -23,9 +23,10 @@ export default async function Page({ params }: Props) {
 
     try {
         const getProduct = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/product/${sku}`, {
-            cache: "no-store",
+            method: "GET",
+            next: { revalidate: 60 },
         });
-        
+
         if (getProduct.ok) {
             product = await getProduct.json();
         }
@@ -145,10 +146,10 @@ export default async function Page({ params }: Props) {
             {/* Thẻ đánh giá sản phẩm */}
             <div className="card mt-3">
                 <div className="card-body">
-                    <ProductReview 
+                    <ProductReview
                         reviews={reviews.filter((review) => review.product_id === product.data.id)}
                         product_id={product.data.id}
-                        product_name={product.data.name} 
+                        product_name={product.data.name}
                         image_url={product.data.images[0]?.url}
                     />
                 </div>
