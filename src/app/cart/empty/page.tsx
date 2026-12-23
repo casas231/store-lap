@@ -1,4 +1,14 @@
 import Link from "next/link";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "Thông tin giỏ hàng",
+    description: "Thông tin giỏ hàng của bạn",
+    robots: {
+        index: false,
+        follow: false,
+    },
+};
 
 export default function Page() {
     return (

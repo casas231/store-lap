@@ -1,5 +1,11 @@
 import Link from "next/link";
 import SignupForm from "./signup-form";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "Đăng ký tài khoản thành viên",
+    description: "Đăng ký tài khoản thành viên để mua sắm tại StoreLap",
+};
 
 export default function Page() {
     return (

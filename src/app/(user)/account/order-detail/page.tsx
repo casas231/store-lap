@@ -2,6 +2,16 @@ import Link from "next/link";
 import OrderDetail from "@/components/account/OrderDetail";
 import AccountMenu from "@/components/account/AccountMenu";
 import { Suspense } from "react";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "Chi tiết đơn hàng",
+    description: "Xem chi tiết đơn hàng của bạn.",
+    robots: {
+        index: false,
+        follow: false,
+    },
+};
 
 type Props = {
     searchParams: Promise<{

@@ -11,8 +11,8 @@ import NextTopLoader from "nextjs-toploader";
 import Chat from "@/components/common/Chat";
 
 export const metadata: Metadata = {
-    title: "StoreLap",
-    description: "Cửa hàng bán laptop, phụ kiện",
+    title: "StoreLap - Cửa hàng Laptop",
+    description: "Cửa hàng bán laptop chính hãng",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

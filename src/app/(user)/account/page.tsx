@@ -4,6 +4,16 @@ import Profile from "@/components/account/Profile";
 import Order from "@/components/account/Order";
 import Password from "@/components/account/Password";
 import { Suspense } from "react";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "Tài khoản",
+    description: "Quản lý thông tin tài khoản của bạn.",
+    robots: {
+        index: false,
+        follow: false,
+    },
+};
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
     const { view } = await searchParams;

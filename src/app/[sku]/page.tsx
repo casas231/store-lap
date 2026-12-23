@@ -2,9 +2,42 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import ProductCarousel from "@/components/products/ProductCarousel";
 import CartAction from "@/components/cart/CartAction";
-import { ProductDetailResponse } from "@/types/product";
+import type { ProductDetailResponse } from "@/types/product";
 import reviews from "@/data/reviews.json";
 import ProductReview from "@/components/products/ProductReview";
+import type { Metadata } from "next";
+
+async function fetchProduct(sku: string): Promise<ProductDetailResponse | null> {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/product/${sku}`, {
+        method: "GET",
+        cache: "no-store",
+    });
+
+    if (response.status === 404) return null;
+    if (!response.ok) {
+        throw new Error(`Không tải được sản phẩm: HTTP ${response.status}`);
+    }
+
+    const product: ProductDetailResponse = await response.json();
+    return product.data ? product : null;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const { sku } = await params;
+    const product = await fetchProduct(sku);
+
+    if (!product) {
+        return {
+            title: "Sản phẩm không tồn tại",
+            description: "Sản phẩm không tồn tại.",
+        };
+    }
+
+    return {
+        title: product.data.name,
+        description: `Mua ${product.data.name} chính hãng tại StoreLap`,
+    };
+}
 
 type Props = {
     params: Promise<{ sku: string }>;
@@ -19,24 +52,9 @@ const categoryName: Record<string, string> = {
 
 export default async function Page({ params }: Props) {
     const { sku } = await params;
-    let product: ProductDetailResponse | null = null;
+    const product = await fetchProduct(sku);
 
-    try {
-        const getProduct = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/product/${sku}`, {
-            method: "GET",
-            cache: "no-store",
-        });
-
-        if (getProduct.ok) {
-            product = await getProduct.json();
-        }
-    } catch (error) {
-        console.error(error);
-    }
-
-    if (!product?.data) {
-        notFound();
-    }
+    if (!product) notFound();
 
     const rawCategory = product.data.category;
     const categorySlug = String(rawCategory).replace(",", "-").trim();

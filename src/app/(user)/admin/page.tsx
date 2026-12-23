@@ -1,5 +1,15 @@
 import Link from "next/link";
 import AdminSidebar from "@/components/admin/AdminSidebar";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "Dashboard quản trị",
+    description: "Xem thống kê và quản lý hệ thống.",
+    robots: {
+        index: false,
+        follow: false,
+    },
+};
 
 export default function Page() {
     return (

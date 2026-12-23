@@ -2,6 +2,16 @@ import Link from "next/link";
 import AdminSidebar from "@/components/admin/AdminSidebar";
 import OrderTabs from "@/components/admin/orders/OrderTabs";
 import ModifyOrderModal from "@/components/admin/orders/ModifyOrderModal";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "Quản lý đơn hàng",
+    description: "Quản lý thông tin đơn hàng.",
+    robots: {
+        index: false,
+        follow: false,
+    },
+};
 
 export default function Page() {
     return (

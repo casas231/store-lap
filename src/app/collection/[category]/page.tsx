@@ -7,8 +7,37 @@ import ProductCard from "@/components/products/ProductCard";
 import ProductSort from "@/components/category/ProductSort";
 import { Suspense } from "react";
 import { Product, ProductsResponse } from "@/types/product";
+import { Metadata } from "next";
 
-export default async function CollectionPage({ params, searchParams }: {
+export async function generateMetadata({
+    params,
+    searchParams,
+}: {
+    params: Promise<{ category: string }>;
+    searchParams: Promise<{ q?: string }>;
+}): Promise<Metadata> {
+    const { category } = await params;
+    const { q } = await searchParams;
+    const keyword = q?.trim();
+
+    if (category === "all" && keyword) {
+        return {
+            title: `Danh sách ${keyword}`,
+            description: `Danh sách "${keyword}"`,
+            robots: {
+                index: false,
+                follow: true,
+            },
+        };
+    }
+
+    return {};
+}
+
+export default async function CollectionPage({
+    params,
+    searchParams,
+}: {
     params: Promise<{ category: string }>;
     searchParams: Promise<{
         q?: string;
@@ -25,7 +54,7 @@ export default async function CollectionPage({ params, searchParams }: {
 }) {
     const { category } = await params;
     const searchParam = await searchParams;
-    
+
     const query = new URLSearchParams({
         q: searchParam.q ?? "",
         orderBy: searchParam.orderBy ?? "id",

@@ -2,6 +2,16 @@ import Link from "next/link";
 import AdminSidebar from "@/components/admin/AdminSidebar";
 import ModifyProductModal from "@/components/admin/products/ModifyProductModal";
 import GetProducts from "@/components/admin/products/ProductManager";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "Quản lý sản phẩm",
+    description: "Quản lý thông tin sản phẩm.",
+    robots: {
+        index: false,
+        follow: false,
+    },
+};
 
 export default async function Page() {
     return (

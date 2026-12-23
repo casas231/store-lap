@@ -2,6 +2,16 @@ import Link from "next/link";
 import AdminSidebar from "@/components/admin/AdminSidebar";
 import ModifyVoucherModal from "@/components/admin/vouchers/ModifyVoucherModal";
 import GetVouchers from "@/components/admin/vouchers/VoucherManager";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "Quản lý voucher",
+    description: "Quản lý thông tin voucher.",
+    robots: {
+        index: false,
+        follow: false,
+    },
+};
 
 export default async function Page() {
     return (

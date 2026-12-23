@@ -2,6 +2,16 @@ import Link from "next/link";
 import AdminSidebar from "@/components/admin/AdminSidebar";
 import ModifyCustomerModal from "@/components/admin/customers/ModifyCustomerModal";
 import GetCustomers from "@/components/admin/customers/CustomerManager";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "Quản lý khách hàng",
+    description: "Quản lý thông tin khách hàng.",
+    robots: {
+        index: false,
+        follow: false,
+    },
+};
 
 export default function Page() {
     return (
