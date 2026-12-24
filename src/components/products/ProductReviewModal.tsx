@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { toast } from "react-toastify";
 
 type Props = {
     product_id: number;
@@ -14,6 +15,37 @@ const LABELS = ["Rất tệ", "Tệ", "Tạm ổn", "Tốt", "Rất tốt"];
 export default function ProductReviewModal({ product_id, product_name, image_url }: Props) {
     const [rating, setRating] = useState(0);
     const [content, setContent] = useState("");
+    const [submitting, setSubmitting] = useState(false);
+
+    async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+        e.preventDefault();
+        if (submitting) return;
+
+        const form = new FormData(e.currentTarget);
+        const name = String(form.get("reviewName") || "").trim();
+        const phone = String(form.get("reviewPhone") || "").trim();
+
+        setSubmitting(true);
+        try {
+            const response = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/review`, {
+                method: "POST",
+                credentials: "include",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ product_id, name, phone, rating, content }),
+            });
+
+            const result: { message: string } = await response.json();
+            if (!response.ok) throw new Error(result.message || `Lỗi: ${response.status}`);
+
+            window.location.reload();
+        } catch (error) {
+            toast.error(error instanceof Error ? error.message : "Không thể gửi đánh giá.");
+        } finally {
+            setSubmitting(false);
+        }
+    }
 
     return (
         <div className="modal fade" id="productReviewModal" data-bs-backdrop="static" data-bs-keyboard="false">
@@ -62,7 +94,7 @@ export default function ProductReviewModal({ product_id, product_name, image_url
                         </div>
 
                         {rating > 0 && (
-                            <form className="mt-3">
+                            <form className="mt-3" onSubmit={handleSubmit}>
                                 <textarea
                                     className="form-control"
                                     rows={3}
@@ -76,14 +108,26 @@ export default function ProductReviewModal({ product_id, product_name, image_url
                                         <label htmlFor="reviewName" className="form-label">
                                             Họ tên (bắt buộc)
                                         </label>
-                                        <input type="text" className="form-control" id="reviewName" required />
+                                        <input
+                                            type="text"
+                                            className="form-control"
+                                            id="reviewName"
+                                            name="reviewName"
+                                            required
+                                        />
                                     </div>
 
                                     <div className="col-md-6 mt-3 mt-md-0">
                                         <label htmlFor="reviewPhone" className="form-label">
                                             Số điện thoại (bắt buộc)
                                         </label>
-                                        <input type="tel" className="form-control" id="reviewPhone" required />
+                                        <input
+                                            type="tel"
+                                            className="form-control"
+                                            id="reviewPhone"
+                                            name="reviewPhone"
+                                            required
+                                        />
                                     </div>
                                 </div>
 
@@ -93,6 +137,7 @@ export default function ProductReviewModal({ product_id, product_name, image_url
                                         type="checkbox"
                                         value=""
                                         id="reviewTerms"
+                                        name="reviewTerms"
                                         required
                                     />
                                     <label className="form-check-label" htmlFor="reviewTerms">
@@ -101,7 +146,7 @@ export default function ProductReviewModal({ product_id, product_name, image_url
                                 </div>
 
                                 <div className="d-grid mt-3">
-                                    <button type="submit" className="btn btn-primary">
+                                    <button type="submit" className="btn btn-primary" disabled={submitting}>
                                         Gửi đánh giá
                                     </button>
                                 </div>

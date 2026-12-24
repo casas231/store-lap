@@ -3,7 +3,7 @@ import Link from "next/link";
 import ProductCarousel from "@/components/products/ProductCarousel";
 import CartAction from "@/components/cart/CartAction";
 import type { ProductDetailResponse } from "@/types/product";
-import reviews from "@/data/reviews.json";
+import type { ReviewsResponse } from "@/types/review";
 import ProductReview from "@/components/products/ProductReview";
 import type { Metadata } from "next";
 
@@ -20,6 +20,21 @@ async function fetchProduct(sku: string): Promise<ProductDetailResponse | null> 
 
     const product: ProductDetailResponse = await response.json();
     return product.data ? product : null;
+}
+
+async function fetchReviews(product_id: number): Promise<ReviewsResponse> {
+    const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/reviews?product_id=${product_id}`, {
+            method: "GET",
+            cache: "no-store",
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error(`Không tải được đánh giá: HTTP ${response.status}`);
+    }
+
+    return response.json();
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -53,8 +68,9 @@ const categoryName: Record<string, string> = {
 export default async function Page({ params }: Props) {
     const { sku } = await params;
     const product = await fetchProduct(sku);
-
     if (!product) notFound();
+
+    const reviews = await fetchReviews(product.data.id);
 
     const rawCategory = product.data.category;
     const categorySlug = String(rawCategory).replace(",", "-").trim();
@@ -165,7 +181,8 @@ export default async function Page({ params }: Props) {
             <div className="card mt-3">
                 <div className="card-body">
                     <ProductReview
-                        reviews={reviews.filter((review) => review.product_id === product.data.id)}
+                        reviews={reviews.data}
+                        summary={reviews.summary}
                         product_id={product.data.id}
                         product_name={product.data.name}
                         image_url={product.data.images[0]?.url}

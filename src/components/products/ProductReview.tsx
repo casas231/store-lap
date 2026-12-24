@@ -1,26 +1,57 @@
 "use client";
 
-import type { Review } from "@/types/review";
+import type { Review, ReviewsResponse } from "@/types/review";
 import { useState } from "react";
 import { useAppContext } from "@/context/appContext";
 import ProductReviewModal from "@/components/products/ProductReviewModal";
+import { toast } from "react-toastify";
+import { useRouter } from "nextjs-toploader/app";
 
 const LIMIT = 5;
 
 type Props = {
     reviews: Review[];
+    summary: ReviewsResponse["summary"];
     product_id: number;
     product_name: string;
     image_url?: string;
 };
 
-export default function ProductReview({ reviews, product_id, product_name, image_url }: Props) {
+export default function ProductReview({ reviews, summary, product_id, product_name, image_url }: Props) {
     const [page, setPage] = useState(1);
-    const { isAuth, loading } = useAppContext();
+    const { user, isAuth, loading } = useAppContext();
+    const router = useRouter();
 
     const totalPages = Math.ceil(reviews.length / LIMIT);
-    const current = reviews.slice((page - 1) * LIMIT, page * LIMIT);
-    const avg = reviews.reduce((acc, review) => acc + review.rating, 0) / reviews.length || 0;
+    const currentPage = Math.min(page, Math.max(1, totalPages));
+    const current = reviews.slice((currentPage - 1) * LIMIT, currentPage * LIMIT);
+
+    async function handleDeleteReview(review_id: number) {
+        try {
+            const response = await fetch(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/api/review`, {
+                method: "DELETE",
+                credentials: "include",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ review_id }),
+            });
+
+            const result: { message: string } = await response.json();
+            if (!response.ok) throw new Error(result.message || `Lỗi: ${response.status}`);
+            
+            toast.success(result.message || "Xóa đánh giá thành công.");
+
+            const nextTotalPages = Math.max(1, Math.ceil((reviews.length - 1) / LIMIT));
+            if (page > nextTotalPages) {
+                setPage(nextTotalPages);
+            }
+        
+            router.refresh();
+        } catch (error) {
+            toast.error(error instanceof Error ? error.message : "Không thể xóa đánh giá.");
+        }
+    }
 
     return (
         <section>
@@ -30,16 +61,16 @@ export default function ProductReview({ reviews, product_id, product_name, image
                 <div className="col-md-6 text-center">
                     <div className="d-flex align-items-center justify-content-center gap-2">
                         <i className="bi bi-star-fill text-warning fs-5" />
-                        <span className="h1 fw-bold">{avg.toFixed(1)}</span>
+                        <span className="h1 fw-bold">{summary.average}</span>
                         <span className="text-muted">/5</span>
                     </div>
 
-                    <div className="text-muted">{reviews.length} đánh giá</div>
+                    <div className="text-muted">{summary.total} đánh giá</div>
                 </div>
 
                 <div className="col-md-6">
                     {[5, 4, 3, 2, 1].map((s) => {
-                        const percent = (reviews.filter((r) => r.rating === s).length / reviews.length) * 100 || 0;
+                        const percent = summary.breakdown.find((item) => item.star === s)?.percent ?? 0;
 
                         return (
                             <div key={s} className="d-flex align-items-center gap-3">
@@ -80,7 +111,23 @@ export default function ProductReview({ reviews, product_id, product_name, image
 
                         {review.content && <div className="mt-2">{review.content}</div>}
 
-                        <div className="mt-2 text-muted">{new Date(review.created_at).toLocaleDateString("vi-VN")}</div>
+                        <div className="mt-2 d-flex gap-2 align-items-center">
+                            <div className="text-muted">{new Date(review.created_at).toLocaleDateString("vi-VN")}</div>
+
+                            {isAuth && user?.id === review.user_id && (
+                                <button
+                                    type="button"
+                                    className="bg-transparent border-0 p-0 text-danger fw-bold"
+                                    onClick={() => {
+                                        if (confirm(`Bạn có chắc chắn muốn xóa đánh giá này?`)) {
+                                            void handleDeleteReview(review.id);
+                                        }
+                                    }}
+                                >
+                                    Xóa
+                                </button>
+                            )}
+                        </div>
                     </div>
                 ))}
             </div>
@@ -88,11 +135,11 @@ export default function ProductReview({ reviews, product_id, product_name, image
             {totalPages > 1 && (
                 <nav className="mt-3" aria-label="Trang đánh giá">
                     <ul className="pagination justify-content-center">
-                        <li className={`page-item ${page === 1 ? "disabled" : ""}`}>
+                        <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
                             <button
                                 type="button"
                                 className="page-link"
-                                onClick={() => setPage(page - 1)}
+                                onClick={() => setPage(currentPage - 1)}
                                 aria-label="Trước"
                             >
                                 <span aria-hidden="true">&laquo;</span>
@@ -100,18 +147,18 @@ export default function ProductReview({ reviews, product_id, product_name, image
                         </li>
 
                         {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-                            <li key={p} className={`page-item ${page === p ? "active" : ""}`}>
+                            <li key={p} className={`page-item ${currentPage === p ? "active" : ""}`}>
                                 <button type="button" className="page-link" onClick={() => setPage(p)}>
                                     {p}
                                 </button>
                             </li>
                         ))}
 
-                        <li className={`page-item ${page === totalPages ? "disabled" : ""}`}>
+                        <li className={`page-item ${currentPage === totalPages ? "disabled" : ""}`}>
                             <button
                                 type="button"
                                 className="page-link"
-                                onClick={() => setPage(page + 1)}
+                                onClick={() => setPage(currentPage + 1)}
                                 aria-label="Sau"
                             >
                                 <span aria-hidden="true">&raquo;</span>

@@ -185,7 +185,7 @@ export default function Profile() {
                     </label>
                     <div className="col-sm-9">
                         <input
-                            type="text"
+                            type="tel"
                             className="form-control"
                             id="phone"
                             name="phone"

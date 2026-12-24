@@ -52,7 +52,7 @@ export default function CustomerForm() {
                     <span className="text-danger fw-bold">*</span>
                 </label>
                 <div className="col-sm-9">
-                    <input type="text" name="phone" className="form-control" id="phone" required />
+                    <input type="tel" name="phone" className="form-control" id="phone" required />
                 </div>
             </div>
 

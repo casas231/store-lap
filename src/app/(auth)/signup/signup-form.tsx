@@ -121,7 +121,7 @@ const SignupForm = ({ className, ...props }: React.ComponentProps<"form">) => {
                                         {...field}
                                         className={`form-control ${fieldState.invalid ? "is-invalid" : ""}`}
                                         aria-invalid={fieldState.invalid}
-                                        type="text"
+                                        type="tel"
                                         required
                                     />
                                     {fieldState.invalid && (

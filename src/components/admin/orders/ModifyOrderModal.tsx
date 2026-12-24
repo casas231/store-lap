@@ -96,7 +96,7 @@ export default function ModifyOrderModal({ mode, order }: Props) {
                                 </label>
                                 <div className="col-sm-9">
                                     <input
-                                        type="text"
+                                        type="tel"
                                         className="form-control"
                                         id="modify-receiver-phone"
                                         defaultValue={isEdit ? (order?.receiver_phone ?? "") : ""}
