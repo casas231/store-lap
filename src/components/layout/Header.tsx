@@ -1,35 +1,18 @@
 "use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import { useAppContext } from "@/context/appContext";
-import { useSearchParams } from "next/navigation";
-import { useRouter } from "nextjs-toploader/app";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
+import SearchBox from "@/components/common/SearchBox";
 
 export default function Header() {
     const { user, loading, cartQuantity } = useAppContext();
-    const router = useRouter();
-    const searchParams = useSearchParams();
 
     // Đồng bộ ô input với param `q` trên URL (để khi F5 hoặc back trang vẫn giữ từ khóa)
-    const [keyword, setKeyword] = useState(searchParams.get("q") || "");
     const [mounted, setMounted] = useState(false);
 
     useEffect(() => setMounted(true), []);
-
-    useEffect(() => {
-        setKeyword(searchParams.get("q") || "");
-    }, [searchParams]);
-
-    const handleSearch = (e: React.FormEvent) => {
-        e.preventDefault();
-        const trimmed = keyword.trim();
-        if (!trimmed) {
-            router.push("/collection/all");
-            return;
-        }
-        router.push(`/collection/all?q=${encodeURIComponent(trimmed)}`);
-    };
 
     return (
         <nav className="navbar sticky-top navbar-expand-lg bg-body-tertiary flex-column border-bottom">
@@ -70,19 +53,24 @@ export default function Header() {
 
                 <div className="collapse navbar-collapse" id="navbarSupportedContent">
                     {/* Thanh tìm kiếm */}
-                    <form onSubmit={handleSearch} className="d-flex col-lg-6 mx-lg-auto my-2 my-lg-0" role="search">
-                        <input
-                            className="form-control me-2"
-                            type="search"
-                            value={keyword}
-                            onChange={(e) => setKeyword(e.target.value)}
-                            placeholder="Tìm kiếm sản phẩm..."
-                            aria-label="Search"
-                        />
-                        <button className="btn btn-success text-nowrap" type="submit">
-                            <i className="bi bi-search" />
-                        </button>
-                    </form>
+                    <Suspense
+                        fallback={
+                            <div className="d-flex col-lg-6 mx-lg-auto my-2 my-lg-0">
+                                <input
+                                    className="form-control me-2"
+                                    type="search"
+                                    placeholder="Tìm kiếm sản phẩm..."
+                                    disabled
+                                />
+
+                                <button className="btn btn-success text-nowrap" type="button" disabled>
+                                    <i className="bi bi-search" />
+                                </button>
+                            </div>
+                        }
+                    >
+                        <SearchBox />
+                    </Suspense>
 
                     <ul className="navbar-nav mb-2 mb-lg-0">
                         <li className="nav-item">
