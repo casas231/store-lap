@@ -8,8 +8,8 @@ import OrderCard from "@/components/account/OrderCard";
 const tabNames = [
     { status: "waiting_payment", label: "Chờ thanh toán" },
     { status: "pending_confirmation", label: "Chờ xác nhận" },
-    { status: "waiting_pickup", label: "Chờ bàn giao" },
-    { status: "in_transit", label: "Đang vận chuyển" },
+    { status: "awaiting_pickup", label: "Chờ bàn giao" },
+    { status: "inTransit", label: "Đang vận chuyển" },
     { status: "delivered", label: "Đã giao" },
     { status: "cancelled", label: "Đã hủy" },
 ];

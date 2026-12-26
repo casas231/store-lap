@@ -1,7 +1,6 @@
 import Link from "next/link";
 import AdminSidebar from "@/components/admin/AdminSidebar";
 import OrderTabs from "@/components/admin/orders/OrderTabs";
-import ModifyOrderModal from "@/components/admin/orders/ModifyOrderModal";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -37,25 +36,12 @@ export default function Page() {
 
                 <div className="col-md-9">
                     <div className="mx-3 my-3">
-                        <div className="d-flex justify-content-between align-items-center mt-3">
-                            <h3>Quản lý đơn hàng</h3>
-
-                            <button
-                                type="button"
-                                className="btn btn-warning"
-                                data-bs-toggle="modal"
-                                data-bs-target="#addOrderModal"
-                            >
-                                Thêm đơn hàng
-                            </button>
-                        </div>
+                        <h3>Quản lý đơn hàng</h3>
 
                         <OrderTabs />
                     </div>
                 </div>
             </div>
-
-            <ModifyOrderModal mode="add" />
         </section>
     );
 }

@@ -4,16 +4,21 @@ import { useState } from "react";
 import { Order } from "@/types/order";
 import ModifyOrderModal from "@/components/admin/orders/ModifyOrderModal";
 
-const orderStatusLabel: Record<Order["status"], string> = {
-    "waiting-payment": "Chờ thanh toán",
-    "pending-confirmation": "Chờ xác nhận",
-    "waiting-pickup": "Chờ bàn giao",
-    "in-transit": "Đang vận chuyển",
-    "delivered": "Đã giao",
-    "canceled": "Đã hủy",
-}
+type Props = {
+    orders: Order[];
+    onDelete: (id: number) => Promise<void>;
+};
 
-export default function OrderTable({ orders }: { orders: Order[] }) {
+const orderStatusLabel: Record<Order["status"], string> = {
+    waiting_payment: "Chờ thanh toán",
+    pending_confirmation: "Chờ xác nhận",
+    awaiting_pickup: "Chờ bàn giao",
+    inTransit: "Đang vận chuyển",
+    delivered: "Đã giao",
+    cancelled: "Đã hủy",
+};
+
+export default function OrderTable({ orders, onDelete }: Props) {
     const [selected, setSelected] = useState<Order | null>(null);
 
     return (
@@ -43,8 +48,8 @@ export default function OrderTable({ orders }: { orders: Order[] }) {
                             <td>{order.payment_method}</td>
                             <td>{order.total_payment.toLocaleString("vi-VN")}đ</td>
                             <td>
-                                <button 
-                                    type="button" 
+                                <button
+                                    type="button"
                                     className="bg-transparent border-0 p-0 me-3 text-primary fw-bold"
                                     data-bs-toggle="modal"
                                     data-bs-target="#modifyOrderModal"
@@ -53,7 +58,15 @@ export default function OrderTable({ orders }: { orders: Order[] }) {
                                     Sửa
                                 </button>
 
-                                <button type="button" className="bg-transparent border-0 p-0 text-danger fw-bold">
+                                <button
+                                    type="button"
+                                    className="bg-transparent border-0 p-0 text-danger fw-bold"
+                                    onClick={() => {
+                                        if (confirm(`Bạn có chắc chắn muốn xóa đơn hàng ${order.order_id}?`)) {
+                                            void onDelete(order.id);
+                                        }
+                                    }}
+                                >
                                     Xóa
                                 </button>
                             </td>
@@ -62,7 +75,7 @@ export default function OrderTable({ orders }: { orders: Order[] }) {
                 </tbody>
             </table>
 
-            <ModifyOrderModal mode="edit" order={selected} />
+            <ModifyOrderModal order={selected} />
         </section>
     );
 }

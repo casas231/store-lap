@@ -6,12 +6,12 @@ import Image from "next/image";
 import type { Order } from "@/types/order";
 
 const orderStatusLabel: Record<string, string> = {
-    waiting_payment: "Chờ thanh toán",
-    pending_confirmation: "Chờ xác nhận",
-    waiting_pickup: "Chờ bàn giao",
-    in_transit: "Đang vận chuyển",
-    delivered: "Đã giao",
-    cancelled: "Đã hủy",
+    "waiting_payment": "Chờ thanh toán",
+    "pending_confirmation": "Chờ xác nhận",
+    "awaiting_pickup": "Chờ bàn giao",
+    "inTransit": "Đang vận chuyển",
+    "delivered": "Đã giao",
+    "cancelled": "Đã hủy",
 };
 
 export default function OrderDetail({ orderId }: { orderId: string }) {

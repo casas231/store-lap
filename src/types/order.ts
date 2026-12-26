@@ -19,6 +19,10 @@ export type Order = {
     items?: OrderItems[];
 };
 
+export type OrdersResponse = {
+    data: Order[];
+};
+
 export type OrderItems = {
     id: number;
     order_id: number;
