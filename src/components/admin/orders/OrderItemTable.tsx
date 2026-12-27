@@ -4,7 +4,7 @@ import { useState } from "react";
 import { OrderItems } from "@/types/order";
 import { toast } from "react-toastify";
 
-export default function OrderItemsTable({ items }: { items: OrderItems[] }) {
+export default function OrderItemTable({ items }: { items: OrderItems[] }) {
     const [submitting, setSubmitting] = useState(false);
 
     async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -68,7 +68,7 @@ export default function OrderItemsTable({ items }: { items: OrderItems[] }) {
     }
 
     return (
-        <section>
+        <section className="table-responsive">
             <table className="table mt-3">
                 <thead>
                     <tr>

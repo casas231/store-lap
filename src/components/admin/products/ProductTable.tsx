@@ -13,7 +13,7 @@ export default function ProductTable({ products, onDelete }: Props) {
     const [selected, setSelected] = useState<Product | null>(null);
 
     return (
-        <section>
+        <section className="table-responsive">
             <table className="table mt-3">
                 <thead>
                     <tr>

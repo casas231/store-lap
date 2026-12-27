@@ -1,7 +1,7 @@
 "use client";
 
 import { Order } from "@/types/order";
-import OrderItemsTable from "@/components/admin/orders/OrderItemTable";
+import OrderItemTable from "@/components/admin/orders/OrderItemTable";
 import { useState } from "react";
 import { toast } from "react-toastify";
 
@@ -220,7 +220,7 @@ export default function ModifyOrderModal({ order }: { order: Order | null }) {
 
                             <div className="col-12 col-md-6 row mb-3 align-items-center">
                                 <label htmlFor="ward" className="col-sm-3 col-form-label">
-                                    Phuờng/Xã
+                                    Phường/Xã
                                 </label>
                                 <div className="col-sm-9">
                                     <input
@@ -280,7 +280,7 @@ export default function ModifyOrderModal({ order }: { order: Order | null }) {
                             </div>
                         </form>
 
-                        <OrderItemsTable items={order?.items ?? []} />
+                        <OrderItemTable items={order?.items ?? []} />
                     </div>
                 </div>
             </div>

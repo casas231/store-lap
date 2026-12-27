@@ -13,7 +13,7 @@ export default function VoucherTable({ vouchers, onDelete }: Props) {
     const [selected, setSelected] = useState<Voucher | null>(null);
 
     return (
-        <section>
+        <section className="table-responsive">
             <table className="table mt-3">
                 <thead>
                     <tr>

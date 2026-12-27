@@ -22,7 +22,7 @@ export default function OrderTable({ orders, onDelete }: Props) {
     const [selected, setSelected] = useState<Order | null>(null);
 
     return (
-        <section>
+        <section className="table-responsive">
             <table className="table">
                 <thead>
                     <tr>
