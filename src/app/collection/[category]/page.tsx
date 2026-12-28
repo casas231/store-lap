@@ -3,19 +3,33 @@ import FilterPrice from "@/components/category/FilterPrice";
 import FilterBrand from "@/components/category/FilterBrand";
 import FilterCPU from "@/components/category/FilterCPU";
 import FilterStorage from "@/components/category/FilterStorage";
+import Pagination from "@/components/category/Pagination";
 import ProductCard from "@/components/products/ProductCard";
 import ProductSort from "@/components/category/ProductSort";
 import { Suspense } from "react";
 import { Product, ProductsResponse } from "@/types/product";
 import { Metadata } from "next";
+import { notFound } from "next/navigation";
 
-export async function generateMetadata({
-    params,
-    searchParams,
-}: {
+const LIMIT = 20;
+
+type Props = {
     params: Promise<{ category: string }>;
-    searchParams: Promise<{ q?: string }>;
-}): Promise<Metadata> {
+    searchParams: Promise<{
+        q?: string;
+        cpu?: string;
+        ram?: string;
+        card?: string;
+        storage?: string;
+        brand?: string;
+        priceRange?: string;
+        orderBy?: string;
+        order?: string;
+        page?: string;
+    }>;
+};
+
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
     const { category } = await params;
     const { q } = await searchParams;
     const keyword = q?.trim();
@@ -34,33 +48,19 @@ export async function generateMetadata({
     return {};
 }
 
-export default async function CollectionPage({
-    params,
-    searchParams,
-}: {
-    params: Promise<{ category: string }>;
-    searchParams: Promise<{
-        q?: string;
-        cpu?: string;
-        ram?: string;
-        card?: string;
-        storage?: string;
-        brand?: string;
-        priceRange?: string;
-        orderBy?: string;
-        order?: string;
-        page?: string;
-    }>;
-}) {
+export default async function CollectionPage({ params, searchParams }: Props) {
     const { category } = await params;
     const searchParam = await searchParams;
+
+    const n = Number(searchParam.page);
+    const page = Number.isInteger(n) && n > 0 ? n : 1;
 
     const query = new URLSearchParams({
         q: searchParam.q ?? "",
         orderBy: searchParam.orderBy ?? "id",
         order: searchParam.order ?? "1",
-        page: searchParam.page ?? "1",
-        limit: "1000",
+        page: String(page),
+        limit: String(LIMIT),
         brand: searchParam.brand ?? "[]",
         cpu: searchParam.cpu ?? "[]",
         ram: searchParam.ram ?? "[]",
@@ -84,6 +84,10 @@ export default async function CollectionPage({
     } catch (error) {
         console.error(error);
     }
+
+    const total = productList?.total ?? 0;
+    const lastPage = Math.ceil(total / LIMIT);
+    if (total > 0 && page > lastPage) notFound();
 
     const categoryName: Record<string, string> = {
         all: searchParam.q ? `KẾT QUẢ TÌM KIẾM: "${searchParam.q}"` : "TẤT CẢ SẢN PHẨM",
@@ -171,7 +175,7 @@ export default async function CollectionPage({
             <div className="col-12 col-md-10">
                 <div className="justify-content-between align-items-center d-flex">
                     <div className="fw-bold">
-                        Tìm thấy <span className="text-primary">{productList?.data?.length ?? 0}</span> sản phẩm
+                        Tìm thấy <span className="text-primary">{total}</span> sản phẩm
                     </div>
 
                     <Suspense fallback={null}>
@@ -184,37 +188,9 @@ export default async function CollectionPage({
                         return <ProductCard key={product.id ?? product.sku} product={product} />;
                     })}
                 </div>
-            </div>
 
-            <nav aria-label="Các trang">
-                <ul className="pagination justify-content-center mt-3">
-                    <li className="page-item">
-                        <a className="page-link" href="#" aria-label="Trước">
-                            <span aria-hidden="true">&laquo;</span>
-                        </a>
-                    </li>
-                    <li className="page-item active">
-                        <a className="page-link" href="#">
-                            1
-                        </a>
-                    </li>
-                    <li className="page-item">
-                        <a className="page-link" href="#">
-                            2
-                        </a>
-                    </li>
-                    <li className="page-item">
-                        <a className="page-link" href="#">
-                            3
-                        </a>
-                    </li>
-                    <li className="page-item">
-                        <a className="page-link" href="#" aria-label="Tiếp">
-                            <span aria-hidden="true">&raquo;</span>
-                        </a>
-                    </li>
-                </ul>
-            </nav>
+                <Pagination page={page} lastPage={lastPage} searchParams={searchParam} />
+            </div>
         </div>
     );
 }

@@ -27,6 +27,7 @@ export default function FilterCPU() {
 
         const params = new URLSearchParams(searchParams);
         params.set("cpu", JSON.stringify(newSelected));
+        params.delete("page"); // Đưa về trang đầu tiên khi thay đổi bộ lọc
         router.push(`${pathname}?${params.toString()}`);
     };
 

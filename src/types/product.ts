@@ -24,6 +24,7 @@ export type Product = {
 
 export type ProductsResponse = {
     data: Product[];
+    total?: number;
 };
 
 export type ProductDetailResponse = {

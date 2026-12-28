@@ -28,6 +28,7 @@ export default function FilterPrice() {
 
         const params = new URLSearchParams(searchParams);
         params.set("priceRange", JSON.stringify(newSelected));
+        params.delete("page"); // Đưa về trang đầu tiên khi thay đổi bộ lọc
         router.push(`${pathname}?${params.toString()}`);
     };
 

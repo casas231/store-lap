@@ -12,11 +12,13 @@ const ProductSort = () => {
             const params = new URLSearchParams(searchParams);
             params.set("orderBy", orderBy);
             params.set("order", order);
+            params.delete("page"); // Đưa về trang đầu tiên khi thay đổi bộ lọc
             router.push(`${pathname}?${params.toString()}`);
         } else {
             const params = new URLSearchParams(searchParams);
             params.delete("orderBy");
             params.delete("order");
+            params.delete("page"); // Đưa về trang đầu tiên khi thay đổi bộ lọc
             router.push(`${pathname}?${params.toString()}`);
         }
     };

@@ -32,6 +32,7 @@ export default function FilterStorage() {
         
         const params = new URLSearchParams(searchParams);
         params.set("ram", JSON.stringify(newSelected));
+        params.delete("page"); // Đưa về trang đầu tiên khi thay đổi bộ lọc
         router.push(`${pathname}?${params.toString()}`);
     };
     
@@ -47,6 +48,7 @@ export default function FilterStorage() {
         
         const params = new URLSearchParams(searchParams);
         params.set("storage", JSON.stringify(newSelected));
+        params.delete("page"); // Đưa về trang đầu tiên khi thay đổi bộ lọc
         router.push(`${pathname}?${params.toString()}`);
     };
     
