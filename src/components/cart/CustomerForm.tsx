@@ -2,10 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { Province, Commune, ProvinceWithWards } from "@/types/address";
+import { useAppContext } from "@/context/appContext";
 
 export default function CustomerForm() {
     const [cityList, setCityList] = useState<Province[]>([]);
     const [districtList, setDistrictList] = useState<Commune[]>([]);
+    const { user } = useAppContext();
 
     useEffect(() => {
         fetch("https://provinces.open-api.vn/api/v2/p/")
@@ -42,7 +44,14 @@ export default function CustomerForm() {
                     <span className="text-danger fw-bold">*</span>
                 </label>
                 <div className="col-sm-9">
-                    <input type="text" name="name" className="form-control" id="fullName" required />
+                    <input
+                        type="text"
+                        name="name"
+                        className="form-control"
+                        id="fullName"
+                        defaultValue={user?.fullName}
+                        required
+                    />
                 </div>
             </div>
 
@@ -52,7 +61,14 @@ export default function CustomerForm() {
                     <span className="text-danger fw-bold">*</span>
                 </label>
                 <div className="col-sm-9">
-                    <input type="tel" name="phone" className="form-control" id="phone" required />
+                    <input
+                        type="tel"
+                        name="phone"
+                        className="form-control"
+                        id="phone"
+                        defaultValue={user?.phone}
+                        required
+                    />
                 </div>
             </div>
 
@@ -62,7 +78,14 @@ export default function CustomerForm() {
                     <span className="text-danger fw-bold">*</span>
                 </label>
                 <div className="col-sm-9">
-                    <input type="email" name="email" className="form-control" id="email" required />
+                    <input
+                        type="email"
+                        name="email"
+                        className="form-control"
+                        id="email"
+                        defaultValue={user?.email}
+                        required
+                    />
                 </div>
             </div>
 
@@ -72,7 +95,14 @@ export default function CustomerForm() {
                     <span className="text-danger fw-bold">*</span>
                 </label>
                 <div className="col-sm-9">
-                    <textarea className="form-control" name="address" id="address" rows={2} required></textarea>
+                    <textarea
+                        className="form-control"
+                        name="address"
+                        id="address"
+                        defaultValue={user?.address}
+                        rows={2}
+                        required
+                    ></textarea>
                 </div>
             </div>
 
