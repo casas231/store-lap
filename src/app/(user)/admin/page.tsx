@@ -1,6 +1,8 @@
 import Link from "next/link";
 import AdminSidebar from "@/components/admin/AdminSidebar";
 import { Metadata } from "next";
+import VisitorChart from "@/components/admin/VisitorChart";
+import StatCards from "@/components/admin/StatCards";
 
 export const metadata: Metadata = {
     title: "Dashboard quản trị",
@@ -35,7 +37,9 @@ export default function Page() {
 
                 <div className="col-md-9">
                     <div className="mx-3 my-3">
-                        <h1>Dashboard</h1>
+                        <h3>Dashboard</h3>
+                        <VisitorChart />
+                        <StatCards />
                     </div>
                 </div>
             </div>

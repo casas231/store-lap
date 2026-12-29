@@ -11,6 +11,7 @@
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.94.0",
     "react-toastify": "^11.2.0",
+    "recharts": "^3.11.3",
     "swiper": "^14.5.0",
     "zod": "^4.6.7"
   },
