@@ -388,22 +388,6 @@ export default function CartClient() {
                                 </label>
                             </div>
 
-                            {/* In các file báo giá */}
-                            <div className="row mt-3 g-2">
-                                <div className="d-grid col-12 col-md-6">
-                                    <button type="button" className="btn btn-dark fw-bold">
-                                        <i className="bi bi-printer me-2"></i>IN BÁO GIÁ
-                                    </button>
-                                </div>
-
-                                <div className="d-grid col-12 col-md-6">
-                                    <button type="button" className="btn btn-dark fw-bold">
-                                        <i className="bi bi-file-earmark-excel me-2"></i>
-                                        TẢI FILE EXCEL
-                                    </button>
-                                </div>
-                            </div>
-
                             {/* Nút đặt mua */}
                             <div className="d-grid mt-2">
                                 <button type="submit" className="btn btn-danger fw-bold">
