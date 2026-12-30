@@ -5,14 +5,18 @@ import Image from "next/image";
 import { useAppContext } from "@/context/appContext";
 import { Suspense, useEffect, useState } from "react";
 import SearchBox from "@/components/common/SearchBox";
+import { usePathname } from "next/navigation";
 
 export default function Header() {
     const { user, loading, cartQuantity } = useAppContext();
 
-    // Đồng bộ ô input với param `q` trên URL (để khi F5 hoặc back trang vẫn giữ từ khóa)
+    // Hiện số lượng sản phẩm trong giỏ hàng khi component đã mounted (để tránh lỗi hydration mismatch)
     const [mounted, setMounted] = useState(false);
-
     useEffect(() => setMounted(true), []);
+
+    const [open, setOpen] = useState(false);
+    const pathname = usePathname();
+    useEffect(() => setOpen(false), [pathname]);
 
     return (
         <nav className="navbar sticky-top navbar-expand-lg bg-body-tertiary flex-column border-bottom">
@@ -42,16 +46,19 @@ export default function Header() {
                 <button
                     className="navbar-toggler"
                     type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#navbarSupportedContent"
+                    onClick={() => setOpen((prev) => !prev)}
                     aria-controls="navbarSupportedContent"
-                    aria-expanded="false"
-                    aria-label="Toggle navigation"
+                    aria-expanded={open}
+                    aria-label={open ? "Đóng menu" : "Mở menu"}
                 >
                     <span className="navbar-toggler-icon" />
                 </button>
 
-                <div className="collapse navbar-collapse" id="navbarSupportedContent">
+                <div
+                    className={`collapse navbar-collapse ${open ? "show" : ""}`}
+                    id="navbarSupportedContent"
+                    onSubmit={() => setOpen(false)}
+                >
                     {/* Thanh tìm kiếm */}
                     <Suspense
                         fallback={
@@ -72,7 +79,7 @@ export default function Header() {
                         <SearchBox />
                     </Suspense>
 
-                    <ul className="navbar-nav mb-2 mb-lg-0">
+                    <ul className="navbar-nav mb-2 mb-lg-0" onClick={() => setOpen(false)}>
                         <li className="nav-item">
                             <Link className="nav-link" href="/cart">
                                 <span className="position-relative me-2">

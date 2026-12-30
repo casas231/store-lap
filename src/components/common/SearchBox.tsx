@@ -11,6 +11,7 @@ export default function SearchBox() {
     const router = useRouter();
     const searchParams = useSearchParams();
 
+    // Đồng bộ ô input với param `q` trên URL (để khi F5 hoặc back trang vẫn giữ từ khóa)
     const [keyword, setKeyword] = useState(searchParams.get("q") || "");
     const [products, setProducts] = useState<Product[]>([]);
     const [loading, setLoading] = useState(false);
